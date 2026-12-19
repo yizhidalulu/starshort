@@ -923,8 +923,6 @@ main{background:#070f15} /* matches .hero gradient end stop */
 .n-pside button{font-size:11px;font-weight:600;color:#F2F8FB;letter-spacing:.2px}
 .n-pside button .n-ic{width:30px;height:30px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
 .n-pside button.on{color:var(--g)}
-.n-psub{left:14px;right:74px;bottom:146px;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:.2px;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 2px #000}
-.n-psub.on{opacity:.96}
 .n-pcenter{width:70px;height:70px;background:rgba(10,18,24,.46);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .15s var(--ease),opacity .2s}
 .n-pcenter:active{transform:translate(-50%,-50%) scale(.92)}
 .n-pcenter .n-ic{width:32px;height:32px}
@@ -2388,7 +2386,7 @@ tr('解锁本集需 {c} 金币，充值后将自动解锁并续播','This episod
 tr('解锁付费剧集后会展示在这里','Unlocked paid episodes will appear here','解除した有料エピソードがここに表示されます','해금한 유료 회차가 여기에 표시됩니다');
 tr('解锁剧集','unlock episodes','エピソードを解除','회차 해금');
 tr('解锁全站短剧 · 免广告 · 1080P 高清 · 多端同步','All dramas free · Ad-free · 1080P HD · Multi-device sync','全作品見放題 · 広告なし · 1080P高画質 · マルチ端末同期','전체 드라마 무료 · 광고 제거 · 1080P 고화질 · 멀티 기기 동기화');
-tr('界面文案、分类、会员套餐、支付页面与字幕均支持中英日韩四语；短剧内容的多语言版本由后台内容管理配置。','UI text, genres, VIP plans, payment pages and subtitles support Chinese, English, Japanese and Korean; drama content translations are managed in the admin panel.','UI文言・ジャンル・会員プラン・決済ページ・字幕は中英日韓の4言語に対応。作品コンテンツの多言語版は管理画面で設定します。','UI 문구, 장르, 멤버십 요금제, 결제 페이지, 자막은 중·영·일·한 4개 언어를 지원하며 드라마 콘텐츠 번역은 관리자에서 설정합니다.');
+tr('界面文案、分类、会员套餐与支付页面均支持中英日韩四语；短剧内容的多语言版本由后台内容管理配置。','UI text, genres, VIP plans and payment pages support Chinese, English, Japanese and Korean; drama content translations are managed in the admin panel.','UI文言・ジャンル・会員プラン・決済ページは中英日韓の4言語に対応。作品コンテンツの多言語版は管理画面で設定します。','UI 문구, 장르, 멤버십 요금제, 결제 페이지는 중·영·일·한 4개 언어를 지원하며 드라마 콘텐츠 번역은 관리자에서 설정합니다.');
 tr('界面语言','Language','表示言語','언어');
 tr('界面语言已切换','Language switched','表示言語を切り替えました','언어가 변경되었습니다');
 tr('今日广告奖励次数已用完，明天再来吧','Today ad reward limit reached. Come back tomorrow.','本日の広告報酬回数を使い切りました。また明日','오늘의 광고 보상 횟수를 모두 사용했습니다. 내일 다시 오세요');
@@ -2527,14 +2525,12 @@ tr('审核通过，金币已到账','Approved, coins credited','承認済み、�
 tr('剩余','left','残り','남은');
 tr('实付','Total','支払額','결제 금액');
 tr('使用卡码登录','Log in with code','コードでログイン','코드로 로그인');
-tr('视频字幕','Video subtitles','動画字幕','영상 자막');
 tr('试看','Preview','試聴','미리보기');
 tr('试看结束','Preview ended','試聴終了','미리보기 종료');
 tr('试试其他关键词，或输入推荐剧集编码（如 NS012）','Try another keyword or a drama code (e.g. NS012)','別のキーワードや作品コード（例：NS012）をお試しください','다른 검색어나 드라마 코드(예: NS012)를 입력해 보세요');
 tr('适合无法在线支付的用户，由客服人工审核','For users who cannot pay online; reviewed manually by support','オンライン決済ができない方向け。サポートが手動審査','온라인 결제가 어려운 사용자를 위한 수동 심사');
 tr('收藏','Save','保存','저장');
 tr('收藏短剧','save dramas','作品を保存','드라마 저장');
-tr('首期支持中、英、日、韩四语字幕，播放中也可随时切换。','Subtitles support Chinese, English, Japanese and Korean, switchable anytime during playback.','字幕は中・英・日・韓の4言語に対応し、再生中いつでも切替できます。','자막은 중·영·일·한 4개 언어를 지원하며 재생 중 언제든 전환할 수 있습니다.');
 tr('首页广告位','Home ad slot','ホーム広告枠','홈 광고 슬롯');
 tr('刷剧','Feed','フィード','피드');
 tr('说点什么…','Say something…','コメントを入力…','댓글을 입력하세요…');
@@ -2576,7 +2572,7 @@ tr('我的点赞','My Likes','いいね','좋아요');
 tr('我的内容','My Library','マイコンテンツ','내 콘텐츠');
 tr('我的收藏','My Favorites','お気に入り','내 즐겨찾기');
 tr('我的优惠券','My Coupons','クーポン','내 쿠폰');
-tr('我们致力于为全球用户提供优质的竖屏短剧观看体验：沉浸式刷剧、多语言字幕、VIP 会员与金币解锁，支持 H5、PC Web、Android、iOS 多端同步。','We bring premium vertical short dramas to users worldwide: immersive feed, multilingual subtitles, VIP and coin unlocks, synced across H5, PC Web, Android and iOS.','世界中のユーザーに高品質な縦型ショートドラマ体験を届けます。没入型フィード、多言語字幕、VIP・コイン解除、H5/PC/Android/iOS同期に対応。','전 세계 사용자에게 프리미엄 세로형 숏드라마 경험을 제공합니다. 몰입형 피드, 다국어 자막, VIP·코인 해금, H5/PC/Android/iOS 동기화를 지원합니다.');
+tr('我们致力于为全球用户提供优质的竖屏短剧观看体验：沉浸式刷剧、VIP 会员与金币解锁，支持 H5、PC Web、Android、iOS 多端同步。','We bring premium vertical short dramas to users worldwide: immersive feed, VIP and coin unlocks, synced across H5, PC Web, Android and iOS.','世界中のユーザーに高品質な縦型ショートドラマ体験を届けます。没入型フィード、VIP・コイン解除、H5/PC/Android/iOS同期に対応。','전 세계 사용자에게 프리미엄 세로형 숏드라마 경험을 제공합니다. 몰입형 피드, VIP·코인 해금, H5/PC/Android/iOS 동기화를 지원합니다.');
 tr('我已阅读并同意','I have read and agree to the ','以下を読み、同意します：','다음 내용을 읽고 동의합니다: ');
 tr('我知道了','Got it','了解しました','확인');
 tr('下单时间','Time','注文日時','주문 시간');
@@ -2720,9 +2716,6 @@ tr('专属会员标识','VIP badge','会員バッジ','전용 멤버십 배지')
 tr('转账后提交凭证，客服审核到账','Transfer then upload the receipt; support reviews and credits','振込後に証明を提出すると、サポート審査後に反映','이체 후 증빙을 제출하면 고객센터 심사 후 지급');
 tr('状态','Status','ステータス','상태');
 tr('桌面端浏览器','Desktop browser','デスクトップブラウザ','데스크톱 브라우저');
-tr('字幕','CC','字幕','자막');
-tr('字幕语言','Subtitle language','字幕言語','자막 언어');
-tr('字幕语言已更新','Subtitle language updated','字幕言語を更新しました','자막 언어가 변경되었습니다');
 tr('自定义金额（≥ ¥10）','Custom amount (≥ ¥10)','金額を入力（¥10以上）','직접 입력 (¥10 이상)');
 tr('自动','Auto','自動','자동');
 tr('自动解锁下一集','Auto-unlock next episode','次の話を自動解除','다음 화 자동 해금');
@@ -2944,11 +2937,6 @@ function ic(name,cls){
 }
 
 /* ---------- catalog → drama model (deterministic) ---------- */
-/* Per-video subtitle tracks (cue = {s,e,zh,en,ja,ko}). The current three demo clips have no spoken dialogue
-   or burned-in captions, so their tracks are empty and the player shows no overlay text for them.
-   Add cues here when a clip with narration/captions is wired in. */
-const SUBTRACKS={qingqiu:[],luma:[],sound:[]};
-const SUB_NAMES={zh:'中',en:'EN',ja:'日',ko:'한'};
 const COMMENT_NAMES=['追剧少女','夜猫子Luna','阿泽','小满','Kiwi','一颗糖','剧荒星人','James','Momo','橘子汽水','不吃香菜','Elena'];
 const COMMENT_TEXTS=['一口气刷到停不下来，太上头了！','反转一个接一个，根本猜不到结局。','演员颜值在线，节奏也很快。','看到这一段直接破防了…','已经二刷了，细节好多。','求更新快一点！','配角也太出彩了吧。','看到这里我直接拍桌子，太解气了！','推荐给闺蜜了，我们都追疯了。','这个剧的爽点密度好高。','每集都有钩子，根本停不下来。','男主终于支棱起来了！'];
 /* localised pools for the seeded comments (index-aligned with COMMENT_NAMES / COMMENT_TEXTS above) */
@@ -3127,13 +3115,12 @@ function bootDB(){
   }catch(e){}
   if(!DB){
     DB={ v:1, deviceId:'DEV-'+hash((navigator.userAgent||'h5')+Date.now()).toString(36).toUpperCase(), current:null, bound:[], guestUid:null, accounts:{},
-      settings:{lang:'en', sub:'en', quality:'auto', speed:1, autoNext:true},
+      settings:{lang:'en', quality:'auto', speed:1, autoNext:true},
       searchHistory:[], previewLog:[], userComments:{}, rewardAds:{date:'', count:0} };
   }
-  DB.settings=Object.assign({lang:'en', sub:'en', quality:'auto', speed:1, autoNext:true}, DB.settings||{});
+  DB.settings=Object.assign({lang:'en', quality:'auto', speed:1, autoNext:true}, DB.settings||{});
   if(['zh','en','ja','ko'].indexOf(DB.settings.lang)<0) DB.settings.lang='en';
   if(!DB.settings.langPicked) DB.settings.lang='en'; /* default UI language is English until the user explicitly picks one */
-  if(['zh','en','ja','ko'].indexOf(DB.settings.sub)<0) DB.settings.sub='zh';
   DB.searchHistory=DB.searchHistory||[]; DB.previewLog=DB.previewLog||[]; DB.userComments=DB.userComments||{};
   DB.rewardAds=DB.rewardAds||{date:'',count:0}; DB.bound=DB.bound||[];
   ensureDemo(); ensureGuest();
@@ -4226,7 +4213,6 @@ function renderSettings(){
     <div class="n-grouptitle">${t('语言与播放')}</div>
     <div class="n-menu" style="margin-top:0">
       <button class="n-mrow" data-act="lang-open">${ic('globe','l')}<span class="n-grow">${t('界面语言')}</span><span class="val">${LANG_NAMES[lang()]}</span>${ic('chevron','chev')}</button>
-      <button class="n-mrow" data-act="sub-open">${ic('cc','l')}<span class="n-grow">${t('字幕语言')}</span><span class="val">${({zh:'简体中文',en:'English',ja:'日本語',ko:'한국어'})[s.sub]||'简体中文'}</span>${ic('chevron','chev')}</button>
       <button class="n-mrow" data-act="quality-cycle">${ic('film','l')}<span class="n-grow">${t('默认清晰度')}</span><span class="val">${s.quality==='auto'? t('自动'): s.quality}</span>${ic('chevron','chev')}</button>
       <button class="n-mrow" data-act="speed-cycle">${ic('speed','l')}<span class="n-grow">${t('默认倍速')}</span><span class="val">${s.speed}x</span>${ic('chevron','chev')}</button>
       ${sw('toggle-autonext', !!s.autoNext, t('自动解锁下一集'), t('余额充足时自动扣金币解锁下一集并续播，余额不足弹出付费面板'))}
@@ -4303,7 +4289,7 @@ function renderAbout(){
     <div class="n-about">
       <div class="logo">${brandHtml()}</div>
       <div class="ver"><b>VSVShort</b> · H5 v1.0.0 · ${t('海外短剧视频平台')}</div>
-      <p>${t('我们致力于为全球用户提供优质的竖屏短剧观看体验：沉浸式刷剧、多语言字幕、VIP 会员与金币解锁，支持 H5、PC Web、Android、iOS 多端同步。')}</p>
+      <p>${t('我们致力于为全球用户提供优质的竖屏短剧观看体验：沉浸式刷剧、VIP 会员与金币解锁，支持 H5、PC Web、Android、iOS 多端同步。')}</p>
       <p>${t('平台采用海外对象存储与 CDN 加速分发，支持 Stripe、USDT 及人工充值等多种支付方式，让海外用户随时随地畅看短剧。')}</p>
       <div class="n-contact">
         <a href="https://discord.com/" target="_blank" rel="noopener"><span class="ic">${ic('discord')}</span><div><b>Discord ${t('社群')}</b><span>${t('加入社区，反馈问题与获取福利')}</span></div></a>
@@ -4386,7 +4372,7 @@ function demoList(){ return (typeof window!=='undefined' && window.NS_DEMO_VIDEO
 function demoForIndex(i){ const L=demoList(); return L.length? L[((i%L.length)+L.length)%L.length] : null; }
 function demoForDrama(did){ return demoForIndex(did); }
 function demoForEp(did, ep){ return demoForIndex(did + (ep||1) - 1); }
-var PL={ id:0, ep:1, t:0, dur:0, playing:false, timer:null, speed:1, quality:'auto', sub:'en', land:false, ended:false, buf:false, openEps:false, lastSave:0, subLine:-1, autoNextTimer:null, bufTimer:null, fast:false, fastRate:2, muted:true };
+var PL={ id:0, ep:1, t:0, dur:0, playing:false, timer:null, speed:1, quality:'auto', land:false, ended:false, buf:false, openEps:false, lastSave:0, autoNextTimer:null, bufTimer:null, fast:false, fastRate:2, muted:true };
 
 function feedOrder(startId){
   let ids;
@@ -4660,7 +4646,6 @@ function renderPlayerHtml(ctx){
         </div>
         <div class="n-pstage">
           <div class="n-pshade"></div>
-          <div class="n-psub" id="ns-psub"></div>
           <div class="n-pload" id="ns-pload" hidden><div class="n-spin"></div><span>${t('缓冲中')}…</span></div>
           <button class="n-pcenter hide" id="ns-pcenter" data-act="p-toggle" aria-label="${t('播放 / 暂停')}">${ic('play','lg fill')}</button>
           <div class="n-pfast" id="ns-pfast" hidden><b id="ns-pfastrate">2x</b><span>${t('倍速播放中')}</span></div>
@@ -4685,7 +4670,6 @@ function renderPlayerHtml(ctx){
             <div class="n-pactions">
               <button data-act="p-speed" id="ns-pspeed">1x</button>
               <button data-act="p-quality" id="ns-pquality">${t('自动')}</button>
-              <button data-act="p-sub" id="ns-psubbtn">${t('字幕')}·${SUB_NAMES[DB.settings.sub]||'中'}</button>
               <button data-act="p-rotate" aria-label="${t('横竖屏切换')}">${ic('rotate','sm')}</button>
             </div>
           </div>
@@ -4720,7 +4704,7 @@ function afterPlay(ctx){
   const d=DRAMAS[+ctx.seg[1]]; if(!d) return;
   let ep=parseInt(ctx.seg[2]||'1',10); if(!(ep>=1&&ep<=d.epCount)) ep=1;
   PL.id=d.id; PL.ep=ep; PL.speed=Number(DB.settings.speed)||1; PL.quality=DB.settings.quality||'auto';
-  PL.sub=(DB.settings.sub||'en'); PL.land=false; PL.ended=false; PL.buf=false; PL.openEps=false; PL.lastSave=0; PL.subLine=-1;
+  PL.land=false; PL.ended=false; PL.buf=false; PL.openEps=false; PL.lastSave=0;
   const ae=q('#ns-autonext');
   if(ae) ae.addEventListener('change',()=>{ DB.settings.autoNext=ae.checked; saveDB(); toast(ae.checked? t('已开启自动解锁下一集') : t('已关闭自动解锁下一集')); });
   const prog=q('#ns-pprog');
@@ -4731,9 +4715,8 @@ function afterPlay(ctx){
     if(epUnlocked(acc(), DRAMAS[PL.id], PL.ep)){
       const v=q('#ns-pvideo');
       const dur=(v && isFinite(v.duration) && v.duration>0)? v.duration : PL.dur;
-      PL.t=ratio*dur; PL.ended=false; PL.subLine=-1;
+      PL.t=ratio*dur; PL.ended=false;
       if(v && v.getAttribute('src')){ try{ v.currentTime=PL.t; }catch(err){} }
-      syncSubtitle();
       updatePlayerUI(); updatePlayerProgress();
     }
   });
@@ -4748,8 +4731,7 @@ function afterPlay(ctx){
     v.addEventListener('playing', ()=>{ PL.playing=true; PL.buf=false; const l=q('#ns-pload'); if(l) l.hidden=true; updatePlayerUI(); });
     v.addEventListener('waiting', ()=>{ if(v.paused) return; PL.buf=true; const l=q('#ns-pload'); if(l) l.hidden=false; });
     const clearBuf=()=>{ if(v.paused) return; PL.buf=false; const l=q('#ns-pload'); if(l) l.hidden=true; };
-    v.addEventListener('seeked', ()=>{ clearBuf(); syncSubtitle(); });
-    v.addEventListener('timeupdate', ()=>{ syncSubtitle(); });
+    v.addEventListener('seeked', ()=>{ clearBuf(); });
     v.addEventListener('canplay', clearBuf);
     v.addEventListener('pause', ()=>{ stopFastPlayback(); if(!PL.ended && PL.playing && v.paused){ PL.playing=false; updatePlayerUI(); } });
     v.addEventListener('ended', ()=>{ stopFastPlayback(); if(!PL.ended) onVideoEnded(); });
@@ -4996,10 +4978,9 @@ function loadEp(ep, opts){
   clearTimeout(PL.autoNextTimer); clearTimeout(PL.bufTimer);
   stopFastPlayback();
   if(PD.open) pdReset(false);
-  PL.ep=ep; PL.t=0; PL.dur=d.epDur(ep); PL.ended=false; PL.subLine=-1; PL.buf=false;
+  PL.ep=ep; PL.t=0; PL.dur=d.epDur(ep); PL.ended=false; PL.buf=false;
   try{ history.replaceState(null,'', location.pathname+location.search+'#/play/'+d.id+'/'+ep); }catch(e){}
   const pend=q('#ns-pend'); if(pend){ pend.hidden=true; pend.innerHTML=''; }
-  const sub=q('#ns-psub'); if(sub){ sub.textContent=''; sub.classList.remove('on'); }
   const unlocked=epUnlocked(a,d,ep);
   const v=q('#ns-pvideo');
   if(v){
@@ -5025,7 +5006,6 @@ function loadEp(ep, opts){
   }
   updatePlayerUI();
   updatePlayerProgress();
-  syncSubtitle();
   prepPreviewAround();
   saveProgress(true);
   if(PL.openEps) renderEpPanel();
@@ -5050,8 +5030,7 @@ function resumePlayerFromStart(){
   stopFastPlayback();
   const v=q('#ns-pvideo');
   const lock=q('#ns-plock'); if(lock) lock.hidden=true;
-  PL.ended=false; PL.t=0; PL.subLine=-1; PL.playing=true; PL.buf=true;
-  const sub=q('#ns-psub'); if(sub){ sub.textContent=''; sub.classList.remove('on'); }
+  PL.ended=false; PL.t=0; PL.playing=true; PL.buf=true;
   if(v){
     const dvR=demoForEp(PL.id, PL.ep);
     if(dvR && dvR.src && v.dataset.vid!==dvR.id){ v.dataset.vid=dvR.id; v.dataset.hasSrc='1'; v.src=dvR.src; }
@@ -5061,7 +5040,6 @@ function resumePlayerFromStart(){
     syncPlayerMute();
     vPlaySafe();
   }
-  syncSubtitle();
   updatePlayerUI();
   updatePlayerProgress();
 }
@@ -5092,7 +5070,6 @@ function updatePlayerUI(){
   const vd=q('#ns-pvideo'); if(vd) vd.classList.toggle('paused', !PL.playing);
   const sp=q('#ns-pspeed'); if(sp) sp.textContent=PL.speed+'x';
   const qu=q('#ns-pquality'); if(qu) qu.textContent=PL.quality==='auto'? t('自动') : PL.quality;
-  const sb=q('#ns-psubbtn'); if(sb) sb.textContent=t('字幕')+'·'+(SUB_NAMES[PL.sub]||'中');
   const nx=q('#ns-pnext');
   if(nx) nx.textContent = PL.ep>=d.epCount? t('已是最新一集') : t('下一集')+' · '+t('第{n}集').replace('{n}',PL.ep+1)+(epUnlocked(a,d,PL.ep+1)? '' : ' · '+t('需解锁'));
   const ui=q('#ns-punlockinfo'); if(ui) ui.textContent=t('金币')+' '+a.coins+(vipActive(a)? ' · VIP':'');
@@ -5114,31 +5091,11 @@ function saveProgress(silent){
   pushHistory(a, PL.id, PL.ep, PL.t);
   saveDB(); PL.lastSave=Date.now();
 }
-/* subtitle track: per-demo-clip cues, strictly time-synced (see SUBTRACKS in data.js; empty = clip has no captions) */
-function subCueAt(track, t){
-  if(!track || !track.length) return null;
-  for(let i=0;i<track.length;i++){ const c=track[i]; if(t>=c.s && t<c.e) return c; }
-  return null;
-}
-function syncSubtitle(){
-  const el=q('#ns-psub'); if(!el) return;
-  const v=q('#ns-pvideo'), lock=q('#ns-plock');
-  let text='';
-  if(DRAMAS[PL.id] && !PL.ended && (!lock || lock.hidden)){
-    const dv=demoForEp(PL.id, PL.ep);
-    const track=(dv && typeof SUBTRACKS!=='undefined' && SUBTRACKS[dv.id]) || [];
-    const t=(v && isFinite(v.currentTime)) ? v.currentTime : (PL.t||0);
-    const cue=subCueAt(track, t);
-    if(cue) text=String(cue[PL.sub]||cue.zh||'');
-  }
-  if(el.textContent!==text){ el.textContent=text; el.classList.toggle('on', !!text); }
-}
 function playerTick(){
   const d=DRAMAS[PL.id]; if(!d) return;
   const v=q('#ns-pvideo'); if(!v) return;
   if(isFinite(v.duration) && v.duration>0 && Math.abs(PL.dur-v.duration)>0.01) PL.dur=v.duration;
   if(v.ended && !PL.ended){ if(epUnlocked(acc(),d,PL.ep)) onEpEnd(d,acc()); return; }
-  syncSubtitle();
   if(!PL.playing || PL.ended || v.paused) return;
   PL.t=v.currentTime;
   updatePlayerProgress();
@@ -5147,7 +5104,6 @@ function playerTick(){
 function onEpEnd(d,a){
   PL.ended=true; PL.playing=false;
   saveProgress(true); updatePlayerUI(); updatePlayerProgress();
-  syncSubtitle();
   const ep=PL.ep;
   if(ep>=d.epCount){ showEndRecommend(); return; }
   const next=ep+1;
@@ -5569,17 +5525,7 @@ function openLangSheet(){
       <span class="av">${({zh:'中',en:'EN',ja:'日',ko:'한'})[l]}</span>
       <div class="bd"><b>${LANG_NAMES[l]}</b><span style="font-family:Consolas,Menlo,monospace;letter-spacing:.8px">${({zh:'zh-CN',en:'en-US',ja:'ja-JP',ko:'ko-KR'})[l]}</span></div>
       ${cur===l? `<span class="ck">${ic('check')}</span>`:''}</button>`).join('')}
-    <p class="n-xs n-dim" style="margin:8px 0 0;line-height:1.6">${t('界面文案、分类、会员套餐、支付页面与字幕均支持中英日韩四语；短剧内容的多语言版本由后台内容管理配置。')}</p>`;
-  openSheet(html);
-}
-function openSubSheet(){
-  const cur=DB.settings.sub||'en';
-  const html=`<div class="n-sheet-h"><b>${t('字幕语言')}</b><button class="n-ib plain" data-act="sheet-close" aria-label="${t('关闭')}">${ic('close')}</button></div>
-    ${Object.keys(SUB_NAMES).map(l=>`<button class="n-accrow ${cur===l?'cur':''}" data-act="sub-set" data-l="${l}">
-      <span class="av">${SUB_NAMES[l]}</span>
-      <div class="bd"><b>${({zh:'简体中文',en:'English',ja:'日本語',ko:'한국어'})[l]}</b><span>${t('视频字幕')}</span></div>
-      ${cur===l? `<span class="ck">${ic('check')}</span>`:''}</button>`).join('')}
-    <p class="n-xs n-dim" style="margin:8px 0 0;line-height:1.6">${t('首期支持中、英、日、韩四语字幕，播放中也可随时切换。')}</p>`;
+    <p class="n-xs n-dim" style="margin:8px 0 0;line-height:1.6">${t('界面文案、分类、会员套餐、支付页面均支持中英日韩四语；短剧内容的多语言版本由后台内容管理配置。')}</p>`;
   openSheet(html);
 }
 function openSessionInfo(){
@@ -5911,14 +5857,6 @@ const ACTIONS={
     renderTabbar(); applyLangDom(); renderHomeExtras(); rerender();
     toast(t('界面语言已切换')+'：'+LANG_NAMES[l]);
   },
-  'sub-open':()=>openSubSheet(),
-  'sub-set':(el)=>{
-    const l=el.dataset.l;
-    if(['zh','en','ja','ko'].indexOf(l)<0) return;
-    DB.settings.sub=l; saveDB();
-    closeSheet(true); rerender();
-    toast(t('字幕语言已更新')+'：'+({zh:'简体中文',en:'English',ja:'日本語',ko:'한국어'})[l]);
-  },
   'quality-cycle':()=>{
     const arr=['auto','1080P','720P','480P']; const s=DB.settings;
     s.quality=arr[(arr.indexOf(s.quality)+1)%arr.length]; saveDB(); rerender();
@@ -5990,7 +5928,7 @@ const ACTIONS={
     if(!DRAMAS[PL.id]) return;
     if(q('#ns-plock') && !q('#ns-plock').hidden) return;
     const v=q('#ns-pvideo'); if(!v) return;
-    if(PL.ended || v.ended){ PL.ended=false; PL.t=0; PL.subLine=-1; try{ v.currentTime=0; }catch(e){} }
+    if(PL.ended || v.ended){ PL.ended=false; PL.t=0; try{ v.currentTime=0; }catch(e){} }
     if(v.paused){
       if(!epUnlocked(acc(), DRAMAS[PL.id], PL.ep)) return;
       PL.playing=true; PL.buf=true;
@@ -6032,13 +5970,6 @@ const ACTIONS={
       updatePlayerUI();
       toast(t('清晰度已切换为')+' '+(next==='auto'? t('自动'):next)+' · '+t('播放已恢复'));
     }, 620);
-  },
-  'p-sub':()=>{
-    const arr=['zh','en','ja','ko'];
-    const next=arr[(arr.indexOf(PL.sub)+1)%arr.length];
-    PL.sub=next; DB.settings.sub=next; saveDB(); PL.subLine=-1;
-    syncSubtitle();
-    updatePlayerUI(); toast(t('字幕语言')+'：'+({zh:'简体中文',en:'English',ja:'日本語',ko:'한국어'})[next]);
   },
   'p-rotate':()=>{
     PL.land=!PL.land;
