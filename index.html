@@ -1482,7 +1482,7 @@ main{background:#070f15} /* matches .hero gradient end stop */
 /* pages that show the bottom tabbar (VIP) keep the CTA bar floating above it */
 #app.has-tabbar .n-fixedbar{bottom:calc(64px + env(safe-area-inset-bottom));border-bottom:1px solid transparent;border-radius:18px 18px 0 0;box-shadow:0 -18px 40px -22px rgba(0,0,0,.95)}
 #app.has-tabbar .n-view.has-bar{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
-.n-viphero p{max-width:none;text-wrap:balance}
+.n-viphero p{max-width:none}
 /* selected episode always wins over the locked style */
 .n-ep.lock.cur,.n-ep.free.cur{background:var(--g-grad);color:var(--g-ink);border-color:transparent;box-shadow:0 8px 18px -8px rgba(125,255,69,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 .n-ep.lock.cur small{color:#0b3a12}
@@ -1497,7 +1497,7 @@ main{background:#070f15} /* matches .hero gradient end stop */
 /* pages that show the bottom tabbar (VIP) keep the CTA bar floating above it */
 #app.has-tabbar .n-fixedbar{bottom:calc(64px + env(safe-area-inset-bottom));border-bottom:1px solid transparent;border-radius:18px 18px 0 0;box-shadow:0 -18px 40px -22px rgba(0,0,0,.95)}
 #app.has-tabbar .n-view.has-bar{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
-.n-viphero p{max-width:none;text-wrap:balance}
+.n-viphero p{max-width:none}
 /* selected episode always wins over the locked style */
 .n-ep.lock.cur,.n-ep.free.cur{background:var(--g-grad);color:var(--g-ink);border-color:transparent;box-shadow:0 8px 18px -8px rgba(125,255,69,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 .n-ep.lock.cur small{color:#0b3a12}
@@ -1924,206 +1924,179 @@ html{scrollbar-color:#263845 #050b10}
 }
 
 
-/* ---------- 38. VIP centre · neon-green premium redesign (brand-consistent, looping motion) ---------- */
+/* ---------- 38. VIP centre · quiet premium (fluorescent-green accent, minimal chrome) ---------- */
 .n-vipview{--vp-hi:#d9ff8c;--vp-ink:#04140a}
-.n-vipview .n-sechead h4:before{background:var(--g-grad);box-shadow:0 0 10px rgba(125,255,69,.55)}
-.n-vipview .n-sechead h4{color:#F2F8FB}
+.n-vipview .n-sec{margin-top:28px}
+.n-vipview .n-sechead{margin-bottom:12px;padding:0 2px}
+.n-vipview .n-sechead h4{font-size:16px;font-weight:700;letter-spacing:.6px;color:#F2F8FB}
+.n-vipview .n-sechead h4:before{display:none}
+.n-vipview .n-sechead .n-dim{font-size:11px;letter-spacing:.2px;color:#7E9588}
+
 /* membership card */
 .n-vipview .n-viphero{
-  margin:8px 16px 0;padding:20px 20px 16px;border-radius:24px;overflow:hidden;position:relative;
+  margin:10px 16px 0;padding:22px 20px 18px;border-radius:26px;overflow:hidden;position:relative;
   background:
-    radial-gradient(120% 96% at 100% 0%,rgba(125,255,69,.26) 0%,rgba(125,255,69,.07) 38%,transparent 62%),
-    radial-gradient(90% 84% at 0% 100%,rgba(34,220,160,.18) 0%,transparent 60%),
-    linear-gradient(150deg,#0e2318 0%,#0a161c 46%,#070f15 100%);
-  border:1px solid rgba(125,255,69,.40);
-  box-shadow:inset 0 1px 0 rgba(217,255,140,.24),inset 0 0 0 1px rgba(255,255,255,.03),0 30px 60px -32px rgba(0,0,0,.95),0 0 44px -24px rgba(125,255,69,.36);
-  animation:vipCardGlow 5.2s ease-in-out infinite;
+    radial-gradient(110% 90% at 100% 0%,rgba(125,255,69,.18) 0%,rgba(125,255,69,.04) 40%,transparent 64%),
+    linear-gradient(155deg,#0d1f16 0%,#0a151b 52%,#070f14 100%);
+  border:1px solid rgba(125,255,69,.26);
+  box-shadow:inset 0 1px 0 rgba(217,255,140,.18),0 30px 60px -36px rgba(0,0,0,.95);
+  animation:vipCardGlow 6s ease-in-out infinite;
 }
 @keyframes vipCardGlow{
-  0%,100%{box-shadow:inset 0 1px 0 rgba(217,255,140,.22),inset 0 0 0 1px rgba(255,255,255,.03),0 30px 60px -32px rgba(0,0,0,.95),0 0 42px -26px rgba(125,255,69,.32)}
-  50%{box-shadow:inset 0 1px 0 rgba(217,255,140,.34),inset 0 0 0 1px rgba(255,255,255,.04),0 30px 60px -32px rgba(0,0,0,.95),0 0 66px -20px rgba(125,255,69,.62)}
+  0%,100%{box-shadow:inset 0 1px 0 rgba(217,255,140,.16),0 30px 60px -36px rgba(0,0,0,.95),0 0 38px -30px rgba(125,255,69,.20);border-color:rgba(125,255,69,.22)}
+  50%{box-shadow:inset 0 1px 0 rgba(217,255,140,.30),0 30px 60px -36px rgba(0,0,0,.95),0 0 56px -24px rgba(125,255,69,.46);border-color:rgba(125,255,69,.40)}
 }
 .n-vipview .n-viphero:before{content:none;display:none}
-@keyframes vipStripes{from{background-position:0 0}to{background-position:26px 0}}
 .n-vipview .n-viphero:after{
-  content:"";position:absolute;top:-60%;left:-90%;width:55%;height:220%;border-radius:0;pointer-events:none;
-  background:linear-gradient(100deg,transparent 0%,rgba(200,255,140,.14) 42%,rgba(240,255,225,.30) 50%,rgba(200,255,140,.14) 58%,transparent 100%);
-  transform:rotate(8deg);animation:vipSheen 5.6s ease-in-out infinite;
+  content:"";position:absolute;top:-60%;left:-95%;width:52%;height:220%;border-radius:0;pointer-events:none;z-index:1;
+  background:linear-gradient(100deg,transparent 0%,rgba(200,255,140,.07) 42%,rgba(240,255,225,.16) 50%,rgba(200,255,140,.07) 58%,transparent 100%);
+  transform:rotate(8deg);animation:vipSheen 8.5s ease-in-out infinite;
 }
-@keyframes vipSheen{0%,56%{left:-95%}86%,100%{left:155%}}
+@keyframes vipSheen{0%,62%{left:-95%}92%,100%{left:160%}}
 .n-vc-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .n-vc-brand{display:inline-flex;align-items:center;gap:8px;min-width:0}
-.n-vc-brand .em{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;color:#04140a;
-  background:var(--g-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 18px -8px rgba(125,255,69,.75);
-  animation:vipEmPulse 3.6s ease-in-out infinite;
-}
+.n-vc-brand .em{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;color:#04140a;
+  background:var(--g-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);animation:vipEmPulse 4.2s ease-in-out infinite}
 @keyframes vipEmPulse{
-  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -8px rgba(125,255,69,.55)}
-  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 8px 24px -6px rgba(125,255,69,.98)}
+  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px -8px rgba(125,255,69,.5)}
+  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 6px 20px -6px rgba(125,255,69,.9)}
 }
-.n-vc-brand .em .n-ic{width:18px;height:18px}
-.n-vc-brand .nm{display:inline-flex;align-items:center;font-size:15px;font-weight:800;letter-spacing:.2px;color:#F4FBF6;white-space:nowrap}
+.n-vc-brand .em .n-ic{width:15px;height:15px}
+.n-vc-brand .nm{display:inline-flex;align-items:center;font-size:14px;font-weight:800;letter-spacing:.2px;color:#F4FBF6;white-space:nowrap}
 .n-vc-brand .nm b{font-weight:800;background:var(--g-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.n-vc-brand .nm i{margin-left:7px;padding:2px 6px 2px 7px;border-radius:5px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:1.6px;color:#c8ff9a;background:rgba(125,255,69,.12);border:1px solid rgba(125,255,69,.42)}
-.n-vc-plan{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;height:26px;padding:0 10px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap;color:#c9ffa0;background:rgba(125,255,69,.12);border:1px solid rgba(125,255,69,.4)}
-.n-vc-plan .n-ic{width:12px;height:12px;color:#b9ff8f}
-.n-vc-plan:not(.off):before{content:"";width:6px;height:6px;border-radius:50%;background:#7dff45;box-shadow:0 0 8px #7dff45;animation:vipDot 1.8s ease-in-out infinite}
-.n-vc-plan.off{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#A9BCB2}
-.n-vc-mid{position:relative;z-index:2;margin-top:26px}
-.n-vc-kicker{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:2.6px;color:rgba(125,255,69,.78)}
-.n-vc-kicker:before{content:"";width:5px;height:5px;border-radius:50%;background:#7dff45;box-shadow:0 0 10px #7dff45;animation:vipDot 2.2s ease-in-out infinite}
-@keyframes vipDot{0%,100%{opacity:.4;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
-.n-vc-title{margin-top:7px;font-size:30px;font-weight:900;line-height:1.15;letter-spacing:1px;
-  background:linear-gradient(100deg,#f2ffe0 0%,#d6ff5e 34%,#7dff45 64%,#22dca0 100%);
-  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 16px rgba(125,255,69,.32));
-  animation:vipTitleFlow 5.5s ease-in-out infinite alternate;
-}
+.n-vc-brand .nm i{margin-left:7px;padding:2px 5px;border-radius:4px;font-style:normal;font-size:9px;font-weight:700;letter-spacing:1.4px;color:#b9ff8f;background:transparent;border:1px solid rgba(125,255,69,.34)}
+.n-vc-plan{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;height:24px;padding:0 10px;border-radius:12px;font-size:10.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;color:#c9ffa0;background:rgba(125,255,69,.08);border:1px solid rgba(125,255,69,.26)}
+.n-vc-plan:not(.off):before{content:"";width:5px;height:5px;border-radius:50%;background:#7dff45;box-shadow:0 0 6px rgba(125,255,69,.8);animation:vipDot 2.4s ease-in-out infinite}
+.n-vc-plan.off{color:#93A89B;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+@keyframes vipDot{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.n-vc-mid{position:relative;z-index:2;margin-top:30px}
+.n-vc-kicker{font-size:9px;font-weight:600;letter-spacing:2.8px;color:rgba(125,255,69,.66)}
+.n-vc-title{margin-top:9px;font-size:31px;font-weight:800;line-height:1.18;letter-spacing:.5px;
+  background:linear-gradient(100deg,#F4FFE6 0%,#D6FF7A 52%,#9BFF5C 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none;animation:none}
+.n-viphero.off .n-vc-title{background:linear-gradient(100deg,#EEF5F0 0%,#B9CCC1 58%,#8AA094 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.n-viphero.on .n-vc-title{background-size:220% 100%;animation:vipTitleFlow 7s ease-in-out infinite alternate}
 @keyframes vipTitleFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-.n-viphero.off .n-vc-title{background:linear-gradient(100deg,#E9F3EC 0%,#B4C8BC 55%,#7F978A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none;animation:none}
-.n-vc-sub{margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#B9CFC2;max-width:88%}
-.n-vc-valid{position:relative;z-index:2;margin-top:16px}
+.n-vc-sub{margin-top:10px;font-size:12.5px;line-height:1.6;font-weight:400;color:#A9BFB3;max-width:90%}
+.n-vc-valid{position:relative;z-index:2;margin-top:22px}
 .n-vc-days{display:flex;align-items:baseline;gap:4px}
-.n-vc-days b{font-size:24px;font-weight:900;line-height:1;color:#d9ff8c;font-variant-numeric:tabular-nums;animation:vipDaysGlow 2.8s ease-in-out infinite}
-@keyframes vipDaysGlow{0%,100%{text-shadow:0 0 0 rgba(125,255,69,0)}50%{text-shadow:0 0 16px rgba(125,255,69,.65)}}
-.n-vc-days span{font-size:11.5px;font-weight:700;color:#a8ff72}
-.n-vc-days em{margin-left:8px;font-style:normal;font-size:10.5px;color:rgba(125,255,69,.72)}
-.n-vc-bar{margin-top:9px;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
-.n-vc-bar i{position:relative;display:block;height:100%;border-radius:5px;overflow:hidden;background:var(--g-grad);box-shadow:0 0 14px rgba(125,255,69,.6)}
-.n-vc-bar i:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:vipBarShine 2.4s ease-in-out infinite}
+.n-vc-days b{font-size:23px;font-weight:800;line-height:1;color:#d9ff8c;font-variant-numeric:tabular-nums;animation:vipDaysGlow 3.4s ease-in-out infinite}
+@keyframes vipDaysGlow{0%,100%{text-shadow:0 0 0 rgba(125,255,69,0)}50%{text-shadow:0 0 14px rgba(125,255,69,.55)}}
+.n-vc-days span{font-size:11px;font-weight:600;color:#a8ff72}
+.n-vc-days em{margin-left:8px;font-style:normal;font-size:10.5px;color:#7F9688}
+.n-vc-bar{margin-top:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.n-vc-bar i{position:relative;display:block;height:100%;border-radius:3px;overflow:hidden;background:var(--g-grad)}
+.n-vc-bar i:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:vipBarShine 3s ease-in-out infinite}
 @keyframes vipBarShine{0%{left:-45%}60%,100%{left:112%}}
-.n-vc-meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.5px;color:#9DB3A6;font-variant-numeric:tabular-nums;white-space:nowrap}
-.n-vc-off{position:relative;z-index:2;display:flex;align-items:flex-start;gap:7px;margin-top:16px;padding:9px 11px;border-radius:12px;font-size:11px;font-weight:600;line-height:1.45;color:#c9e6d4;background:rgba(125,255,69,.08);border:1px solid rgba(125,255,69,.22)}
-.n-vc-off .n-ic{width:14px;height:14px;flex-shrink:0;margin-top:1px;color:#b9ff8f}
-.n-vc-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;padding-top:11px;border-top:1px solid rgba(125,255,69,.18);font-size:10px;font-weight:700;color:rgba(125,255,69,.74);white-space:nowrap}
-.n-vc-foot .no{min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px;font-variant-numeric:tabular-nums}
-.n-vc-foot .ec{font-size:8.5px;letter-spacing:1.8px;color:rgba(255,255,255,.32);flex-shrink:0}
-.n-vc-mark{position:absolute;right:-16px;bottom:-24px;z-index:1;width:156px;height:156px;color:rgba(125,255,69,.10);pointer-events:none;animation:vipCrownFloat 6s ease-in-out infinite}
-@keyframes vipCrownFloat{0%,100%{transform:rotate(-12deg) translateY(0);opacity:.8}50%{transform:rotate(-7deg) translateY(-7px);opacity:1}}
-.n-vc-mark .n-ic{width:100%;height:100%}
-/* privileges */
-.n-vbene-tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;font-size:10.5px;font-weight:700;letter-spacing:.2px;white-space:nowrap;color:#c9ffa0;background:rgba(125,255,69,.1);border:1px solid rgba(125,255,69,.28)}
-.n-vbene-tag .n-ic{width:11px;height:11px;color:#b9ff8f}
-.n-vbene-tag.on{color:#d9ffb0;background:rgba(125,255,69,.16);border-color:rgba(125,255,69,.46)}
-.n-vbene-tag.on .n-ic{color:#d9ffb0}
-.n-vipview .n-bene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 16px;margin-top:0}
-.n-vipview .n-bene div{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;padding:13px 12px;border-radius:15px;text-align:left;overflow:hidden;
-  background:linear-gradient(140deg,rgba(125,255,69,.09) 0%,rgba(125,255,69,.015) 46%,rgba(255,255,255,.02) 100%),#0b161e;
-  border:1px solid rgba(125,255,69,.16);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);}
-.n-vipview .n-bene div:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--g-grad);box-shadow:0 0 8px rgba(125,255,69,.6)}
-.n-vipview .n-bene .ic{position:relative;width:38px;height:38px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;color:#c8ff9a;
-  background:linear-gradient(140deg,rgba(125,255,69,.24),rgba(125,255,69,.05));border:1px solid rgba(125,255,69,.3);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
-.n-vipview .n-bene div:nth-child(1) .ic{animation-delay:0s}
-.n-vipview .n-bene div:nth-child(2) .ic{animation-delay:.4s}
-.n-vipview .n-bene div:nth-child(3) .ic{animation-delay:.8s}
-.n-vipview .n-bene div:nth-child(4) .ic{animation-delay:1.2s}
-.n-vipview .n-bene div:nth-child(5) .ic{animation-delay:1.6s}
-.n-vipview .n-bene div:nth-child(6) .ic{animation-delay:2s}
-@keyframes vipIconGlow{
-  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 0 rgba(125,255,69,0)}
-  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 20px -2px rgba(125,255,69,.6)}
-}
-.n-vipview .n-bene .ic .n-ic{width:19px;height:19px;color:#c8ff9a;filter:none}
-.n-vipview .n-bene .ok{position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;color:#04140a;background:var(--g-grad);border:1.5px solid #0b161e;animation:vipBadgePulse 2.8s ease-in-out infinite}
-@keyframes vipBadgePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(125,255,69,.55)}50%{transform:scale(1.1);box-shadow:0 0 0 4px rgba(125,255,69,0)}}
-.n-vipview .n-bene .ok .n-ic{width:9px;height:9px;color:#04140a;stroke:#04140a;filter:none}
+.n-vc-meta{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:10.5px;color:#82998C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n-vc-off{position:relative;z-index:2;margin-top:24px;font-size:11.5px;font-weight:500;letter-spacing:.2px;line-height:1.6;color:#9FB6A9;text-wrap:balance}
+.n-vc-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:10px;font-weight:500;letter-spacing:.6px;color:#75897D;white-space:nowrap}
+.n-vc-foot .no{min-width:0;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+
+/* privileges — single hairline panel */
+.n-vipview .n-bene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;margin:0 16px;border-radius:20px;overflow:hidden;
+  background:#0a151b;border:1px solid rgba(255,255,255,.07)}
+.n-vipview .n-bene div{position:relative;display:flex;align-items:flex-start;gap:10px;padding:15px 14px;border-radius:0;text-align:left;background:none;border:0;box-shadow:none;overflow:visible}
+.n-vipview .n-bene div:nth-child(odd){border-right:1px solid rgba(255,255,255,.06)}
+.n-vipview .n-bene div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.06)}
+.n-vipview .n-bene .ic{width:20px;height:20px;margin-top:1px;border-radius:0;flex-shrink:0;display:grid;place-items:center;color:#8CFF4F;background:none;border:0;box-shadow:none}
+.n-vipview .n-bene .ic .n-ic{width:18px;height:18px;color:#8CFF4F;filter:none}
 .n-vipview .n-bene .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
-.n-vipview .n-bene .tx b{font-size:12.5px;font-weight:700;line-height:1.25;color:#F2FAF5}
-.n-vipview .n-bene .tx i{font-style:normal;font-size:10px;font-weight:500;line-height:1.35;color:#93A89B}
+.n-vipview .n-bene .tx b{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;line-height:1.3;color:#EAF3EE}
+.n-vipview .n-bene .ok{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:rgba(125,255,69,.16);flex-shrink:0;animation:none}
+.n-vipview .n-bene .ok .n-ic{width:8px;height:8px;color:#9BFF5C;stroke:#9BFF5C;filter:none}
+.n-vipview .n-bene .tx i{font-style:normal;font-size:10.5px;font-weight:400;line-height:1.4;color:#7F9688}
 /* first-purchase ribbon */
-.n-vipview .n-first{margin:14px 16px 0;padding:11px 13px;border-radius:14px;gap:8px;font-size:12px;font-weight:600;color:#d9ffb0;background:linear-gradient(90deg,rgba(125,255,69,.16),rgba(125,255,69,.03));border:1px solid rgba(125,255,69,.3)}
-.n-vipview .n-first .n-ic{color:#b9ff8f;flex-shrink:0}
+.n-vipview .n-first{margin:12px 16px 0;padding:12px 14px;border-radius:16px;gap:8px;font-size:12px;font-weight:500;color:#CFE8BC;background:rgba(125,255,69,.06);border:1px solid rgba(125,255,69,.18)}
+.n-vipview .n-first .n-ic{color:#9BFF5C;flex-shrink:0}
+
 /* plans */
-.n-vipview .n-plans{gap:9px;margin-top:0}
-.n-vipview .n-plan{padding:22px 5px 13px;gap:2px;border-radius:18px;align-items:center;
-  background:linear-gradient(180deg,rgba(125,255,69,.055),rgba(125,255,69,0) 46%),#0b161e;
-  border:1.5px solid rgba(125,255,69,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+.n-vipview .n-plans{gap:8px;margin:0;padding:0 16px}
+.n-vipview .n-plan{padding:24px 4px 14px;gap:2px;border-radius:20px;align-items:center;
+  background:#0a151b;border:1px solid rgba(255,255,255,.08);box-shadow:none;
   transition:transform .14s var(--ease),border-color .18s,background .18s,box-shadow .18s;}
-.n-vipview .n-plan:active{transform:scale(.975)}
-.n-vipview .n-plan .nm{font-size:14px;font-weight:700;color:#F2FAF5}
-.n-vipview .n-plan .du{font-size:10.5px;font-weight:500;color:#8BA095}
-.n-vipview .n-plan .pr{margin-top:9px;gap:3px;flex-wrap:wrap;justify-content:center}
-.n-vipview .n-plan .pr em{font-size:24px;font-weight:900;letter-spacing:-.4px;color:#F1FBF4;font-variant-numeric:tabular-nums}
-.n-vipview .n-plan .pr s{font-size:10.5px;color:#6C7F83}
-.n-vipview .n-plan .off{font-size:10px;font-weight:600;color:#b9ff8f;margin-top:3px;line-height:1.4;min-height:14px}
-.n-vipview .n-plan .avg{font-size:9.5px;color:#8BA095;line-height:1.4;margin-top:2px;text-align:center}
-.n-vipview .n-plan .bt{top:-10px;font-size:10px;padding:2px 9px;border-radius:8px;background:rgba(10,24,17,.94);border:1px solid rgba(125,255,69,.42);color:#c8ff9a;box-shadow:0 6px 14px -8px rgba(0,0,0,.7)}
-.n-vipview .n-plan .bt.g{position:absolute;overflow:hidden;background:var(--g-grad);border:0;color:#04140a;box-shadow:0 6px 16px -6px rgba(125,255,69,.65)}
-.n-vipview .n-plan .bt.g:after{content:"";position:absolute;top:0;bottom:0;left:-55%;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:vipTagShine 3s ease-in-out infinite}
-@keyframes vipTagShine{0%,55%{left:-55%}85%,100%{left:135%}}
-.n-vipview .n-plan.on{border-color:rgba(125,255,69,.85);
-  background:linear-gradient(180deg,rgba(125,255,69,.18),rgba(125,255,69,.03) 56%),#0c1a22;
-  box-shadow:0 0 0 3px rgba(125,255,69,.12),0 20px 38px -22px rgba(125,255,69,.55),inset 0 1px 0 rgba(217,255,140,.26);
-  animation:vipPlanPulse 3.4s ease-in-out infinite;}
+.n-vipview .n-plan:active{transform:scale(.98)}
+.n-vipview .n-plan .nm{font-size:13.5px;font-weight:600;color:#DCE9E1}
+.n-vipview .n-plan .du{font-size:10.5px;font-weight:400;color:#778D81}
+.n-vipview .n-plan .pr{margin-top:10px;gap:3px;flex-wrap:wrap;justify-content:center}
+.n-vipview .n-plan .pr em{font-size:25px;font-weight:800;letter-spacing:-.5px;color:#F1FBF4;font-variant-numeric:tabular-nums}
+.n-vipview .n-plan .avg{font-size:9.5px;color:#778D81;line-height:1.4;margin-top:3px;text-align:center}
+.n-vipview .n-plan .off{font-size:10px;font-weight:600;color:#9BFF5C;margin-top:6px;line-height:1.4;min-height:14px}
+.n-vipview .n-plan .bt{top:-10px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.3px;padding:2px 8px;border-radius:7px;white-space:nowrap;background:#0c1a22;border:1px solid rgba(125,255,69,.32);color:#b9ff8f;box-shadow:none}
+.n-vipview .n-plan .bt.g{overflow:hidden;background:var(--g-grad);border:0;color:#04140a}
+.n-vipview .n-plan .bt.g:after{content:"";position:absolute;top:0;bottom:0;left:-55%;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:vipTagShine 3.6s ease-in-out infinite}
+@keyframes vipTagShine{0%,58%{left:-55%}88%,100%{left:135%}}
+.n-vipview .n-plan.on{border-color:rgba(125,255,69,.62);
+  background:linear-gradient(180deg,rgba(125,255,69,.10),rgba(125,255,69,0) 62%),#0b1a20;
+  animation:vipPlanPulse 4s ease-in-out infinite}
 @keyframes vipPlanPulse{
-  0%,100%{box-shadow:0 0 0 3px rgba(125,255,69,.10),0 18px 34px -24px rgba(125,255,69,.36),inset 0 1px 0 rgba(217,255,140,.2)}
-  50%{box-shadow:0 0 0 4px rgba(125,255,69,.18),0 22px 40px -20px rgba(125,255,69,.72),inset 0 1px 0 rgba(217,255,140,.36)}
+  0%,100%{box-shadow:0 0 0 1px rgba(125,255,69,.18),0 16px 30px -26px rgba(125,255,69,.30)}
+  50%{box-shadow:0 0 0 2px rgba(125,255,69,.34),0 20px 36px -20px rgba(125,255,69,.58)}
 }
 .n-vipview .n-plan.on:after{display:none}
-.n-vipview .n-plan.on .nm{color:#f2ffe0}
-.n-vipview .n-plan.on .pr em{color:#d9ff8c}
-.n-vipview .n-plan.on .du,.n-vipview .n-plan.on .avg{color:#A9C4A2}
-.n-vipview .n-plan .pick{position:absolute;right:6px;top:6px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:#04140a;background:var(--g-grad);box-shadow:0 3px 8px -2px rgba(0,0,0,.65);animation:vipBadgePulse 2.8s ease-in-out infinite}
-.n-vipview .n-plan .pick .n-ic{width:9px;height:9px}
+.n-vipview .n-plan.on .nm{color:#F2FFE0}
+.n-vipview .n-plan.on .pr em{color:#D9FF8C}
+.n-vipview .n-plan.on .avg{color:#92AC9C}
+
 /* bill breakdown */
-.n-vipview .n-vipnote{margin:14px 16px 0;padding:13px 15px 12px;border-radius:18px;font-size:12px;line-height:1.5;color:#B9CFC2;
-  background:linear-gradient(180deg,rgba(125,255,69,.06),rgba(125,255,69,.01) 42%),#0b161e;
-  border:1px solid rgba(125,255,69,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);}
-.n-vipview .n-vipnote .vn-head{display:flex;align-items:center;gap:7px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px dashed rgba(125,255,69,.2);color:#d9ffb0}
-.n-vipview .n-vipnote .vn-head .n-ic{width:16px;height:16px;color:#b9ff8f;flex-shrink:0}
-.n-vipview .n-vipnote .vn-head b{font-size:12.5px;font-weight:700;color:#E9FFD2}
-.n-vipview .n-vipnote .vn-head span{margin-left:auto;font-size:11px;font-weight:600;color:#93A89B;white-space:nowrap}
-.n-vipview .n-vipnote .vn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px}
-.n-vipview .n-vipnote .vn-row>span{color:#93A89B}
-.n-vipview .n-vipnote .vn-row b{font-weight:700;color:#E6F4EA}
-.n-vipview .n-vipnote .vn-row s{color:#73878A}
-.n-vipview .n-vipnote .vn-row em{font-style:normal;font-size:10px;font-weight:500;color:#8AA095;margin-left:3px}
-.n-vipview .n-vipnote .vn-row.total{padding-top:9px;margin-top:5px;border-top:1px dashed rgba(125,255,69,.2)}
-.n-vipview .n-vipnote .vn-row.total>span{font-weight:700;color:#c9e6d4}
-.n-vipview .n-vipnote .vn-row.total b{font-size:21px;font-weight:900;letter-spacing:-.2px;color:#d9ff8c;text-shadow:0 0 18px rgba(125,255,69,.35)}
-.n-vipview .n-vipnote .n-g{color:#b9ff92}
-.n-vipview .n-vipnote .vn-tip{margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.05);font-size:11px;line-height:1.7;color:#8AA095}
-.n-vipview .n-vipnote .vn-tip b{font-weight:600;color:#B9CFC2}
-/* FAQ */
-.n-vipview .n-faq{padding:0 16px}
-.n-vipview .n-faq details{background:#0b161e;border:1px solid rgba(255,255,255,.06);border-radius:14px}
-.n-vipview .n-faq details[open]{border-color:rgba(125,255,69,.28);background:linear-gradient(180deg,rgba(125,255,69,.05),rgba(125,255,69,0) 40%),#0b161e}
-.n-vipview .n-faq summary:after{background:rgba(125,255,69,.12);color:#b9ff8f}
-.n-vipview .n-faq p{color:#A3B5AA}
+.n-vipview .n-vipnote{margin:12px 16px 0;padding:16px 16px 14px;border-radius:20px;font-size:12.5px;line-height:1.5;color:#B9CFC2;
+  background:#0a151b;border:1px solid rgba(255,255,255,.07);box-shadow:none;}
+.n-vipview .n-vipnote .vn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.n-vipview .n-vipnote .vn-head b{font-size:13px;font-weight:600;color:#EAF3EE;letter-spacing:.2px}
+.n-vipview .n-vipnote .vn-head span{font-size:11px;font-weight:400;color:#7F9688;white-space:nowrap}
+.n-vipview .n-vipnote .vn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:12.5px}
+.n-vipview .n-vipnote .vn-row>span{color:#7F9688}
+.n-vipview .n-vipnote .vn-row b{font-weight:600;color:#E6F4EA;font-variant-numeric:tabular-nums}
+.n-vipview .n-vipnote .vn-row s{color:#6E8388;font-variant-numeric:tabular-nums}
+.n-vipview .n-vipnote .vn-row em{font-style:normal;font-size:10px;font-weight:400;color:#7F9688;margin-left:4px}
+.n-vipview .n-vipnote .vn-row.total{margin-top:8px;padding-top:13px;border-top:1px solid rgba(255,255,255,.07)}
+.n-vipview .n-vipnote .vn-row.total>span{font-size:12.5px;font-weight:600;color:#C9DCD1}
+.n-vipview .n-vipnote .vn-row.total b{font-size:22px;font-weight:800;letter-spacing:-.3px;color:#D9FF8C}
+.n-vipview .n-vipnote .n-g{color:#9BFF5C}
+.n-vipview .n-vipnote .vn-tip{margin-top:10px;padding-top:11px;border-top:1px solid rgba(255,255,255,.06);font-size:10.5px;line-height:1.7;color:#778D81}
+.n-vipview .n-vipnote .vn-tip b{font-weight:600;color:#9FB6A9}
+/* FAQ — one quiet panel */
+.n-vipview .n-faq{padding:0;margin:0 16px;background:#0a151b;border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden}
+.n-vipview .n-faq details{margin:0;padding:15px 16px;background:none;border:0;border-radius:0;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.n-vipview .n-faq details:first-child{border-top:0}
+.n-vipview .n-faq details[open]{background:none;border-color:rgba(255,255,255,.06)}
+.n-vipview .n-faq summary{font-weight:500;color:#DCE9E1;align-items:center}
+.n-vipview .n-faq summary:after{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.05);color:#8FA69A;font-size:13px;line-height:1;flex-shrink:0}
+.n-vipview .n-faq p{color:#82998C;font-size:12px;line-height:1.75;margin-top:8px}
 /* fixed purchase bar */
-.n-vipview .n-fixedbar{background:linear-gradient(180deg,rgba(9,20,14,.95),rgba(6,11,14,.985));border-top:1px solid rgba(125,255,69,.24);box-shadow:0 -18px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(217,255,140,.08)}
-.n-vipview .n-fixedbar .pr b{font-size:24px;font-weight:900;letter-spacing:-.3px;color:#d9ff8c;text-shadow:0 0 18px rgba(125,255,69,.35)}
-.n-vipview .n-fixedbar .pr s{color:#7C8F8B}
-.n-vipview .n-fixedbar .pr span{color:#93A89B}
+.n-vipview .n-fixedbar{background:rgba(7,14,12,.94);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -18px 40px -28px rgba(0,0,0,.9)}
+.n-vipview .n-fixedbar .pr b{font-size:22px;font-weight:800;letter-spacing:-.3px;color:#D9FF8C}
+.n-vipview .n-fixedbar .pr s{color:#6E8388}
+.n-vipview .n-fixedbar .pr span{color:#7F9688}
 .n-vipview .n-fixedbar .n-vipbuy{position:relative;overflow:hidden;gap:6px;color:#04140a;background:var(--g-grad);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px -12px rgba(125,255,69,.65);
-  animation:vipBtnGlow 3s ease-in-out infinite;}
+  animation:vipBtnGlow 3.6s ease-in-out infinite}
 @keyframes vipBtnGlow{
-  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px rgba(125,255,69,.55)}
-  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 30px -10px rgba(125,255,69,.92)}
+  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 22px -14px rgba(125,255,69,.5)}
+  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 12px 28px -12px rgba(125,255,69,.85)}
 }
 .n-vipview .n-fixedbar .n-vipbuy .n-ic{width:16px;height:16px;color:#04140a}
-.n-vipview .n-fixedbar .n-vipbuy:after{content:"";position:absolute;top:-20%;left:-70%;width:42%;height:160%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:rotate(12deg);animation:vipBtnSheen 3.6s ease-in-out infinite}
-@keyframes vipBtnSheen{0%,50%{left:-70%}80%,100%{left:140%}}
+.n-vipview .n-fixedbar .n-vipbuy:after{content:"";position:absolute;top:-20%;left:-70%;width:42%;height:160%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(12deg);animation:vipBtnSheen 4.4s ease-in-out infinite}
+@keyframes vipBtnSheen{0%,55%{left:-70%}85%,100%{left:140%}}
 @media (max-width:350px){
-  .n-vipview .n-viphero{padding:18px 16px 14px}
+  .n-vipview .n-viphero{padding:20px 16px 16px;border-radius:22px}
   .n-vc-title{font-size:26px}
-  .n-vc-foot .ec{display:none}
-  .n-vipview .n-bene .tx b{font-size:11.5px}
+  .n-vc-meta{font-size:9.5px}
+  .n-vc-off{font-size:10px;letter-spacing:0}
+  .n-vc-off{font-size:10px;letter-spacing:0}
+  .n-vipview .n-bene div{padding:13px 10px;gap:8px}
+  .n-vipview .n-bene .tx b{font-size:12px}
   .n-vipview .n-bene .tx i{font-size:9.5px}
-  .n-vipview .n-bene div{padding:11px 9px;gap:8px}
-  .n-vipview .n-bene .ic{width:34px;height:34px}
-  .n-vipview .n-fixedbar .pr b{font-size:21px}
+  .n-vipview .n-plan .pr em{font-size:22px}
+  .n-vipview .n-plan .avg{font-size:9px}
+  .n-vipview .n-fixedbar .pr b{font-size:20px}
   .n-vipview .n-fixedbar .n-btn{height:44px;padding:0 16px;font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){
-  .n-vipview .n-viphero,.n-vipview .n-viphero:before,.n-vipview .n-viphero:after,
-  .n-vipview .n-vc-brand .em,.n-vipview .n-vc-kicker:before,.n-vipview .n-vc-plan:not(.off):before,
-  .n-vipview .n-vc-title,.n-vipview .n-vc-days b,.n-vipview .n-vc-bar i:after,.n-vipview .n-vc-mark,
-  .n-vipview .n-bene .ic,.n-vipview .n-bene .ok,.n-vipview .n-plan.on,.n-vipview .n-plan .bt.g:after,
-  .n-vipview .n-plan .pick,.n-vipview .n-fixedbar .n-vipbuy,.n-vipview .n-fixedbar .n-vipbuy:after{animation:none!important}
+  .n-vipview .n-viphero,.n-vipview .n-viphero:after,
+  .n-vipview .n-vc-brand .em,.n-vipview .n-vc-plan:not(.off):before,
+  .n-vipview .n-vc-title,.n-vipview .n-vc-days b,.n-vipview .n-vc-bar i:after,
+  .n-vipview .n-plan.on,.n-vipview .n-plan .bt.g:after,
+  .n-vipview .n-fixedbar .n-vipbuy,.n-vipview .n-fixedbar .n-vipbuy:after{animation:none!important}
   .n-vipview .n-viphero:after,.n-vipview .n-fixedbar .n-vipbuy:after{display:none}
 }
 
@@ -2151,6 +2124,22 @@ main header .line{gap:2px}
   .n-hlang{padding:0 7px 0 8px;gap:3px;font-size:11px}
   .n-hlang .cv{display:none}
   main header{padding-left:14px;padding-right:10px}
+}
+
+/* ---------- 41. Feed: single tap on the stage = pause / resume ---------- */
+.n-fpause{
+  position:absolute;left:50%;top:50%;z-index:3;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;background:rgba(10,18,24,.46);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px -10px rgba(0,0,0,.7);
+  pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.86);
+  transition:opacity .18s ease,transform .22s var(--ease);
+}
+.n-fpause .n-ic{width:32px;height:32px}
+.n-reel.is-paused .n-fpause{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.n-reel.is-paused .n-stage video.n-stage-img{filter:brightness(.84)}
+@media (prefers-reduced-motion:reduce){
+  .n-fpause{transition:opacity .12s linear;transform:translate(-50%,-50%)}
 }
 
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
@@ -2563,6 +2552,7 @@ tr('题材','Genre','ジャンル','장르');
 tr('题材分类','Genres','ジャンル','장르별');
 tr('题材浏览','Browse genres','ジャンルを見る','장르 둘러보기');
 tr('天',' days','日','일');
+tr('/天','/day','/日','/일');
 tr('天前',' days ago','日前','일 전');
 tr('添加到主屏幕，像 App 一样使用','Add to Home Screen and use it like an app','ホーム画面に追加してアプリのように使う','홈 화면에 추가해 앱처럼 사용하세요');
 tr('添加到桌面','Add to Home Screen','ホーム画面に追加','홈 화면에 추가');
@@ -3932,6 +3922,7 @@ function renderVip(){
   const totalDays=curPlan? curPlan.days : 1;
   const pct=active? Math.max(6, Math.min(100, Math.round(days/totalDays*100))) : 0;
   const startedAt=active? (a.vip.startedAt || (a.vip.expiresAt-totalDays*86400e3)) : 0;
+  const du=t('天').trim();
   let hv=0; const us=String(a.uid||'NS'); for(let i=0;i<us.length;i++) hv=(hv*33+us.charCodeAt(i))>>>0;
   const mid=String(8000+hv%1999)+' '+String(100+hv%900);
   const benes=[
@@ -3946,9 +3937,9 @@ function renderVip(){
     ${pageHead(t('VIP 会员'),{right:`<button class="n-ib plain" data-act="go" data-to="#/orders" aria-label="${t('订单记录')}">${ic('list')}</button>`})}
     <div class="n-viphero ${active?'on':'off'}">
       <div class="n-vc-top">
-        <div class="n-vc-brand"><span class="em">${ic('crown','sm')}</span><span class="nm">Star<b>Short</b><i>VIP</i></span></div>
+        <div class="n-vc-brand"><span class="em">${ic('crown','sm')}</span><span class="nm">VSV<b>Short</b><i>VIP</i></span></div>
         ${active
-          ? `<span class="n-vc-plan">${ic('crown','xs')} ${t(a.vip.planName)}</span>`
+          ? `<span class="n-vc-plan">${t(a.vip.planName)}</span>`
           : `<span class="n-vc-plan off">${t('尊贵席位 · 待开启')}</span>`}
       </div>
       <div class="n-vc-mid">
@@ -3958,36 +3949,31 @@ function renderVip(){
       </div>
       ${active? `
       <div class="n-vc-valid">
-        <div class="n-vc-days"><b>${days}</b><span>${t('天')}</span><em>${t('剩余有效期')}</em></div>
+        <div class="n-vc-days"><b>${days}</b><span>${du}</span><em>${t('剩余有效期')}</em></div>
         <div class="n-vc-bar"><i style="width:${pct}%"></i></div>
         <div class="n-vc-meta"><span>${t('有效期至')} ${fmtDay(a.vip.expiresAt)}</span><span>${t('入会日期')} ${fmtDay(startedAt)}</span></div>
       </div>` : `
-      <div class="n-vc-off">${ic('lock','sm')}<span>${t('全站付费剧集 · 免广告 · 1080P 高清 · 专属标识')}</span></div>`}
-      <div class="n-vc-foot">
-        <span class="no">${active? t('会员编号')+' '+mid : 'VSVSHORT'}</span>
-        <span class="ec">PREMIUM · EXCLUSIVE</span>
-      </div>
-      <div class="n-vc-mark">${ic('crown')}</div>
+      <div class="n-vc-off">${t('全站付费剧集 · 免广告 · 1080P 高清 · 专属标识')}</div>`}
+      <div class="n-vc-foot"><span class="no">${active? t('会员编号')+' '+mid : 'VSVSHORT'}</span></div>
     </div>
-    <div class="n-sec" style="margin-top:20px"><div class="n-sechead"><h4>${t('专属权益')}</h4><span class="n-vbene-tag ${active?'on':''}">${ic('crown','xs')} ${active? t('已全部尊享') : t('开通即享')} · 6</span></div></div>
-    <div class="n-bene">${benes.map(([k,tt,ds])=>`<div><span class="ic">${ic(k)}${active?`<span class="ok">${ic('check','xs')}</span>`:''}</span><span class="tx"><b>${tt}</b><i>${ds}</i></span></div>`).join('')}</div>
+    <div class="n-sec"><div class="n-sechead"><h4>${t('专属权益')}</h4><span class="n-xs n-dim">${active? t('已全部尊享') : t('开通即享')} · 6</span></div></div>
+    <div class="n-bene">${benes.map(([k,tt,ds])=>`<div><span class="ic">${ic(k)}</span><span class="tx"><b>${tt}${active?`<span class="ok">${ic('check','xs')}</span>`:''}</b><i>${ds}</i></span></div>`).join('')}</div>
     ${eligible? `<div class="n-first">${ic('gift','sm')}<span>${t('新用户首购优惠：首购券立减 ¥15，已为你自动抵扣')}</span></div>`:''}
-    <div class="n-sec" style="margin-top:20px"><div class="n-sechead"><h4>${t('尊享套餐')}</h4><span class="n-xs n-dim">${active? t('续费将顺延有效期') : t('单次购买 · 到期不自动扣费')}</span></div></div>
+    <div class="n-sec"><div class="n-sechead"><h4>${t('尊享套餐')}</h4><span class="n-xs n-dim">${active? t('续费将顺延有效期') : t('单次购买 · 到期不自动扣费')}</span></div></div>
     <div class="n-plans">${PLANS.map(p=>{
       const q=vipQuote(a,p);
       const save=Math.max(0, p.orig - q.final);
       return `<button class="n-plan ${p.id===VIP_SEL?'on':''}" data-act="vip-plan" data-p="${p.id}">
         ${p.tag? `<i class="bt ${p.id==='y'?'g':''}">${t(p.tag)}</i>`:''}
         <span class="nm">${t(p.name)}</span>
-        <span class="du">${p.days} ${t('天')}</span>
-        <div class="pr"><em>${fmtMoney(q.final)}</em><s>${fmtMoney(p.orig)}</s></div>
+        <span class="du">${p.days} ${du}</span>
+        <div class="pr"><em>${fmtMoney(q.final)}</em></div>
+        <span class="avg">${t('平均')} ${fmtMoney(q.final/p.days)}${t('/天')}</span>
         <span class="off">${save>0? t('立省')+' '+fmtMoney(save) : '&nbsp;'}</span>
-        <span class="avg">${p.bonus? '+'+p.bonus+' '+t('金币')+' · ' : ''}${t('平均')} ${fmtMoney(q.final/p.days)}/${t('天')}</span>
-        ${p.id===VIP_SEL? `<span class="pick">${ic('check','xs')}</span>`:''}
       </button>`;
     }).join('')}</div>
     <div class="n-vipnote">
-      <div class="vn-head">${ic('ticket','sm')}<b>${t('当前选择')}</b><span>${t(plan.name)} · ${plan.days} ${t('天')}</span></div>
+      <div class="vn-head"><b>${t('当前选择')}</b><span>${t(plan.name)} · ${plan.days} ${du}</span></div>
       <div class="vn-row"><span>${t('原价')}</span><s>${fmtMoney(plan.orig)}</s></div>
       <div class="vn-row"><span>${t('促销价')}</span><b>${fmtMoney(plan.price)}</b></div>
       ${quote.couponSum? `<div class="vn-row"><span>${t('优惠券抵扣')}</span><b class="n-g">-${fmtMoney(quote.couponSum)}</b></div>`:''}
@@ -3995,7 +3981,7 @@ function renderVip(){
       <div class="vn-row total"><span>${t('实付')}</span><b class="n-g">${fmtMoney(quote.final)}</b></div>
       <div class="vn-tip"><b>${t('说明')}：</b>${t('VIP 为虚拟服务，开通后立即生效，有效期内无需再消耗金币即可观看全部付费剧集。')}</div>
     </div>
-    <div class="n-sec" style="margin-top:20px"><div class="n-sechead"><h4>${t('常见问题')}</h4></div></div>
+    <div class="n-sec"><div class="n-sechead"><h4>${t('常见问题')}</h4></div></div>
     <div class="n-faq">
       <details><summary>${t('开通后可以看哪些内容？')}</summary><p>${t('有效期内可免费观看平台全部短剧的全部剧集（含付费集），无需再消耗金币。')}</p></details>
       <details><summary>${t('会员到期会自动续费吗？')}</summary><p>${t('不会。本平台为单次购买，到期自动恢复普通用户身份，不会自动扣款。')}</p></details>
@@ -4004,7 +3990,7 @@ function renderVip(){
     </div>
     <div class="n-sec"><div class="n-center n-xs n-dim" style="line-height:1.8">${t('开通即表示同意')}<a class="n-link" data-act="go" data-to="#/doc/subscription">《${t('订阅协议')}》</a></div></div>
     <div class="n-fixedbar">
-      <div class="pr"><b>${fmtMoney(quote.final)}</b>${quote.final<plan.orig?`<s>${fmtMoney(plan.orig)}</s>`:''}<span>${t(plan.name)} · ${plan.days} ${t('天')}${quote.couponSum? ' · '+t('已优惠')+' '+fmtMoney(quote.couponSum):''}</span></div>
+      <div class="pr"><b>${fmtMoney(quote.final)}</b>${quote.final<plan.orig?`<s>${fmtMoney(plan.orig)}</s>`:''}<span>${t(plan.name)} · ${plan.days} ${du}${quote.couponSum? ' · '+t('已优惠')+' '+fmtMoney(quote.couponSum):''}</span></div>
       <button class="n-btn gold n-vipbuy" data-act="vip-buy">${ic('crown','sm')} ${active? t('立即续费') : t('立即开通')}</button>
     </div>
   </div>`;
@@ -4420,7 +4406,8 @@ function renderFeedHtml(ctx){
     const muted=FEED.muted!==false;
     const FEED_KV_COLON=(lang()==='zh'||lang()==='ja')?'：':': ';
     return `<div class="n-reel" data-reel="${i}" data-d="${id}">
-      <div class="n-stage"><video class="n-stage-img paused" muted playsinline webkit-playsinline loop preload="none" poster="${d.img}" disablepictureinpicture data-feed-video="${id}"></video><div class="n-stage-shade"></div></div>
+      <div class="n-stage"><video class="n-stage-img paused" muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture data-feed-video="${id}"></video><div class="n-stage-shade"></div></div>
+      <div class="n-fpause" aria-hidden="true">${ic('play','lg fill')}</div>
       <div class="n-reel-side">
         <button class="n-rail-app" data-act="f-app" aria-label="${t('下载APP')}"><span class="ic">${ic('play','fill sm')}<i></i></span><b>${t('下载APP')}</b></button>
         <button class="n-rail-act ${liked?'on':''}" data-act="f-like" data-d="${id}" aria-label="${t('点赞')}">${ic('heart',liked?'fill':'')}<b data-likes>${fmtCount(d.likes+(liked?1:0))}</b></button>
@@ -4514,6 +4501,8 @@ function afterWatch(){
   if(!reels.length) return;
   FEED.idx=-1; FEED.previewSec=0; FEED.reportAt=0;
   const H=()=>feed.clientHeight||window.innerHeight;
+  /* tap-to-pause bookkeeping: counts only the time the active reel was actually playing */
+  const tp={since:0,total:0};
   function stopTrial(){
     if(FEED.timer){ clearInterval(FEED.timer); FEED.timer=null; }
     if(FEED.autoTimer){ clearInterval(FEED.autoTimer); FEED.autoTimer=null; }
@@ -4525,12 +4514,13 @@ function afterWatch(){
       if(prev){
         const pimg=prev.querySelector('.n-stage-img'); if(pimg) pimg.classList.add('paused');
         const pvid=prev.querySelector('video.n-stage-img');
-        if(pvid){ try{ pvid.pause(); delete pvid.dataset.hasSrc; delete pvid.dataset.vid; pvid.removeAttribute('src'); pvid.load(); }catch(e){} }
+        if(pvid){ try{ pvid.pause(); }catch(e){} } /* keep the decoded frame so swiping back never shows a blank/cover frame */
         if(FEED.previewSec>0) reportPreview(+prev.dataset.d, 1, FEED.previewSec, FEED.previewSec>=15);
       }
     }
-    FEED.idx=i; FEED.previewSec=0; FEED.reportAt=0;
+    FEED.idx=i; FEED.previewSec=0; FEED.reportAt=0; tp.since=0; tp.total=0;
     const reel=reels[i], did=+reel.dataset.d, d=DRAMAS[did];
+    reel.classList.remove('is-paused');
     const pimg=reel.querySelector('.n-stage-img'); if(pimg) pimg.classList.remove('paused');
     const pvid=reel.querySelector('video.n-stage-img');
     const dvFeed=demoForDrama(did);
@@ -4545,10 +4535,28 @@ function afterWatch(){
           reel.classList.toggle('wide', wide);
           if(wide) sampleAmbient(reel, pvid);
         };
-        pvid.addEventListener('loadedmetadata', markWide, {once:true});
+        if(!pvid.dataset.wideBound){
+          pvid.dataset.wideBound='1';
+          pvid.addEventListener('loadedmetadata', markWide);
+          pvid.addEventListener('loadeddata', ()=>{ markWide(); if(reel.classList.contains('wide')) sampleAmbient(reel, pvid); });
+        }
         if(pvid.readyState>=1) markWide();
+        if(pvid.readyState>=2 && reel.classList.contains('wide')) sampleAmbient(reel, pvid);
       }catch(e){}
     }
+    /* warm the next reel so its first frame is already decoded before the user swipes into it */
+    const preloadReel=(j)=>{
+      if(j<0 || j>=reels.length) return;
+      const r=reels[j], rd=+r.dataset.d, rdv=demoForDrama(rd);
+      const rv=r.querySelector('video.n-stage-img'); if(!rv || !rdv || !rdv.src) return;
+      if(rv.dataset.vid===rdv.id) return;
+      rv.dataset.vid=rdv.id; rv.preload='auto'; rv.muted=true; rv.src=rdv.src;
+      const rw=()=>{ const wide=rv.videoWidth>0 && rv.videoWidth>rv.videoHeight*1.05; r.classList.toggle('wide', wide); if(wide && rv.readyState>=2) sampleAmbient(r, rv); };
+      rv.addEventListener('loadedmetadata', rw);
+      rv.addEventListener('loadeddata', rw);
+      try{ rv.load(); }catch(e){}
+    };
+    preloadReel(i+1); preloadReel(i-1);
     const bar=reel.querySelector('.n-trial-bar i'), txt=reel.querySelector('[data-trialtxt]'), over=reel.querySelector('.n-trial-over');
     if(bar) bar.style.width='0%';
     if(txt) txt.textContent='15s';
@@ -4556,7 +4564,8 @@ function afterWatch(){
     const started=Date.now();
     let ambTick=0;
     FEED.timer=setInterval(()=>{
-      const sec=(Date.now()-started)/1000;
+      if(tp.since) return; /* paused by tap: freeze the trial countdown */
+      const sec=(Date.now()-started-tp.total)/1000;
       FEED.previewSec=sec;
       if(reel.classList.contains('wide') && pvid && (ambTick++%2===0)) sampleAmbient(reel, pvid);
       if(bar) bar.style.width=Math.min(100, sec/15*100)+'%';
@@ -4584,11 +4593,43 @@ function afterWatch(){
     const i=clamp(Math.round(feed.scrollTop/H()),0,reels.length-1);
     if(i!==FEED.idx) startTrial(i);
   };
+  /* single tap on the stage = play / pause (buttons, rail and info keep their own actions) */
+  let downX=0, downY=0, downT=0, downId=null;
+  const onDown=(e)=>{
+    if(e.target.closest('.n-reel-side,.n-reel-info,.n-reel-cta,.n-trial-over,.n-feed-top')) return;
+    downX=e.clientX; downY=e.clientY; downT=performance.now(); downId=e.pointerId;
+  };
+  const onTap=(e)=>{
+    if(downId===null || e.pointerId!==downId) return;
+    const moved=Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY);
+    const held=performance.now()-downT;
+    downId=null;
+    if(moved>10 || held>600) return;
+    if(e.target.closest('.n-reel-side,.n-reel-info,.n-reel-cta,.n-trial-over,.n-feed-top,button,a')) return;
+    const reel=e.target.closest('.n-reel'); if(!reel || +reel.dataset.reel!==FEED.idx) return;
+    if(reel.querySelector('.n-trial-over:not([hidden])')) return; /* trial ended overlay owns the stage */
+    const v=reel.querySelector('video.n-stage-img'); if(!v) return;
+    const paused=reel.classList.contains('is-paused');
+    if(!paused){
+      try{ v.pause(); }catch(err){}
+      v.classList.add('paused'); reel.classList.add('is-paused');
+      if(!tp.since) tp.since=Date.now();
+    }else{
+      if(tp.since){ tp.total+=Date.now()-tp.since; tp.since=0; }
+      v.classList.remove('paused'); reel.classList.remove('is-paused');
+      const pr=v.play(); if(pr && pr.catch) pr.catch(()=>{});
+    }
+  };
+  feed.addEventListener('pointerdown', onDown);
+  feed.addEventListener('pointerup', onTap);
+  feed.addEventListener('pointercancel', ()=>{ downId=null; });
   feed.addEventListener('scroll', onScroll, {passive:true});
   startTrial(0);
   cleanups.push(()=>{
     stopTrial();
     feed.removeEventListener('scroll', onScroll);
+    feed.removeEventListener('pointerdown', onDown);
+    feed.removeEventListener('pointerup', onTap);
     qa('video.n-stage-img', feed).forEach(v=>{ try{ v.pause(); delete v.dataset.hasSrc; v.removeAttribute('src'); v.load(); }catch(e){} });
     if(FEED.idx>=0 && reels[FEED.idx] && FEED.previewSec>0) reportPreview(+reels[FEED.idx].dataset.d, 1, FEED.previewSec, FEED.previewSec>=15);
   });
@@ -4609,10 +4650,11 @@ function renderPlayerHtml(ctx){
   const muted=PL.muted!==false;
   return `<div class="n-view n-immersive">
     <div class="n-player" id="ns-player">
-      <video class="n-pimg paused" id="ns-pvideo" playsinline webkit-playsinline preload="auto" poster="${d.img}" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video>
+      <video class="n-pimg paused" id="ns-pvideo" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video>
       <div class="n-rot" id="ns-rot">
         <div class="n-pgpreview" id="ns-pgpreview" hidden>
-          <video class="n-pgvideo" id="ns-pgvideo" muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture tabindex="-1"></video>
+          <video class="n-pgvideo" id="ns-pgvideo" data-pgv="0" muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture tabindex="-1" hidden></video>
+          <video class="n-pgvideo" data-pgv="1" muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture tabindex="-1" hidden></video>
           <div class="n-pgshade"></div>
           <div class="n-pglock" id="ns-pglock" hidden><div class="lk">${ic('lock','lg')}</div><b id="ns-pglocktitle"></b><span id="ns-pglockdesc"></span></div>
         </div>
@@ -4757,22 +4799,52 @@ function epLabelText(d, ep, a){
   const unlocked=epUnlocked(a,d,ep);
   return t('第{n}集').replace('{n}',ep)+' / '+t('共{n}集').replace('{n}',d.epCount)+' · '+(ep<=d.freeCount? t('免费') : (unlocked? t('已解锁') : t('需解锁')));
 }
+function pgBufs(){ return qa('#ns-pgpreview .n-pgvideo'); }
+/* keep the adjacent episodes' clips warm in the two preview buffers so a swipe reveals the real first frame instantly (never a cover image) */
+function prepPreviewAround(){
+  const d=DRAMAS[PL.id]; if(!d) return;
+  const bufs=pgBufs(); if(!bufs.length) return;
+  const wants=[];
+  if(PL.ep+1<=d.epCount) wants.push({dir:'next', ep:PL.ep+1, dv:demoForEp(PL.id, PL.ep+1)});
+  if(PL.ep-1>=1) wants.push({dir:'prev', ep:PL.ep-1, dv:demoForEp(PL.id, PL.ep-1)});
+  bufs.forEach(b=>{ b.dataset.role=''; b.hidden=true; try{ b.pause(); }catch(e){} });
+  wants.forEach(w=>{
+    if(!w.dv || !w.dv.src) return;
+    let b=bufs.find(x=>!x.dataset.role && x.dataset.vid===w.dv.id);
+    if(!b) b=bufs.find(x=>!x.dataset.role && !wants.some(o=>o.dv && o.dv.id===x.dataset.vid));
+    if(!b) b=bufs.find(x=>!x.dataset.role);
+    if(!b) return;
+    b.dataset.role=w.dir; b.dataset.ep=String(w.ep); b.dataset.vid=w.dv.id;
+    if(b.dataset.loaded!==w.dv.id || !b.getAttribute('src')){
+      try{ b.pause(); }catch(e){}
+      b.dataset.loaded=w.dv.id; b.preload='auto'; b.muted=true; b.src=w.dv.src;
+      try{ b.load(); }catch(e){}
+    }
+  });
+}
 function pdPrep(dir, ep){
   const d=DRAMAS[PL.id], a=acc();
-  const p=q('#ns-player'), wrap=q('#ns-pgpreview'), pv=q('#ns-pgvideo'), lk=q('#ns-pglock');
-  if(!p || !wrap || !pv) return;
+  const p=q('#ns-player'), wrap=q('#ns-pgpreview'), lk=q('#ns-pglock');
+  const bufs=pgBufs(); if(!p || !wrap || !bufs.length) return;
   PD.open=true;
   p.classList.remove('sw-next','sw-prev');
   p.classList.add('swiping','drag-live','sw-'+dir);
   p.style.setProperty('--dy','0px');
+  bufs.forEach(b=>{ try{ b.pause(); }catch(e){} b.hidden=true; });
   if(ep==null){ wrap.hidden=true; if(lk) lk.hidden=true; return; }
   wrap.hidden=false;
-  pv.poster=d.img;
   const dvPv=demoForEp(PL.id, ep);
-  if(dvPv && dvPv.src && pv.dataset.vid!==dvPv.id){
-    pv.dataset.vid=dvPv.id; pv.src=dvPv.src;
-    try{ pv.currentTime=0; pv.muted=true; const pr=pv.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){}
+  let pv=bufs.find(b=>b.dataset.role===dir && b.dataset.ep===String(ep)) || (dvPv? bufs.find(b=>b.dataset.vid===dvPv.id) : null) || bufs[0];
+  pv.hidden=false;
+  if(dvPv && dvPv.src && pv.dataset.loaded!==dvPv.id){
+    pv.dataset.vid=dvPv.id; pv.dataset.loaded=dvPv.id; pv.preload='auto'; pv.src=dvPv.src;
+    try{ pv.load(); }catch(e){}
   }
+  try{
+    pv.muted=true; pv.loop=true; pv.playbackRate=1;
+    if(pv.readyState>=2 && pv.currentTime>0.05){ pv.currentTime=0; }
+    const pr=pv.play(); if(pr && pr.catch) pr.catch(()=>{});
+  }catch(e){}
   const ok=epUnlocked(a,d,ep);
   if(lk){
     lk.hidden=ok;
@@ -4789,8 +4861,7 @@ function pdReset(restoreUI){
   PD.open=false;
   const p=q('#ns-player');
   if(p){ p.classList.remove('swiping','sw-next','sw-prev','drag-live'); p.style.removeProperty('--dy'); }
-  const pv=q('#ns-pgvideo');
-  if(pv){ try{ pv.pause(); delete pv.dataset.hasSrc; delete pv.dataset.vid; pv.removeAttribute('src'); pv.load(); }catch(e){} }
+  pgBufs().forEach(b=>{ try{ b.pause(); if(b.readyState>=1) b.currentTime=0; }catch(e){} b.hidden=true; });
   const wrap=q('#ns-pgpreview'); if(wrap) wrap.hidden=true;
   const lk=q('#ns-pglock'); if(lk) lk.hidden=true;
   if(restoreUI) updatePlayerUI();
@@ -4955,6 +5026,7 @@ function loadEp(ep, opts){
   updatePlayerUI();
   updatePlayerProgress();
   syncSubtitle();
+  prepPreviewAround();
   saveProgress(true);
   if(PL.openEps) renderEpPanel();
 }
