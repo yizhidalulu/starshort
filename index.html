@@ -2244,6 +2244,48 @@ header b.ns-brandhome .ns-logo-full{height:22px}
 .n-login-top .ns-logo-full{height:28px}
 .n-about .logo .ns-logo-full{height:32px}
 
+/* ---------- 46. Home hero "Play now" button · subtle breathing glow, sheen sweep, icon nudge ---------- */
+@keyframes hPlayGlow{
+  0%,100%{
+    transform:scale(1);
+    box-shadow:0 6px 18px -12px rgba(125,255,69,.55),0 0 0 0 rgba(125,255,69,.34);
+  }
+  50%{
+    transform:scale(1.025);
+    box-shadow:0 14px 30px -10px rgba(125,255,69,.85),0 0 0 7px rgba(125,255,69,0);
+  }
+}
+@keyframes hPlaySheen{
+  0%,52%{transform:translateX(-160%) skewX(-20deg)}
+  82%,100%{transform:translateX(360%) skewX(-20deg)}
+}
+@keyframes hPlayIcon{
+  0%,100%{transform:translateX(0) scale(1)}
+  50%{transform:translateX(2px) scale(1.12)}
+}
+.hero .buttons .play{
+  position:relative;overflow:hidden;z-index:0;
+  transform-origin:center;will-change:transform;
+  animation:hPlayGlow 2.8s ease-in-out infinite;
+}
+.hero .buttons .play:after{
+  content:"";position:absolute;top:-8px;bottom:-8px;left:0;width:34%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.78) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-150%) skewX(-18deg);
+  animation:hPlaySheen 3.6s ease-in-out infinite;
+}
+.hero .buttons .play>svg{
+  position:relative;z-index:2;
+  animation:hPlayIcon 2.8s ease-in-out infinite;
+}
+.hero .buttons .play:active{transform:scale(.97);animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .hero .buttons .play,
+  .hero .buttons .play:after,
+  .hero .buttons .play>svg{animation:none!important}
+  .hero .buttons .play{box-shadow:0 8px 22px -12px rgba(125,255,69,.6)}
+}
+
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
 <nav><a href="#">首页</a><a href="#trend">热门榜单</a><a href="#new">最新上线</a><a href="#original">独家原创</a></nav>
 <div class="deck"></div><h1></h1><div class="tags"></div><div class="buttons"></div><div class="dots"></div></div></main>
