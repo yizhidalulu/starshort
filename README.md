@@ -1,4 +1,4 @@
-# StarShort · H5 Short-Drama Demo
+# VSVShort · H5 Short-Drama Demo
 
 A self-contained, offline-ready H5 short-drama streaming demo. Everything (UI, styles, scripts, images and three demo videos) lives inside a single `index.html` file.
 

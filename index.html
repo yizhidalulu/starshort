@@ -656,7 +656,7 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 
 /* ==== Design System v2 layer ==== */
 /* ==========================================================================
-   StarShort H5 · Design System v2 — "Neon Atelier"
+   VSVShort H5 · Design System v2 — "Neon Atelier"
    --------------------------------------------------------------------------
    A refinement layer on top of app.css. Keeps v1 markup/business logic intact
    and upgrades: tokens, type hierarchy, brand mark, components, page rhythm,
@@ -2238,7 +2238,7 @@ groups.forEach(({items},i)=>{
 <script>
 (function(){
 "use strict";
-/* ================= StarShort H5 · i18n ================= */
+/* ================= VSVShort H5 · i18n ================= */
 var TR={};
 function tr(k,en,ja,ko){ TR[k]=[en,ja,ko]; }
 tr('1 元 = 10 金币 · 金币可解锁付费剧集','¥1 = 10 coins · Coins unlock paid episodes','1元 = 10コイン · コインで有料話を解除','1위안 = 10코인 · 코인으로 유료 회차 해금');
@@ -2809,7 +2809,7 @@ tr('取消静音','Unmute','ミュート解除','음소거 해제');
 tr('已静音','Muted','ミュートしました','음소거됨');
 tr('已开启声音','Sound on','サウンドをオンにしました','소리 켜짐');
 tr('点赞','Like','いいね','좋아요');
-tr('扫码下载 StarShort APP，享竖屏沉浸刷剧、离线缓存与专属会员权益。','Scan to download the StarShort app for immersive vertical drama, offline caching and exclusive VIP perks.','スキャンして StarShort アプリをダウンロード。縦型イマーシブ視聴、オフライン保存、会員特典が利用できます。','스캔하여 StarShort 앱을 다운로드하고 몰입형 세로형 시청, 오프라인 캐시, VIP 혜택을 누리세요.');
+tr('扫码下载 VSVShort APP，享竖屏沉浸刷剧、离线缓存与专属会员权益。','Scan to download the VSVShort app for immersive vertical drama, offline caching and exclusive VIP perks.','スキャンして VSVShort アプリをダウンロード。縦型イマーシブ視聴、オフライン保存、会員特典が利用できます。','스캔하여 VSVShort 앱을 다운로드하고 몰입형 세로형 시청, 오프라인 캐시, VIP 혜택을 누리세요.');
 
 tr('注册礼包：100 金币 + ¥15 新用户首购券。','Sign-up bonus: 100 coins + ¥15 first-purchase coupon.','登録特典：100コイン＋¥15初回購入クーポン。','가입 보너스: 100코인 + ¥15 첫 구매 쿠폰.');
 tr('注册即送 100 金币 + ¥15 首购券','Sign up for 100 coins + a ¥15 first-purchase coupon','登録で100コイン＋¥15初回クーポンをプレゼント','가입 시 100코인 + ¥15 첫 구매 쿠폰 지급');
@@ -2851,7 +2851,7 @@ var LANG_NAMES={ zh:'简体中文', en:'English', ja:'日本語', ko:'한국어'
 function lang(){ return (typeof DB!=='undefined' && DB && DB.settings && DB.settings.lang) || 'en'; }
 function t(s){ var l=lang(); if(l!=='zh' && I18N[l] && I18N[l][s]!=null) return I18N[l][s]; return s; }
 
-/* StarShort H5 · drama localisation: titles, synopses and genre tags for en/ja/ko (arrays aligned to canonical DRAMAS order) */
+/* VSVShort H5 · drama localisation: titles, synopses and genre tags for en/ja/ko (arrays aligned to canonical DRAMAS order) */
 const DRAMA_LOC={"en":{"names":["No Thanks, Next!","Back to 1933","The In-Laws Won't Spend My Money","The Stay-at-Home Dad's Secret","I Am the Sea Monster","The Mysterious Ticket","After the Fall","The CEO's Werewolf Bodyguard","I Walked Away at the Wedding","The Billionaire's Ninety-Nine Wishes","From Little Snake to Hydra King","Don't Mess With This Mom","Me in Her Shadow","The Mermaid Mom and the CEO Dad","Return of the Dragon King","Son of Apollo","The Little Warrior of the Underworld","Father's Secret","Stranger at the Funeral","Lost in the Beast World","The Runaway Dragon Consort","No More Pretending: I'm the Heir","Back Before My Sister's Death","The Call No One Believed","Reborn, I Married Him","Captive of the Dragon","My Spirit Bug Is the Queen Bee","Surviving Reptile Academy","Exposing the Marriage Lie","Back to 1995","My Bodyguard Is a Top Assassin","Hearing My Baby's Thoughts","Reborn Glow-Up: My Ex Regrets It","Wronged the Hidden Billionaire","This Shop Is Mine","Mom Is Eighteen Again","Comeback on the Ice","Now I Am the Godfather","After Divorce, I Inherited Billions","Dad, I Have a Home","I Won't Be the Wolf Queen","The Contract Wife Rules Silicon Valley","Mr. Bodyguard, We're Through","Oath of the Crescent Moon","The Godfather's Daughter Calls Me Mom","Reborn: My Sister Stole My Marriage","Embrace You Again","The Betrayed Guardian","One Move to Divinity","The Wolfess Carpenter","One Move to Divinity: Rematch","The Wolfess Carpenter: Homecoming","Revenge of the Wolf Queen","Full-Speed Heartbeat","From Prisoner to Dragon King","Don't Cross the Mage","The Weak Dragon's Pact","The Day I Divorced, My Rich Mom Found Me","The Hidden Wolf Queen"],"summaries":["Naomi wrote hit songs for her ungrateful ex for years. Now she finally steps up to the mic to sing her own story.","He wakes up in 1933 with a dust storm about to swallow the family farm, and everyone's livelihood resting on his shoulders.","Her in-laws demand another sacrifice. She cuts them off, and the family secrets they buried for years spill into the open.","His family took his quiet devotion for granted. Then an old acquaintance arrives and recognizes who this stay-at-home dad really is.","He wakes in the deep sea as a giant beast, while on shore the woman he loves most is in grave danger.","An unknown train ticket gives her one chance to return to the night everything changed. She only has one shot.","The friends who laughed loudest at her downfall never imagined they would one day face her across the negotiating table.","The CEO hires a bodyguard with extraordinary skills. On the night of the full moon, the secret he fought to hide finally surfaces.","On the eve of the wedding, he kisses her best friend. The wedding goes ahead, but the bride has a brand-new plan.","He can make ninety-nine wishes, but the fairy queen bound to grant them only wants one thing: to fulfill a wish of her own.","Rated the weakest little snake, he discovers that every battle brings him one step closer to becoming the Hydra King.","A powerful family sets its sights on her child. The quiet mother dials a number she hasn't called in years.","Chasing a familiar figure through a strange city, she stumbles upon a life of her own that she had somehow forgotten.","A mermaid comes ashore to find her child and meets a CEO who already knows her secret.","He returns home from prison to find his family in trouble. To protect them, he decides to reclaim the title of Dragon King.","The son of Apollo has barely set foot on Mount Olympus when he is drawn into the rivalry among the goddesses.","To protect a new friend, a little warrior from the underworld ventures alone into a strange world ruled by gangs.","Why did her father leave for so many years? Following a dusty clue, a daughter uncovers a past the whole family refuses to mention.","A stranger at her mother's funeral pulls her into a family feud that began before she was even born.","A farm girl stumbles into a world of strange beasts and discovers a rare gift that could save the entire village.","She has raised her son under a false name for years. Now the crown prince has finally found her doorstep.","After being betrayed in public, she walks straight into the boardroom and shows everyone who this company really belongs to.","She wakes with only days left before her sister's accident. This time, she knows which clue to follow first.","Everyone dismissed the emergency call as a prank, until a recording revealed the truth of that night.","Given a second life, she insists on marrying the man the whole city looks down on. Only she knows who he will become.","To escape the castle, she matches wits with a lonely dragon and stumbles upon the secret of the curse.","Classmates mock his feeble spirit bug, until one command sends the entire swarm pouring out.","At an academy where strength rules, a freshman hiding his identity must survive every trial with wit and nerve.","She finally uncovers the lie behind her unhappy marriage and quietly starts planning her own way out.","Back in 1995, Katie decides to prove herself to everyone who once looked down on her and chase her youthful dreams one more time.","Her new bodyguard seems to know every one of her enemies. Then one day she sees his name on a wanted poster.","Her whole family suddenly hears the baby's thoughts and realizes that someone closest to them cannot be trusted.","Just as her ex comes back begging for another chance, she finally discovers how wonderful life on her own can be.","A plainly dressed stranger is humiliated in public. Overnight, the fate of the entire company lands in his hands.","The clerk turns her away at the door, then gets word that the new boss is coming to inspect the store.","Mom suddenly turns back into an eighteen-year-old girl, and her daughter meets the girl she had only heard about in family stories.","Everyone bets the rookie will lose. When he steps onto the ice, only one teammate still believes in him.","The people who once threw him out now come knocking, begging for his protection.","At a lavish banquet, the ex-wife discovers that the guest everyone has been waiting for is none other than her ex-husband.","A little girl searches for a home and finally knocks on the right door. The man behind it doesn't yet know he has a daughter.","Chosen to rule the pack beside the Wolf King, she would rather risk everything to decide her own future.","A marriage of convenience grows complicated when the CEO learns that his fiercest rival was built by his own wife.","Just as she breaks up with her bodyguard, a sudden crisis forces the two to stand side by side once more.","Two rival wolf packs tear up an ancient pact, while an unexpected pair of allies is bound together by a secret vow.","A little girl calls her \"Mom\" on a whim, and from then on she steps into the heavily guarded home of the Godfather.","Her sister steals the marriage that should have been hers. But only she, reborn, knows how that marriage ends.","After years apart, two old loves meet again where their story began. Is there still time to say what was left unsaid?","The villagers sell out the man who protected them, then quickly learn what he had been shielding them from all these years.","An unknown boy steps into the ring with a single move that no past champion has ever managed to counter.","Born without a wolf spirit, he wins the loyalty of the entire pack with his extraordinary carpentry.","A new challenger sees through the secret of his unbeatable move. Without it, can he still win the match?","The carpenter returns to a fractured kingdom and finds his proudest work now in enemy hands.","Betrayed, the Wolf Queen returns bearing the marks of two rival pack leaders, and this time she decides the fate of both packs.","A racer returns to the track and discovers that his rival team is led by the lost love he never forgot.","A prisoner hears a dragon call his name and realizes the forgotten throne was his all along.","A silent apprentice is pushed to his limits and finally reveals the magic he has hidden for years.","A struggling young dragon signs a pact with several witches, unaware that each of them has her own agenda.","On the day her marriage ends, she finally meets the mother who spent a fortune trying to find her.","Long ignored by her pack, a young woman discovers royal blood in her veins, and that someone desperately hid the truth."],"tags":{"东方玄幻":"Eastern Fantasy","亲情":"Family Bonds","反转":"Plot Twists","善恶有报":"Karma","因果":"Cause & Effect","复仇":"Revenge","多重身份":"Multiple Identities","奇幻":"Fantasy","奇幻爱情":"Fantasy Romance","奇遇":"Serendipity","契约恋人":"Contract Lovers","女性成长":"Female Empowerment","婚恋":"Romantic Marriage","家庭":"Family","家庭伦理":"Family Drama","寻亲":"Finding Relatives","强制爱":"Forced Love","悬疑":"Mystery","日久生情":"Slow-Burn Romance","替嫁":"Substitute Bride","法理正义":"Legal Justice","狼人":"Werewolf","王者归来":"Return of the King","现代":"Modern","现代言情":"Modern Romance","甜宠":"Sweet Romance","破镜重圆":"Second Chance","离婚后恋爱":"Love After Divorce","穿越":"Time Travel","职场生活":"Office Life","身份错认":"Mistaken Identity","追悔莫及":"All-Too-Late","逆袭":"Underdog Rise","都市奇幻":"Urban Fantasy","都市爱情":"Urban Romance","都市生活":"Urban Life","重生":"Rebirth"}},"ja":{"names":["ノーサンキュー、次へ！","1933年へ","義実家に私の金は使わせない","専業主夫の秘密","俺は海の怪物","謎の切符","転落のあとで","美人社長の狼人ボディガード","結婚式で私は背を向けた","大富豪の99の願い","弱い子蛇からヒドラ王へ","このママは手が出せない","彼女の影にいる私","人魚ママと社長パパ","龍王の帰還","アポロンの子","冥界の小さな勇者","父の秘密","葬儀の見知らぬ人","異獣の世界へ迷い込んで","逃げ出した龍妃","もう隠さない、私は後継者","姉が亡くなる前に","誰も信じなかったSOS","転生して彼と結婚した","龍の囚われ人","俺の霊虫は蜂の女王","爬族学園サバイバル","結婚の嘘を暴く","1995年へもう一度","私のボディガードは凄腕の殺し屋","赤ちゃんの心の声が聞こえる","変身したら元恋人が後悔した","隠れ大富豪に手を出した","この店は私のもの","ママは18歳に戻った","リンクの逆転劇","今の私はゴッドファーザー","離婚後、億万長者の遺産を継いだ","パパ、私の家ができた","狼の王妃にはならない","契約妻がシリコンバレーを制す","ボディガードさん、別れましょう","三日月の誓い","ゴッドファーザーの娘がママと呼ぶ","転生したら妹に婚約を奪われた","もう一度抱きしめて","裏切られた守護者","一撃で神になる","狼なき大工","一撃で神になる・再戦","狼なき大工・帰郷","狼の王妃の復讐","トップスピードの恋","囚人から龍王へ","魔法使いを怒らせるな","弱き龍の契約","離婚の日、大富豪の母が私を見つけた","隠された狼の王妃"],"summaries":["恩知らずの元恋人に何年もヒット曲を書いてきたナオミ。今度こそマイクの前に立ち、自分の物語を歌う。","目を覚ますと1933年。砂嵐が農場を飲み込もうとし、一家の暮らしはすべて彼の肩にのしかかっていた。","義実家はまた彼女に犠牲を求めてきた。彼女は仕送りを止め、長年隠されてきた家の醜聞が明るみに出る。","家族は彼の静かな献身を当たり前だと思っていた。そこへ旧知の客が訪れ、専業主夫の本当の身分を見抜く。","深海で目を覚ますと巨大な獣になっていた。一方、陸では彼が最も愛する人が危険に陥っていた。","素性不明の切符が、運命が変わったあの夜へ戻る一度きりの機会を彼女に与える。チャンスは一度だけ。","落ちぶれた彼女を一番大きな声で笑った友人たちは、いつか彼女と交渉卓を挟んで向かい合うとは思わなかった。","美人社長が腕利きのボディガードを雇う。満月の夜、彼が必死に隠してきた秘密がついに浮かび上がる。","挙式前夜、彼は親友にキスをした。結婚式はそのまま行われたが、花嫁にはまったく新しい計画があった。","彼は99の願いを叶えられる。だが願いを叶える妖精の女王が望むのは、自分自身の願いを一つ叶えることだけ。","最も弱い子蛇と評された彼は、戦うたびにヒドラ王へ一歩ずつ近づいていることに気づく。","権力を持つ一族が彼女の子に目を付けた。普段は目立たない母は、何年もかけていない番号に電話をかける。","見知らぬ街で懐かしい面影を追ううち、彼女は自分が忘れていた人生に思いがけず出会う。","人魚が子どもを探して陸へ来ると、すでに彼女の秘密を知る社長と出会う。","出所して故郷に戻ると、家族が困っていた。彼らを守るため、彼は再び龍王の名を取り戻すと決める。","アポロンの子がオリンポス山に足を踏み入れた途端、女神たちの争いに巻き込まれる。","新しい友を守るため、冥界から来た小さな勇者はギャングが幅を利かす見知らぬ世界へ単身飛び込む。","父はなぜ長年家を空けたのか。娘は埃をかぶった手がかりをたどり、家族が触れたがらない過去を追う。","母の葬儀に現れた見知らぬ人が、彼女を生まれる前から始まっていた一族の因縁へ引き込む。","農場育ちの娘が異獣の世界へ迷い込み、村全体を救えるほど珍しい才能を持っていると知る。","彼女は息子を連れて長年名を隠して暮らしてきた。今、ついに皇太子が彼女の家の扉の前に立つ。","人前で裏切られた彼女は、そのまま取締役会へ乗り込み、この会社が本当は誰のものかを見せつける。","目を覚ますと、姉の事故まであと数日しかない。今度は、どの手がかりから調べるべきか彼女は知っている。","誰もがあの救難通報をいたずらだと思った。一本の録音が、あの夜の真実を明らかにするまでは。","もう一度人生をやり直した彼女は、街じゅうが軽蔑する男とどうしても結婚したいと言う。彼が将来誰になるのか、知っているのは彼女だけ。","城から逃げるため、彼女は孤独な龍と知恵比べを重ねるうち、呪いの秘密に思いがけずたどり着く。","クラスメイトは彼の頼りない霊虫を嘲笑う。だが一声の命令で、蜂の群れが一斉に飛び出した。","強者が支配する爬族学園で、正体を隠す新入生は機知と度胸だけで幾多の試練を乗り越えなければならない。","彼女は不幸な結婚の裏にある嘘をようやく見抜き、こっそり自分の逃げ道を用意し始める。","1995年に戻ったケイティは、自分を軽んじた人々に見返すと決め、若い頃の夢にもう一度挑む。","新しいボディガードは彼女の敵をすべて知っているようだ。そしてある日、彼女は指名手配書に彼の名を見つける。","家族全員が突然赤ちゃんの心の声を聞けるようになり、最も身近な誰かが信じられないと気づく。","元恋人が復縁を求めて戻ってきたまさにその時、彼女は一人でもこんなに楽しく生きられるのだと気づいたばかりだった。","地味な服の見知らぬ男が人前で辱められる。一晩明けると、会社全体の運命が彼の手に握られていた。","店員が彼女を追い返した直後、新しいオーナーがまもなく視察に来るとの連絡が入る。","ママが突然18歳の少女に戻り、娘は家族の昔話でしか聞いたことのない女の子に初めて出会う。","誰もが新人の負けを予想した。氷の上に立つ彼の味方は、信じてくれるたった一人のチームメイトだけ。","かつて彼を家から追い出した者たちが、今度は彼の庇護を求めて扉を叩く。","元妻は豪華な晩餐会で、全員が待ちわびていた貴賓がほかならぬ元夫だと知る。","小さな女の子が家を探し続け、ついに一つの扉を叩く。扉の向こうの男は、まだ自分に娘がいることを知らない。","狼王と共に群れを率いるよう選ばれた彼女は、すべてを賭けて自らの未来を決める道を選ぶ。","持ちつ持たれつの結婚が突然こじれる。社長は、最強のライバル企業が妻の手で築かれたものだと知る。","ボディガードと別れたばかりの彼女に、突然の危機が訪れ、二人は再び肩を並べることになる。","敵対する二つの狼の群れが古い盟約を破り、思いがけない二人の同盟者が秘密の誓いで固く結ばれる。","小さな女の子が知らない彼女を「ママ」と呼んだ瞬間から、彼女は厳重に守られたゴッドファーザーの家へ足を踏み入れる。","妹が本来彼女のものであった結婚を奪い去る。だがその結婚の結末を知るのは、転生して戻った彼女だけ。","長い別れの後、二人の旧恋人が物語の始まった場所で再会する。言えなかった言葉を、今さら伝えられるだろうか。","村人たちは自分たちを守ってきた男を裏切ったが、この年まで彼が一体何から守ってくれていたのかをすぐに思い知る。","名もなき少年がただ一つの技だけを携えてリングに上がると、歴代王者の誰もそれを破れなかった。","生まれつき狼の魂を持たない彼は、並外れた木工の腕で狼の群れ全体の忠誠を勝ち取る。","新たな挑戦者が必殺技の秘密を見破った。その技を失って、彼はまだ試合に勝てるのか。","大工は分裂した王国へ帰り、自分の最も誇る作品が敵の手に落ちていることに気づく。","裏切られた狼の王妃は、敵対する二人の狼王の印を宿して帰還する。今度は二つの群れの運命を彼女が決める。","レーサーがコースへ戻ると、敵チームを率いるのは忘れられない元恋人だった。","囚人が龍に名を呼ばれ、忘れ去られた玉座がもともと自分のものだったと知る。","無口な見習いは追い詰められ、長年隠してきた魔法をついに見せる。","窮地の小さな龍は複数の魔女と契約を結ぶが、彼女たちそれぞれに思惑があることを知らない。","結婚が終わったその日、彼女はついに、私財を尽くして自分を探し続けた母と出会う。","群れに長く顧みられなかった娘が、自分に王族の血が流れていると気づく。誰かが必死にこの秘密を隠していた。"],"tags":{"东方玄幻":"東方ファンタジー","亲情":"家族の絆","反转":"どんでん返し","善恶有报":"因果応報","因果":"因果","复仇":"復讐","多重身份":"多重人格","奇幻":"ファンタジー","奇幻爱情":"ファンタジー恋愛","奇遇":"不思議な出会い","契约恋人":"契約恋人","女性成长":"女性の成長","婚恋":"結婚・恋愛","家庭":"家族","家庭伦理":"家族ドラマ","寻亲":"家族探し","强制爱":"強制愛","悬疑":"ミステリー","日久生情":"後から育つ愛","替嫁":"身代わり花嫁","法理正义":"法的正義","狼人":"狼人間","王者归来":"王の帰還","现代":"現代","现代言情":"現代ロマンス","甜宠":"甘い恋愛","破镜重圆":"やり直しの恋","离婚后恋爱":"離婚後の恋","穿越":"タイムスリップ","职场生活":"オフィスライフ","身份错认":"すれ違いの正体","追悔莫及":"後悔先に立たず","逆袭":"下克上","都市奇幻":"都市ファンタジー","都市爱情":"都市ロマンス","都市生活":"都市生活","重生":"転生"}},"ko":{"names":["사양할게요, 다음 분!","1933년으로","시댁은 내 돈 한 푼도 못 써","육아 전담 아빠의 비밀","나는 바다 괴물","의문의 승차권","추락한 뒤에","여사장의 늑대인간 보디가드","결혼식에서 나는 돌아섰다","억만장자의 99가지 소원","작은 뱀에서 히드라 왕으로","이 엄마 건드리지 마","그녀 그림자 속의 나","인어 엄마와 CEO 아빠","용왕의 귀환","아폴론의 아들","저승의 작은 용사","아버지의 비밀","장례식의 낯선 사람","이수의 세계에 떨어진","달아난 용비","더는 안 숨는다, 내가 후계자다","언니가 떠나기 전으로","아무도 믿지 않은 구조 요청","환생 후 그와 결혼했다","용의 포로","내 영충은 여왕벌","파족 학원 생존기","결혼의 거짓말을 밝혀라","다시 1995년","내 보디가드는 최고의 킬러","아기 마음이 들린다","변신 후 전 애인이 후회한다","숨은 부자를 잘못 건드렸다","이 가게는 내 거야","엄마가 18살로 돌아왔다","빙판 위의 역전","이제 나는 대부다","이혼 후 억만 재산을 상속받았다","아빠, 나 집이 생겼어","나는 늑대 왕비가 싫어","계약 아내, 실리콘밸리를 접수하다","보디가드 씨, 우리 헤어져요","초승달의 맹세","대부의 딸이 나를 엄마라 부른다","환생 후 여동생이 내 혼사를 가로챘다","다시 너를 안으며","배신당한 수호자","한 수로 신이 되다","늑대 없는 목수","한 수로 신이 되다: 재전","늑대 없는 목수: 귀향","늑대 왕비의 복수","최고 속도의 심장","죄수에서 용왕으로","마법사를 건드리지 마","약한 용의 계약","이혼하던 날, 부자 엄마가 나를 찾았다","숨겨진 늑대 왕비"],"summaries":["배은망덕한 전 남자친구를 위해 몇 년이나 히트곡을 써 준 나오미. 이제야 마이크 앞에 서서 자신의 이야기를 노래한다.","눈을 뜨니 1933년. 모래폭풍이 농장을 삼키려 하고, 가족의 생계가 모두 그의 어깨에 달려 있다.","시댁은 또 한 번 그녀에게 희생을 요구한다. 그녀가 돈줄을 끊자, 오래 숨겨졌던 집안의 추문이 드러난다.","가족은 그의 조용한 헌신을 당연하게 여겼다. 그런데 오래된 지인이 찾아와 이 육아 전담 아빠의 진짜 정체를 알아본다.","깊은 바다에서 깨어난 그는 거대한 괴물이 되어 있었다. 그 사이 육지에서는 그가 가장 사랑하는 사람이 위험에 빠져 있다.","정체를 알 수 없는 승차권이 운명이 바뀐 그날 밤으로 돌아갈 단 한 번의 기회를 준다. 기회는 한 번뿐이다.","그녀가 몰락하자 가장 크게 웃던 친구들은 훗날 그녀와 협상 테이블을 사이에 두고 마주하게 될 줄 몰랐다.","여사장이 실력이 출중한 보디가드를 고용한다. 보름달이 뜨는 밤, 그가 필사적으로 숨겨 온 비밀이 마침내 드러난다.","결혼식 전날, 그는 절친과 키스한다. 결혼식은 예정대로 열리지만, 신부에게는 완전히 새로운 계획이 있다.","그는 99가지 소원을 빌 수 있다. 하지만 소원을 들어주는 요정 여왕이 원하는 것은 오직 자신의 소원 하나를 이루는 것뿐이다.","가장 약한 뱀으로 평가받은 그는 싸울 때마다 히드라 왕에 한 걸음씩 가까워진다는 사실을 깨닫는다.","막강한 권력을 가진 가문이 그녀의 아이를 노린다. 늘 조용하던 엄마는 몇 년이나 걸지 않았던 번호로 전화를 건다.","낯선 도시에서 익숙한 뒷모습을 쫓던 그녀는 잊고 있던 자신의 인생과 뜻밖에 마주한다.","인어가 아이를 찾아 육지에 오르고, 이미 그녀의 비밀을 알고 있는 CEO를 만난다.","출소해 고향으로 돌아온 그는 가족이 곤경에 처한 것을 본다. 가족을 지키기 위해 그는 다시 용왕의 이름을 되찾기로 결심한다.","아폴론의 아들이 올림포스 산에 발을 들이자마자 여신들의 다툼에 휘말린다.","새 친구를 지키기 위해 저승에서 온 작은 용사는 갱들이 판치는 낯선 세계로 홀로 뛰어든다.","아버지는 왜 그토록 오랫동안 집을 비웠을까. 딸은 오래된 단서를 따라가며 온 가족이 꺼리던 과거를 추적한다.","어머니 장례식에 나타난 낯선 사람이 그녀를 자신이 태어나기도 전에 시작된 가문의 원한으로 끌어들인다.","농장에서 자란 소녀가 이수의 세계에 떨어지고, 마을 전체를 구할 수 있는 희귀한 재능을 지녔음을 알게 된다.","그녀는 아들을 데리고 오랫동안 이름을 숨긴 채 살았다. 이제 태자가 마침내 그녀의 집 문 앞에 도착한다.","사람들 앞에서 배신당한 그녀는 곧장 이사회로 들어가 이 회사가 누구의 것인지 모두에게 보여 준다.","깨어나니 언니의 사고까지 며칠밖에 남지 않았다. 이번에는 어느 단서부터 살펴야 하는지 그녀는 알고 있다.","모두가 그 구조 전화를 장난으로 여겼다. 한 개의 녹음이 그날 밤의 진실을 밝히기 전까지는.","다시 한 번 살게 된 그녀는 온 도시가 무시하는 남자와 꼭 결혼하겠다고 고집한다. 그가 훗날 누가 될지 아는 사람은 그녀뿐이다.","성을 빠져나가려고 그녀는 외로운 용과 지혜를 겨루다 저주의 비밀을 뜻밖에 발견한다.","반 친구들은 그의 허약한 영충을 비웃는다. 하지만 한 번의 명령에 벌떼 전체가 쏟아져 나온다.","강자가 지배하는 파족 학원에서 정체를 숨긴 신입생은 기지와 담력만으로 수많은 시험을 통과해야 한다.","그녀는 불행한 결혼 뒤에 숨은 거짓말을 마침내 알아채고, 조용히 자신의 출구를 준비하기 시작한다.","1995년으로 돌아간 케이티는 자신을 얕봤던 이들에게 증명해 보이기로 하고, 어린 시절의 꿈에 다시 한 번 도전한다.","새 보디가드는 그녀의 원수를 모두 아는 듯하다. 그러던 어느 날 그녀는 수배 전단에서 그의 이름을 본다.","가족 모두가 갑자기 아기의 속마음을 듣게 되고, 가장 가까운 누군가를 믿을 수 없다는 사실을 알게 된다.","전 애인이 다시 만나자고 찾아온 바로 그때, 그녀는 혼자서도 얼마나 멋지게 살 수 있는지 막 깨달은 참이었다.","수수한 옷차림의 낯선 남자가 사람들 앞에서 모욕을 당한다. 하룻밤이 지나자 회사 전체의 운명이 그의 손에 쥐어진다.","점원이 그녀를 문 앞에서 돌려보낸 직후, 새 사장이 곧 매장을 시찰하러 온다는 통보가 온다.","엄마가 갑자기 열여덟 살 소녀로 돌아가고, 딸은 가족 이야기로만 듣던 그 소녀를 처음 만난다.","모두가 신인의 패배에 걸었다. 빙판에 오른 그의 곁에는 그를 믿어 주는 단 한 명의 팀원뿐이다.","한때 그를 집에서 쫓아냈던 사람들이 이제는 그의 보호를 간청하러 문을 두드린다.","전 부인은 화려한 만찬에 참석했다가 모두가 기다리던 귀빈이 바로 전 남편임을 알게 된다.","어린 소녀가 집을 찾아 헤매다 마침내 한 문을 두드린다. 문 너머의 남자는 아직 자신에게 딸이 있다는 걸 모른다.","늑대 왕과 함께 무리를 이끌도록 선택받은 그녀는 모든 것을 걸고 스스로 미래를 정하기로 한다.","서로 필요한 것만 채우던 결혼이 갑자기 복잡해진다. 사장은 가장 강력한 경쟁자가 아내가 세운 회사임을 알게 된다.","보디가드와 헤어진 직후, 갑작스러운 위기가 닥쳐 두 사람은 다시 나란히 서게 된다.","적대적인 두 늑대 무리가 오래된 맹약을 찢고, 뜻밖의 두 동맹이 비밀 서약으로 굳게 묶인다.","어린 소녀가 낯선 그녀를 엄마라고 부른 순간부터, 그녀는 삼엄하게 경비된 대부의 집으로 들어선다.","여동생이 본래 그녀의 것이었던 혼사를 가로챈다. 하지만 그 결혼의 결말을 아는 사람은 환생한 그녀뿐이다.","오랜 이별 끝에 두 옛 연인이 이야기가 시작된 곳에서 다시 만난다. 하지 못했던 말을 아직 전할 수 있을까.","마을 사람들은 자신들을 지켜 준 남자를 배신하고, 그가 그동안 무엇을 막아 주고 있었는지 곧 깨닫는다.","이름 없는 소년이 단 한 수만 들고 링에 오르자, 역대 챔피언 누구도 그 수를 막지 못한다.","늑대 영혼 없이 태어난 그는 뛰어난 목수 솜씨로 늑대 무리 전체의 충성을 얻는다.","새 도전자가 필살기의 비밀을 간파한다. 그 기술을 잃고도 그는 시합에서 이길 수 있을까.","목수는 갈라진 왕국으로 돌아와 자신이 가장 자랑하던 작품이 적의 손에 넘어간 것을 발견한다.","배신당한 늑대 왕비는 두 적대 늑대 왕의 표식을 지닌 채 돌아오고, 이번에는 두 무리의 운명을 그녀가 정한다.","레이서가 트랙으로 돌아오자, 상대 팀을 이끄는 사람은 잊지 못할 옛 연인이었다.","죄수는 용이 자신의 이름을 부르는 소리를 듣고, 잊힌 왕좌가 원래 자신의 것이었음을 알게 된다.","늘 말이 없던 견습생은 벼랑 끝에 몰려 마침내 오래 숨겨 온 마법을 드러낸다.","처지가 어려운 어린 용은 여러 마녀와 계약을 맺지만, 저마다 다른 속셈이 있다는 것은 모른다.","결혼이 끝난 그날, 그녀는 마침내 재산을 탕진하며 자신을 찾아 헤매 온 엄마를 만난다.","오랫동안 무리에게 외면받던 소녀는 자신에게 왕족의 피가 흐른다는 사실을 알게 된다. 누군가 이 비밀을 필사적으로 숨기고 있었다."],"tags":{"东方玄幻":"동양 판타지","亲情":"가족애","反转":"반전","善恶有报":"인과응보","因果":"인과","复仇":"복수","多重身份":"다중 신분","奇幻":"판타지","奇幻爱情":"판타지 로맨스","奇遇":"기이한 만남","契约恋人":"계약 연인","女性成长":"여성 성장","婚恋":"연애와 결혼","家庭":"가족","家庭伦理":"가족 멜로","寻亲":"가족 찾기","强制爱":"강제 사랑","悬疑":"미스터리","日久生情":"느린 사랑","替嫁":"대역 신부","法理正义":"법리 정의","狼人":"늑대인간","王者归来":"왕의 귀환","现代":"현대","现代言情":"현대 로맨스","甜宠":"달달 로맨스","破镜重圆":"다시 만난 사랑","离婚后恋爱":"이혼 후 연애","穿越":"시간 이동","职场生活":"직장 생활","身份错认":"신분 착각","追悔莫及":"뒤늦은 후회","逆袭":"역전","都市奇幻":"도시 판타지","都市爱情":"도시 로맨스","都市生活":"도시 생활","重生":"환생"}}};
 
 /* ================= NetShort H5 · helpers & catalog model ================= */
@@ -3367,7 +3367,7 @@ function pushSearchHistory(k){
   saveDB();
 }
 
-/* ================= StarShort H5 · UI primitives ================= */
+/* ================= VSVShort H5 · UI primitives ================= */
 var toastTimer=null, sheetOnClose=null, MODAL_CLEANUP=null;
 
 function toast(msg, ms){
@@ -3455,7 +3455,7 @@ function requireLogin(feature){
 /* ---------- share ---------- */
 function shareLink(d, ep){
   const inv=acc().inviteCode||'';
-  return 'https://starshort.com/episode/'+d.slug+'?ep='+(ep||1)+(inv?('&invite='+inv):'')+'&ch=h5';
+  return 'https://vsvshort.com/episode/'+d.slug+'?ep='+(ep||1)+(inv?('&invite='+inv):'')+'&ch=h5';
 }
 function openShare(d, ep){
   const link=shareLink(d, ep);
@@ -3652,9 +3652,9 @@ function commentsHtml(d){
     || `<div class="n-empty">${ic('comment','lg')}${t('还没有评论，来抢沙发吧')}</div>`;
 }
 
-/* ================= StarShort H5 · pages ================= */
+/* ================= VSVShort H5 · pages ================= */
 function brandHtml(){
-  return '<span class="ns-logo"><span class="ns-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9 8.2c-.7-1-2-1.7-3.9-1.7-2.5 0-4.2 1.3-4.2 3.3 0 1.8 1.4 2.8 4.2 3.4 2.9.6 4.5 1.6 4.5 3.8 0 2.2-2 3.7-4.9 3.7-2.3 0-4.2-.8-5.2-2.3" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ns-logo-word">Star<i>Short</i></span></span>';
+  return '<span class="ns-logo"><span class="ns-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 6.5l6.8 11.2 6.8-11.2" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ns-logo-word">VSV<i>Short</i></span></span>';
 }
 const RANK_TABS=[['recommend','推荐榜'],['hot','热播榜'],['new','最新榜'],['like','点赞榜'],['fav','收藏榜']];
 function pageHead(title, o){
@@ -3964,7 +3964,7 @@ function renderVip(){
       </div>` : `
       <div class="n-vc-off">${ic('lock','sm')}<span>${t('全站付费剧集 · 免广告 · 1080P 高清 · 专属标识')}</span></div>`}
       <div class="n-vc-foot">
-        <span class="no">${active? t('会员编号')+' '+mid : 'STARSHORT'}</span>
+        <span class="no">${active? t('会员编号')+' '+mid : 'VSVSHORT'}</span>
         <span class="ec">PREMIUM · EXCLUSIVE</span>
       </div>
       <div class="n-vc-mark">${ic('crown')}</div>
@@ -4198,7 +4198,7 @@ function renderList(ctx){
 /* ---------------- invite ---------------- */
 function renderInvite(){
   const a=acc();
-  const inv='https://starshort.com/invite/'+a.inviteCode+'?ch=h5';
+  const inv='https://vsvshort.com/invite/'+a.inviteCode+'?ch=h5';
   return `<div class="n-view">${pageHead(t('邀请好友'),{back:true})}
     <div class="n-invite-card">
       <h4>${t('邀请好友，一起看短剧')}</h4>
@@ -4280,7 +4280,7 @@ const TERMS_HTML=`
 <h4>六、广告与第三方服务</h4>
 <p>平台可能接入海外广告联盟及第三方支付服务（如 Stripe、USDT 链上支付），相关服务由第三方提供并受其条款约束。</p>
 <h4>七、条款变更与联系方式</h4>
-<p>平台可根据业务调整更新本条款，更新后将在站内公示。如有疑问，请通过客服邮箱 support@starshort.com 或 Discord 社群联系我们。</p>`;
+<p>平台可根据业务调整更新本条款，更新后将在站内公示。如有疑问，请通过客服邮箱 support@vsvshort.com 或 Discord 社群联系我们。</p>`;
 const PRIVACY_HTML=`
 <p class="upd">生效日期：2026 年 1 月 1 日</p>
 <h4>一、我们收集的信息</h4>
@@ -4294,7 +4294,7 @@ const PRIVACY_HTML=`
 <h4>四、信息共享</h4>
 <p>除完成支付、广告投放等必要场景向合作方（如 Stripe、广告联盟、CDN 服务商）提供必要信息外，我们不会向无关第三方出售或出租你的个人信息。</p>
 <h4>五、信息安全与你的权利</h4>
-<p>我们采取加密传输、访问控制等措施保护你的信息。你有权查询、更正、删除个人信息或注销账号，可通过客服邮箱 support@starshort.com 提出申请。</p>
+<p>我们采取加密传输、访问控制等措施保护你的信息。你有权查询、更正、删除个人信息或注销账号，可通过客服邮箱 support@vsvshort.com 提出申请。</p>
 <h4>六、未成年人保护</h4>
 <p>未成年人应在监护人指导下使用本平台及进行消费。如发现未成年人未经监护人同意进行充值，请及时联系我们处理。</p>`;
 const SUB_HTML=SUBSCRIPTION_TEXT.split('\n').map((line,i)=>{
@@ -4316,12 +4316,12 @@ function renderAbout(){
   return `<div class="n-view">${pageHead(t('关于我们'),{back:true})}
     <div class="n-about">
       <div class="logo">${brandHtml()}</div>
-      <div class="ver"><b>StarShort</b> · H5 v1.0.0 · ${t('海外短剧视频平台')}</div>
+      <div class="ver"><b>VSVShort</b> · H5 v1.0.0 · ${t('海外短剧视频平台')}</div>
       <p>${t('我们致力于为全球用户提供优质的竖屏短剧观看体验：沉浸式刷剧、多语言字幕、VIP 会员与金币解锁，支持 H5、PC Web、Android、iOS 多端同步。')}</p>
       <p>${t('平台采用海外对象存储与 CDN 加速分发，支持 Stripe、USDT 及人工充值等多种支付方式，让海外用户随时随地畅看短剧。')}</p>
       <div class="n-contact">
         <a href="https://discord.com/" target="_blank" rel="noopener"><span class="ic">${ic('discord')}</span><div><b>Discord ${t('社群')}</b><span>${t('加入社区，反馈问题与获取福利')}</span></div></a>
-        <a href="mailto:support@starshort.com"><span class="ic">${ic('mail')}</span><div><b>${t('客服邮箱')}</b><span>support@starshort.com</span></div></a>
+        <a href="mailto:support@vsvshort.com"><span class="ic">${ic('mail')}</span><div><b>${t('客服邮箱')}</b><span>support@vsvshort.com</span></div></a>
         <button data-act="go" data-to="#/doc/terms"><span class="ic">${ic('shield')}</span><div><b>${t('服务条款与隐私政策')}</b><span>${t('查看协议全文')}</span></div></button>
         <button data-act="go" data-to="#/doc/subscription"><span class="ic">${ic('crown')}</span><div><b>${t('订阅协议')}</b><span>${t('VIP 会员服务说明')}</span></div></button>
       </div>
@@ -4331,7 +4331,7 @@ function renderAbout(){
 function renderPwa(){
   return `<div class="n-view">${pageHead(t('添加到桌面'),{back:true})}
     <div class="n-about" style="padding-top:0">
-      <div class="n-pwavisual"><span class="notch"></span><span class="plus">${ic('plus')}</span><b>StarShort</b><span class="n-xs n-dim">${t('添加到主屏幕，像 App 一样使用')}</span></div>
+      <div class="n-pwavisual"><span class="notch"></span><span class="plus">${ic('plus')}</span><b>VSVShort</b><span class="n-xs n-dim">${t('添加到主屏幕，像 App 一样使用')}</span></div>
       <div style="text-align:left">
         <div class="n-pwastep"><em>1</em><div><b>iPhone / iPad（Safari）</b><span>${t('点击浏览器底部的「分享」按钮，选择「添加到主屏幕」。')}</span></div></div>
         <div class="n-pwastep"><em>2</em><div><b>Android（Chrome / 系统浏览器）</b><span>${t('点击右上角菜单，选择「添加到主屏幕」或「安装应用」。')}</span></div></div>
@@ -4393,7 +4393,7 @@ function afterPayResult(ctx){
 function renderWatch(ctx){ return renderFeedHtml(ctx); }
 function renderPlay(ctx){ return renderPlayerHtml(ctx); }
 
-/* ================= StarShort H5 · immersive feed & player ================= */
+/* ================= VSVShort H5 · immersive feed & player ================= */
 var FEED={ idx:-1, timer:null, autoTimer:null, previewSec:0, reportAt:0, cat:'rec', muted:true };
 /* demo videos: 3 embedded clips rotate across dramas (feed) and episodes (player) */
 function demoList(){ return (typeof window!=='undefined' && window.NS_DEMO_VIDEOS && window.NS_DEMO_VIDEOS.length)? window.NS_DEMO_VIDEOS : []; }
@@ -5177,7 +5177,7 @@ function pUnlockWhole(){
     ctx:{kind:'unlockWhole', dramaId:d.id, ep:from, returnTo:'#/play/'+d.id+'/'+from} });
 }
 
-/* ================= StarShort H5 · router, actions & boot ================= */
+/* ================= VSVShort H5 · router, actions & boot ================= */
 var cleanups=[];
 var MANUAL={ amt:68, uploaded:false };
 var deferredPrompt=null;
@@ -5276,7 +5276,7 @@ function setActiveTab(k){
 function showHome(anchor){
   cleanup();
   ensureSession();
-  document.title=t('短剧首页｜在线追剧')+' · StarShort';
+  document.title=t('短剧首页｜在线追剧')+' · VSVShort';
   if(mainEl) mainEl.style.display='';
   if(viewsEl) viewsEl.innerHTML='';
   if(tabbarEl) tabbarEl.style.display='';
@@ -5319,7 +5319,7 @@ function renderRoute(){
   if(viewsEl.firstElementChild) viewsEl.firstElementChild.scrollTop=0;
   if(def && def.after){ try{ def.after(ctx); }catch(err){ console.error('after error', err); } }
   touchSession();
-  document.title=(def? t(TITLES[defName]||'短剧') : t('页面不存在'))+' · StarShort';
+  document.title=(def? t(TITLES[defName]||'短剧') : t('页面不存在'))+' · VSVShort';
 }
 
 /* ---------- legacy homepage localisation (hero title/tags, cards) ---------- */
@@ -5385,7 +5385,7 @@ function renderHomeExtras(){
   ad.innerHTML=`<div class="n-ad"><span class="n-tag gray">AD</span><div>${t('海外广告联盟')} · <b>${t('首页广告位')}</b> · ${t('按后台配置展示')}</div></div>`;
   mainEl.appendChild(ad);
   const foot=document.createElement('div'); foot.className='n-home-foot'; foot.id='ns-home-foot';
-  foot.innerHTML=`<div><a data-act="go" data-to="#/doc/terms">${t('服务条款')}</a><a data-act="go" data-to="#/doc/privacy">${t('隐私政策')}</a><a data-act="go" data-to="#/doc/subscription">${t('订阅协议')}</a><a data-act="go" data-to="#/about">${t('关于我们')}</a></div><div>© 2026 StarShort · ${t('海外短剧视频平台')} H5 v1.0.0</div>`;
+  foot.innerHTML=`<div><a data-act="go" data-to="#/doc/terms">${t('服务条款')}</a><a data-act="go" data-to="#/doc/privacy">${t('隐私政策')}</a><a data-act="go" data-to="#/doc/subscription">${t('订阅协议')}</a><a data-act="go" data-to="#/about">${t('关于我们')}</a></div><div>© 2026 VSVShort · ${t('海外短剧视频平台')} H5 v1.0.0</div>`;
   mainEl.appendChild(foot);
 }
 
@@ -5537,7 +5537,7 @@ function openFeedMenu(){
       <button data-act="tab" data-to="#/search">${ic('search')}<span>${t('搜索')}</span></button>
       <button data-act="tab" data-to="#/me/list/history">${ic('clock')}<span>${t('观看历史')}</span></button>
     </div>
-    <p class="n-xs n-dim" style="margin:10px 0 0;line-height:1.6">StarShort · ${t('海外短剧视频平台')} H5</p>`;
+    <p class="n-xs n-dim" style="margin:10px 0 0;line-height:1.6">VSVShort · ${t('海外短剧视频平台')} H5</p>`;
   openSheet(html);
 }
 /* feed: comments open in a bottom sheet on the current page (no navigation) */
@@ -5558,9 +5558,9 @@ function openCommentsSheet(d){
 function openAppSheet(){
   const html=`<div class="n-sheet-h"><b>${t('下载APP')}</b><button class="n-ib plain" data-act="sheet-close" aria-label="${t('关闭')}">${ic('close')}</button></div>
     <div class="n-appcard">
-      <div class="n-qrbox n-appqr">${qrMatrix('STARSHORT-APP')}</div>
-      <div class="bd"><b>StarShort APP</b>
-        <p>${t('扫码下载 StarShort APP，享竖屏沉浸刷剧、离线缓存与专属会员权益。')}</p>
+      <div class="n-qrbox n-appqr">${qrMatrix('VSVSHORT-APP')}</div>
+      <div class="bd"><b>VSVShort APP</b>
+        <p>${t('扫码下载 VSVShort APP，享竖屏沉浸刷剧、离线缓存与专属会员权益。')}</p>
       </div>
     </div>
     <button class="n-btn block" data-act="sheet-close">${t('知道了')}</button>`;
@@ -5698,7 +5698,7 @@ const ACTIONS={
     const link=el.dataset.link||'';
     if(el.dataset.k==='more' && navigator.share){
       closeSheet(true);
-      navigator.share({title:'StarShort', text:t('推荐一部超好看的短剧'), url:link}).catch(()=>{});
+      navigator.share({title:'VSVShort', text:t('推荐一部超好看的短剧'), url:link}).catch(()=>{});
       return;
     }
     copyText(link, t('链接已复制，快去分享吧'));
@@ -5708,7 +5708,7 @@ const ACTIONS={
   ,
   'share-invite':(el)=>{
     const link=el.dataset.link||'';
-    if(navigator.share){ navigator.share({title:'StarShort', text:t('邀请你一起看短剧'), url:link}).catch(()=>{}); }
+    if(navigator.share){ navigator.share({title:'VSVShort', text:t('邀请你一起看短剧'), url:link}).catch(()=>{}); }
     else copyText(link, t('邀请链接已复制'));
   },
   copy:(el)=>copyText(el.dataset.text||'', el.dataset.msg||t('已复制')),
