@@ -2206,6 +2206,38 @@ main{overflow:clip}
   .n-usdt-qr .qrimg{width:104px;height:104px;padding:6px}
 }
 
+/* ---------- 43. Player: coins balance in top bar ⇄ episode picker in bottom row ---------- */
+.n-ptop .n-pcoin{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;height:38px;padding:0 12px;border-radius:12px;background:rgba(10,18,24,.42);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f3cf7d;font-size:12px;font-weight:700;letter-spacing:.1px;white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums}
+.n-ptop .n-pcoin .n-ic{width:15px;height:15px;flex-shrink:0}
+.n-prow2 .n-peps{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;padding:0 12px;letter-spacing:.1px}
+.n-prow2 .n-peps .n-ic{width:15px;height:15px}
+@media (max-height:680px){
+  .n-ptop .n-pcoin{height:34px;padding:0 10px;font-size:11px;gap:4px}
+  .n-ptop .n-pcoin .n-ic{width:13px;height:13px}
+}
+@media (max-width:340px){
+  .n-ptop .n-pcoin{padding:0 8px;font-size:10.5px;gap:3px}
+  .n-prow2 .n-peps{padding:0 10px;font-size:12px}
+}
+
+/* ---------- 44. Recharge page payment-method picker + payee details card ---------- */
+.n-fieldlb{margin:12px 0 8px;font-size:12px;font-weight:600;color:#EAF2F7;letter-spacing:.2px}
+.n-payee{border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);padding:11px 12px}
+.n-payee-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.n-payee-h>span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#EAF2F7;letter-spacing:.2px}
+.n-payee-h .n-ic{width:14px;height:14px;color:var(--g)}
+.n-payee-h .n-btn{height:28px!important;padding:0 10px!important;font-size:11px!important}
+.n-payee-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.n-payee-row>span{flex:0 0 88px;font-size:11.5px;color:#9fb2c1}
+.n-payee-row>b{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:#EAF2F7;letter-spacing:.2px;word-break:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.n-payee-cp{flex-shrink:0;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#b9c7d2}
+.n-payee-cp:active{background:rgba(125,255,69,.16);color:var(--g)}
+.n-payee-cp .n-ic{width:14px;height:14px}
+@media (max-width:340px){
+  .n-payee-row>span{flex-basis:78px;font-size:11px}
+  .n-payee-row>b{font-size:11.5px}
+}
+
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
 <nav><a href="#">首页</a><a href="#trend">热门榜单</a><a href="#new">最新上线</a><a href="#original">独家原创</a></nav>
 <div class="deck"></div><h1></h1><div class="tags"></div><div class="buttons"></div><div class="dots"></div></div></main>
@@ -2922,6 +2954,19 @@ tr('提交审核','Submit for review','審査に提出','심사 제출');
 tr('支持 Stripe · USDT · 人工充值','Stripe · USDT · Manual top-up accepted','Stripe・USDT・手動チャージ対応','Stripe · USDT · 수동 충전 지원');
 tr('收款地址二维码','Address QR code','受取アドレスQRコード','입금 주소 QR코드');
 tr('扫码转账','Scan to pay','スキャンして送金','스캔하여 송금');
+tr('长按复制收款方信息','Long-press to copy the payee details','長押しで受取先情報をコピー','길게 눌러 수취인 정보 복사');
+tr('长按复制','Long-press to copy','長押しでコピー','길게 눌러 복사');
+tr('支付方式','Payment method','お支払い方法','결제 수단');
+tr('选择一种方式完成支付','Choose how you want to pay','お支払い方法をお選びください','결제 수단을 선택하세요');
+tr('点击「立即充值」后将展示 USDT 收款地址与二维码。','Tap “Recharge now” to see the USDT wallet address and QR code.','「今すぐチャージ」をタップすると、USDT の受取アドレスと QR コードが表示されます。','「지금 충전」을 누르면 USDT 입금 주소와 QR 코드가 표시됩니다.');
+tr('点击「立即充值」后将跳转至 Stripe 安全收银台完成支付。','Tap “Recharge now” to continue to the secure Stripe checkout.','「今すぐチャージ」をタップすると、Stripe の安全な決済ページへ進みます。','「지금 충전」을 누르면 Stripe 보안 결제 페이지로 이동합니다.');
+tr('收款方信息','Payee details','受取先情報','수취인 정보');
+tr('复制全部','Copy all','すべてコピー','전체 복사');
+tr('收款方信息已复制','Payee details copied','受取先情報をコピーしました','수취인 정보가 복사되었습니다');
+tr('收款方名称','Payee name','受取人名','수취인명');
+tr('开户银行','Bank','銀行名','은행');
+tr('银行账号','Account number','口座番号','계좌 번호');
+tr('选择充值金额','Choose amount','チャージ金額を選択','충전 금액 선택');
 var I18N={en:{},ja:{},ko:{}};
 for(var k in TR){ I18N.en[k]=TR[k][0]; I18N.ja[k]=TR[k][1]; I18N.ko[k]=TR[k][2]; }
 var LANG_NAMES={ zh:'简体中文', en:'English', ja:'日本語', ko:'한국어' };
@@ -3170,6 +3215,7 @@ var PAY=null;          // current pay panel state
 var LAST_ORDER=null;   // order shown on pay-result page
 var VIP_SEL='y';
 var RECHARGE_SEL='p3';
+var RECHARGE_METHOD='stripe';
 var SEARCH={ q:'', page:1, size:8 };
 var ORDERS_TAB='all';
 var LIST_TAB='history';
@@ -3498,7 +3544,7 @@ function closeModal(){
   if(MODAL_CLEANUP){ try{MODAL_CLEANUP()}catch(e){} MODAL_CLEANUP=null; }
   if(typeof syncPlayerFloat==='function') syncPlayerFloat();
 }
-async function copyText(text, okMsg){
+async function copyText(text, okMsg, failTitle){
   let ok=false;
   try{
     if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; }
@@ -3512,7 +3558,11 @@ async function copyText(text, okMsg){
     }catch(e){}
   }
   if(!ok){
-    openModal('<div class="n-mtitle">'+ic('copy','lg')+'</div><h3 class="n-mh">'+t('长按复制链接')+'</h3><input class="n-inp" id="ns-copytext" readonly value="'+esc(text)+'" style="font-size:12px"><button class="n-btn block" data-act="close-modal">'+t('关闭')+'</button>');
+    const multi=/[\r\n]/.test(String(text||''));
+    const field=multi
+      ? '<textarea class="n-inp" id="ns-copytext" readonly rows="6" style="font-size:12px;line-height:1.7;resize:none">'+esc(text)+'</textarea>'
+      : '<input class="n-inp" id="ns-copytext" readonly value="'+esc(text)+'" style="font-size:12px">';
+    openModal('<div class="n-mtitle">'+ic('copy','lg')+'</div><h3 class="n-mh">'+t(failTitle||'长按复制链接')+'</h3>'+field+'<button class="n-btn block" data-act="close-modal">'+t('关闭')+'</button>');
     return false;
   }
   toast(okMsg||t('链接已复制'));
@@ -3661,6 +3711,18 @@ function openUsdtModal(){
     </div>
   </div>`, {lock:false});
 }
+var MANUAL_PAYEE=[
+  {k:'收款方名称', v:'VSVSHORT MEDIA LIMITED'},
+  {k:'开户银行', v:'DBS BANK (HONG KONG) LTD'},
+  {k:'银行账号', v:'012-889-12345678'},
+  {k:'SWIFT / BIC', v:'DHBKHKHH'}
+];
+function payeeHtml(){
+  return `<div class="n-payee">
+    <div class="n-payee-h"><span>${ic('card','sm')} ${t('收款方信息')}</span><button class="n-btn xs ghost" type="button" data-act="copy-payee">${ic('copy','sm')} ${t('复制全部')}</button></div>
+    ${MANUAL_PAYEE.map(x=>`<div class="n-payee-row"><span>${t(x.k)}</span><b>${esc(x.v)}</b><button class="n-payee-cp" type="button" data-act="copy-payee-one" data-v="${esc(x.v)}" aria-label="${t('复制')}">${ic('copy','sm')}</button></div>`).join('')}
+  </div>`;
+}
 var MPAY_PROOF=null;
 function renderManualPayModal(){
   if(!PAY) return;
@@ -3675,7 +3737,9 @@ function renderManualPayModal(){
   openModal(`<div class="n-mtitle">${ic('headset','lg')}</div>
     <h3 class="n-mh">${t('人工支付')}</h3>
     <p class="n-mp">${esc(title)} · <b class="n-g">${fmtMoney(price)}</b></p>
-    <p class="n-xs n-dim" style="margin:0 0 12px;line-height:1.65">${t('请先完成转账并上传支付凭证，客服审核通过后自动为你开通。')}</p>
+    <p class="n-xs n-dim" style="margin:0 0 10px;line-height:1.65">${t('请先完成转账并上传支付凭证，客服审核通过后自动为你开通。')}</p>
+    ${payeeHtml()}
+    <div class="n-xs n-dim" style="margin:12px 0 8px;font-weight:600;color:#EAF2F7">${t('上传支付凭证')}</div>
     <input type="file" id="ns-mpay-file" accept="image/*" hidden>
     <div id="ns-mpay-proof">${proofHtml}</div>
     <div class="n-mbtns" style="margin-top:14px">
@@ -4207,7 +4271,12 @@ function renderVip(){
 function renderRecharge(){
   const a=acc();
   const pkg=PKGS.find(p=>p.id===RECHARGE_SEL)||PKGS[2];
-  return `<div class="n-view has-bar">
+  const rm=(RECHARGE_METHOD && METHODS[RECHARGE_METHOD])? RECHARGE_METHOD : 'stripe';
+  const isManual=rm==='manual';
+  const payHint = rm==='usdt'
+    ? t('点击「立即充值」后将展示 USDT 收款地址与二维码。')
+    : t('点击「立即充值」后将跳转至 Stripe 安全收银台完成支付。');
+  return `<div class="n-view ${isManual?'':'has-bar'}">
     ${pageHead(t('充值中心'),{right:`<button class="n-ib plain" data-act="go" data-to="#/orders?tab=coins" aria-label="${t('订单记录')}">${ic('list')}</button>`})}
     <div class="n-bal">
       <div class="lb">${ic('coin','sm')} ${t('金币余额')}</div>
@@ -4222,18 +4291,14 @@ function renderRecharge(){
       <em>${fmtMoney(p.price)}</em>
     </button>`).join('')}</div>
     <div class="n-sec" style="margin-top:18px">
-      <div class="n-sechead"><h4>${t('免费赚金币')}</h4></div>
-      <div class="n-task" style="margin-top:0">
-        <div class="ic">${ic('film')}</div>
-        <div class="bd"><b>${t('观看激励视频广告')}</b><span>${t('每次 +10 金币 · 今日剩余')} <span id="ns-adleft">${adLeft()}</span>/3 ${t('次')}</span></div>
-        <button class="n-btn sm" data-act="ad-watch">${t('观看')}</button>
-      </div>
-    </div>
-    <div class="n-sec" style="margin-top:18px">
-      <div class="n-sechead"><h4>${t('人工充值')}</h4><span class="n-xs n-dim">${t('转账后提交凭证，客服审核到账')}</span></div>
-      <div class="n-card">
+      <div class="n-sechead"><h4>${t('支付方式')}</h4><span class="n-xs n-dim">${t('选择一种方式完成支付')}</span></div>
+      <div class="n-methods" style="margin-top:0">${Object.keys(METHODS).map(m=>`<button class="n-method ${rm===m?'on':''}" data-act="rmethod" data-m="${m}">
+        ${ic(METHODS[m].icon)}<div class="bd"><b>${t(METHODS[m].name)}</b><span>${t(METHODS[m].desc)}</span></div><i class="n-radio"></i></button>`).join('')}</div>
+      ${isManual? `<div class="n-card" style="margin-top:10px">
+        ${payeeHtml()}
+        <div class="n-fieldlb">${t('选择充值金额')}</div>
         <div class="n-row" style="flex-wrap:wrap;gap:8px" id="ns-manual-amts">
-          ${[30,68,128,328].map(v=>`<button class="n-chip ${v===68?'on':''}" data-act="manual-amt" data-v="${v}">${fmtMoney(v)}</button>`).join('')}
+          ${[30,68,128,328].map(v=>`<button class="n-chip ${v===MANUAL.amt?'on':''}" data-act="manual-amt" data-v="${v}">${fmtMoney(v)}</button>`).join('')}
         </div>
         <input class="n-inp" id="ns-manual-custom" type="number" min="1.39" step="0.01" inputmode="decimal" placeholder="${t('自定义金额（≥ {c}）').replace('{c}', fmtMoney(10))}" style="margin-top:10px">
         <input type="file" id="ns-manual-file" accept="image/*" hidden>
@@ -4242,20 +4307,20 @@ function renderRecharge(){
         <input class="n-inp" id="ns-manual-note" maxlength="40" placeholder="${t('备注（选填，如转账姓名/单号）')}">
         <button class="n-btn block" data-act="manual-submit">${t('提交人工充值申请')}</button>
         <p class="n-xs n-dim" style="margin:10px 0 0;line-height:1.6">${t('提交后生成待审核订单，审核通过后金币自动到账；可在「订单记录」查看进度。')}</p>
-      </div>
+      </div>` : `<p class="n-xs n-dim" style="margin:10px 2px 0;line-height:1.65">${payHint}</p>`}
     </div>
     <div class="n-sec" style="margin-top:18px">
-      <div class="n-sechead"><h4>${t('支付方式说明')}</h4></div>
-      <div class="n-card n-sm n-mut" style="line-height:1.9">
-        <div class="n-row">${ic('card','sm')}<span><b style="color:#fff">Stripe</b>：${t('支持 Visa / Mastercard 等银行卡，支付成功后即时到账')}</span></div>
-        <div class="n-row" style="margin-top:6px">${ic('usdt','sm')}<span><b style="color:#fff">USDT</b>：${t('支持 TRC20 / ERC20 网络，链上确认后到账')}</span></div>
-        <div class="n-row" style="margin-top:6px">${ic('headset','sm')}<span><b style="color:#fff">${t('人工充值')}</b>：${t('适合无法在线支付的用户，由客服人工审核')}</span></div>
+      <div class="n-sechead"><h4>${t('免费赚金币')}</h4></div>
+      <div class="n-task" style="margin-top:0">
+        <div class="ic">${ic('film')}</div>
+        <div class="bd"><b>${t('观看激励视频广告')}</b><span>${t('每次 +10 金币 · 今日剩余')} <span id="ns-adleft">${adLeft()}</span>/3 ${t('次')}</span></div>
+        <button class="n-btn sm" data-act="ad-watch">${t('观看')}</button>
       </div>
     </div>
-    <div class="n-fixedbar">
+    ${isManual? '' : `<div class="n-fixedbar">
       <div class="pr"><b>${fmtMoney(pkg.price)}</b><span>${pkg.coins+pkg.bonus} ${t('金币')}${pkg.bonus? '（'+pkg.coins+' + '+t('赠')+' '+pkg.bonus+'）':''}</span></div>
       <button class="n-btn" data-act="recharge-go">${t('立即充值')}</button>
-    </div>
+    </div>`}
   </div>`;
 }
 function afterRecharge(){
@@ -4313,7 +4378,7 @@ function renderMe(){
         <div class="nm">${esc(locNick(a.nickname))} ${guest? `<span class="n-tag gray">${t('游客模式')}</span>` : (active? `<span class="n-tag gold">${t('VIP 会员')}</span>`:'')}</div>
         <div class="sub">${guest? t('游客账号仅保存在本设备') : t('用户 ID')+'：'+a.uid}</div>
       </div>
-      ${guest? `<button class="n-btn xs" data-act="login-go" data-r="#/me">${t('登录 / 注册')}</button>` : `<button class="n-ib plain" data-act="go" data-to="#/settings" aria-label="${t('设置')}">${ic('settings')}</button>`}
+      ${guest? `<button class="n-btn xs" data-act="login-go" data-r="#/me">${t('登录 / 注册')}</button>` : ''}
     </div>
     <div class="n-vipbanner" data-act="go" data-to="#/vip" style="cursor:pointer">
       <div class="cr">${ic('crown')}</div>
@@ -4330,18 +4395,13 @@ function renderMe(){
       <button data-act="go" data-to="#/me/list/favorites">${ic('bookmark')}<span>${t('我的收藏')}</span>${favN?`<i class="n-dot">${favN}</i>`:''}</button>
       <button data-act="go" data-to="#/me/list/likes">${ic('heart')}<span>${t('我的点赞')}</span>${likeN?`<i class="n-dot">${likeN}</i>`:''}</button>
       <button data-act="go" data-to="#/me/list/purchased">${ic('ticket')}<span>${t('已购剧集')}</span>${purN?`<i class="n-dot">${purN}</i>`:''}</button>
-      <button data-act="go" data-to="#/invite">${ic('userplus')}<span>${t('邀请好友')}</span></button>
-      <button data-act="go" data-to="#/recharge">${ic('wallet')}<span>${t('充值中心')}</span></button>
-      <button data-act="go" data-to="#/vip">${ic('crown')}<span>${t('VIP 会员')}</span></button>
     </div>
     <div class="n-menu">
-      <button class="n-mrow" data-act="go" data-to="#/orders">${ic('list','l')}<span class="n-grow">${t('订单记录')}</span><span class="val">${a.orders.length} ${t('笔')}</span>${ic('chevron','chev')}</button>
-      <button class="n-mrow" data-act="go" data-to="#/settings">${ic('globe','l')}<span class="n-grow">${t('语言与播放设置')}</span><span class="val">${LANG_NAMES[lang()]}</span>${ic('chevron','chev')}</button>
+      <button class="n-mrow" data-act="go" data-to="#/invite">${ic('userplus','l')}<span class="n-grow">${t('邀请好友')}</span>${ic('chevron','chev')}</button>
       <button class="n-mrow" data-act="go" data-to="#/pwa">${ic('download','l')}<span class="n-grow">${t('添加到桌面')}</span>${ic('chevron','chev')}</button>
-      <button class="n-mrow" data-act="go" data-to="#/about">${ic('info','l')}<span class="n-grow">${t('关于我们与联系')}</span>${ic('chevron','chev')}</button>
-      <button class="n-mrow" data-act="go" data-to="#/doc/terms">${ic('shield','l')}<span class="n-grow">${t('服务条款与隐私政策')}</span>${ic('chevron','chev')}</button>
-      ${guest? '' : `<button class="n-mrow" data-act="switch-open">${ic('switch','l')}<span class="n-grow">${t('切换账号')}</span><span class="val">${DB.bound.length} ${t('个账号')}</span>${ic('chevron','chev')}</button>`}
-      ${guest? `<button class="n-mrow" data-act="login-go" data-r="#/me">${ic('logout','l')}<span class="n-grow">${t('登录 / 注册')}</span>${ic('chevron','chev')}</button>` : `<button class="n-mrow" data-act="logout">${ic('logout','l')}<span class="n-grow">${t('退出登录')}</span>${ic('chevron','chev')}</button>`}
+      <button class="n-mrow" data-act="go" data-to="#/about">${ic('info','l')}<span class="n-grow">${t('关于我们与联系')}</span><span class="val">v1.0.0</span>${ic('chevron','chev')}</button>
+      <button class="n-mrow" data-act="go" data-to="#/settings">${ic('settings','l')}<span class="n-grow">${t('设置')}</span><span class="val">${LANG_NAMES[lang()]}</span>${ic('chevron','chev')}</button>
+      <button class="n-mrow" data-act="expire-session">${ic('clock','l')}<span class="n-grow">${t('模拟会话过期')}</span>${ic('chevron','chev')}</button>
     </div>
     <div class="n-center n-xs n-dim" style="padding:18px 0 4px">${t('当前版本')} H5 v1.0.0 · ${t('多语言')}：${LANG_NAMES[lang()]}</div>
   </div>`;
@@ -4390,8 +4450,8 @@ function renderList(ctx){
     }).join('')
     : emptyList(t('还没有已购剧集'), t('解锁付费剧集后会展示在这里'));
   }
-  return `<div class="n-view">${pageHead(t('我的内容'),{back:true})}
-    <div class="n-ltabs">${tabs.map(([k,n])=>`<button class="${type===k?'on':''}" data-act="go" data-to="#/me/list/${k}">${t(n)}</button>`).join('')}</div>
+  const curTab=tabs.find(x=>x[0]===type)||tabs[0];
+  return `<div class="n-view">${pageHead(t(curTab[1]),{back:true})}
     ${body}
   </div>`;
 }
@@ -4451,12 +4511,6 @@ function renderSettings(){
       <button class="n-mrow" data-act="go" data-to="#/doc/privacy">${ic('shield','l')}<span class="n-grow">${t('隐私政策')}</span>${ic('chevron','chev')}</button>
       <button class="n-mrow" data-act="go" data-to="#/doc/subscription">${ic('crown','l')}<span class="n-grow">${t('订阅协议')}</span>${ic('chevron','chev')}</button>
       <button class="n-mrow" data-act="clear-cache">${ic('trash','l')}<span class="n-grow">${t('清除缓存')}</span><span class="val">${t('搜索历史与预览上报')}</span>${ic('chevron','chev')}</button>
-    </div>
-    <div class="n-grouptitle">${t('其他')}</div>
-    <div class="n-menu" style="margin-top:0">
-      <button class="n-mrow" data-act="go" data-to="#/pwa">${ic('download','l')}<span class="n-grow">${t('添加到桌面')}</span>${ic('chevron','chev')}</button>
-      <button class="n-mrow" data-act="go" data-to="#/about">${ic('info','l')}<span class="n-grow">${t('关于我们与联系')}</span><span class="val">v1.0.0</span>${ic('chevron','chev')}</button>
-      <button class="n-mrow" data-act="expire-session">${ic('clock','l')}<span class="n-grow">${t('模拟会话过期')}</span><span class="val">${t('演示自动降级游客')}</span>${ic('chevron','chev')}</button>
     </div>
     <div class="n-center n-xs n-dim" style="padding:16px;line-height:1.7">${t('会话保持：登录态滑动有效期为 30 天，失效时自动降级为游客并重试请求')}</div>
   </div>`;
@@ -4883,7 +4937,7 @@ function renderPlayerHtml(ctx){
         <div class="n-ptop" id="ns-ptop">
           <button class="n-ib" data-act="p-back" aria-label="${t('返回')}">${ic('back')}</button>
           <div class="n-ptitle"><b id="ns-pname">${esc(d.name)}</b><span id="ns-peplabel"></span></div>
-          <button class="n-pick" data-act="p-eps" aria-label="${t('选集')}">${ic('list','sm')}<span>${t('选集')}</span></button>
+          <span class="n-pcoin" id="ns-punlockinfo"></span>
         </div>
         <div class="n-pside">
           <button class="n-rail-app" data-act="p-app" aria-label="${t('下载APP')}"><span class="ic">${ic('play','fill sm')}<i></i></span><b>${t('下载APP')}</b></button>
@@ -4906,7 +4960,7 @@ function renderPlayerHtml(ctx){
           <div class="n-prow2">
             <button data-act="p-prev">${t('上一集')}</button>
             <button class="n-pnext" data-act="p-next" id="ns-pnext">${t('下一集')}</button>
-            <span class="n-punlock" id="ns-punlockinfo"></span>
+            <button class="n-peps" data-act="p-eps" aria-label="${t('选集')}">${ic('list','sm')}<span>${t('选集')}</span></button>
           </div>
         </div>
         <div class="n-plock" id="ns-plock" hidden><div class="n-lockcard">
@@ -5302,7 +5356,7 @@ function updatePlayerUI(){
   const qu=q('#ns-pquality'); if(qu) qu.textContent=PL.quality==='auto'? t('自动') : PL.quality;
   const nx=q('#ns-pnext');
   if(nx) nx.textContent = PL.ep>=d.epCount? t('已是最新一集') : t('下一集')+' · '+t('第{n}集').replace('{n}',PL.ep+1)+(epUnlocked(a,d,PL.ep+1)? '' : ' · '+t('需解锁'));
-  const ui=q('#ns-punlockinfo'); if(ui) ui.textContent=t('金币')+' '+a.coins+(vipActive(a)? ' · VIP':'');
+  const ui=q('#ns-punlockinfo'); if(ui) ui.innerHTML=`${ic('coin','sm')}<span>${t('金币')} ${a.coins}${vipActive(a)? ' · VIP':''}</span>`;
   if(!unlocked) showLockOverlay(d,a,PL.ep);
   else { const lock=q('#ns-plock'); if(lock) lock.hidden=true; }
 }
@@ -6017,7 +6071,15 @@ const ACTIONS={
     openPayPanel({zone:'vip', planId:VIP_SEL});
   },
   'pkg-select':(el)=>{ RECHARGE_SEL=el.dataset.p; rerender(); },
-  'recharge-go':()=>openPayPanel({zone:'coins', pkgId:RECHARGE_SEL}),
+  'rmethod':(el)=>{ const m=el.dataset.m; if(!METHODS[m]) return; RECHARGE_METHOD=m; rerender(); },
+  'recharge-go':()=>{
+    if(!requireLogin('充值金币')) return;
+    PAY={ zone:'coins', planId:VIP_SEL||'y', pkgId:RECHARGE_SEL||'p3', method:(RECHARGE_METHOD==='usdt'?'usdt':'stripe'), boost:false, ctx:{}, notice:'', retentionOffered:false, paid:false };
+    if(PAY.method==='usdt'){ openUsdtModal(); return; }
+    doPay();
+  },
+  'copy-payee':()=>{ const txt=MANUAL_PAYEE.map(x=>t(x.k)+': '+x.v).join('\n'); copyText(txt, t('收款方信息已复制'), t('长按复制收款方信息')); },
+  'copy-payee-one':(el)=>{ copyText(el.dataset.v||'', t('已复制'), t('长按复制')); },
   'ad-watch':()=>openAdModal(),
   'pay-close':()=>closeSheet(false),
   'pay-zone':(el)=>{ if(PAY){ PAY.zone=el.dataset.z; renderPay(); } },
