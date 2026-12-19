@@ -2140,6 +2140,64 @@ main header .line{gap:2px}
   .n-fpause{transition:opacity .12s linear;transform:translate(-50%,-50%)}
 }
 
+/* ---------- 42. Home sticky top bar · manual receipt upload · USDT address ---------- */
+main{overflow:clip}
+#ns-hometop{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(180deg,rgba(4,14,21,.985) 0%,rgba(5,17,25,.94) 100%);
+  backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 14px 30px -24px rgba(0,0,0,.95);
+}
+#ns-hometop header{padding:8px 13px 4px 19px}
+#ns-hometop nav{padding:0 5%}
+#ns-hometop + .hero{padding-top:8px}
+.n-proofprev{margin:10px 0;padding:8px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.n-proofprev[hidden]{display:none}
+.n-proofprev img{width:50px;height:50px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.12);background:#000}
+.n-proofprev .pf{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.n-proofprev .pf b{font-size:12px;font-weight:600;color:#EAF2F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n-proofprev .pf span{font-size:10.5px;color:#9fb2c1}
+.n-proofcard{margin:0 auto 18px;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left}
+.n-proofcard .hd{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#9fb2c1;margin-bottom:10px}
+.n-proofcard .hd b{color:#EAF2F7;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.n-proofcard img{display:block;width:100%;max-height:230px;object-fit:contain;border-radius:10px;background:#000;border:1px solid rgba(255,255,255,.08);cursor:zoom-in}
+.n-proofzoom img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:12px;background:#000;margin-bottom:14px}
+.n-usdt-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);margin-bottom:10px}
+.n-usdt-row>span{font-size:11.5px;color:#9fb2c1;flex-shrink:0}
+.n-usdt-row .v{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.n-usdt-row .v b{font-size:16px;font-weight:700;color:var(--g);letter-spacing:.2px}
+.n-usdt-row .v small{font-size:10.5px;color:#8fa3b3}
+.n-usdt-net{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:11.5px;color:#9fb2c1}
+.n-usdt-net .n-chip{height:32px;padding:0 13px}
+.n-usdt-addr{padding:12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);margin-bottom:10px}
+.n-usdt-addr>span{display:block;font-size:11.5px;color:#9fb2c1;margin-bottom:7px}
+.n-usdt-addr code{display:block;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:11.5px;line-height:1.6;letter-spacing:.1px;color:#EAF2F7;word-break:break-all;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:9px 10px;margin-bottom:9px;user-select:all}
+.n-usdt-addr .n-btn{width:100%}
+.n-usdt-tip{display:flex;gap:6px;align-items:flex-start;font-size:10.5px;line-height:1.6;color:#9fb2c1;margin:0 0 4px}
+.n-usdt-tip .n-ic{flex-shrink:0;margin-top:2px;color:#ffcf5c}
+#ns-modalwrap .n-modal{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:640px){
+  .n-usdtm .n-mtitle{width:42px;height:42px;margin-bottom:7px}
+  .n-usdtm .n-mtitle .n-ic{width:21px;height:21px}
+  .n-usdtm .n-mh{font-size:16px;margin-bottom:4px}
+  .n-usdtm .n-mp{margin-bottom:10px;font-size:12px}
+  .n-usdt-row{padding:9px 10px;margin-bottom:8px}
+  .n-usdt-net{margin:0 0 8px}
+  .n-usdt-addr{padding:10px;margin-bottom:8px}
+  .n-usdt-addr code{padding:7px 9px;margin-bottom:7px}
+}
+#ns-modalwrap .n-modal{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:640px){
+  .n-usdtm .n-mtitle{width:42px;height:42px;margin-bottom:7px}
+  .n-usdtm .n-mtitle .n-ic{width:21px;height:21px}
+  .n-usdtm .n-mh{font-size:16px;margin-bottom:4px}
+  .n-usdtm .n-mp{margin-bottom:10px;font-size:12px}
+  .n-usdt-row{padding:9px 10px;margin-bottom:8px}
+  .n-usdt-net{margin:0 0 8px}
+  .n-usdt-addr{padding:10px;margin-bottom:8px}
+  .n-usdt-addr code{padding:7px 9px;margin-bottom:7px}
+}
+
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
 <nav><a href="#">首页</a><a href="#trend">热门榜单</a><a href="#new">最新上线</a><a href="#original">独家原创</a></nav>
 <div class="deck"></div><h1></h1><div class="tags"></div><div class="buttons"></div><div class="dots"></div></div></main>
@@ -2828,6 +2886,31 @@ tr('月度会员','Monthly VIP','月間会員','월간 멤버십');
 tr('680 金币包','680 Coin Pack','680コインパック','680 코인 패키지');
 tr('30 天','30 days','30日間','30일');
 tr('680+80 金币','680+80 coins','680+80コイン','680+80 코인');
+
+tr('USDT 付款','Pay with USDT','USDT で支払う','USDT 결제');
+tr('请向以下钱包地址转账，金额与网络需完全一致。','Send the exact amount to the wallet address below. The amount and network must match exactly.','下記のウォレットアドレスへ、金額とネットワークを正確に一致させて送金してください。','아래 지갑 주소로 금액과 네트워크를 정확히 일치시켜 전송하세요.');
+tr('支付金额','Amount','お支払い金額','결제 금액');
+tr('网络','Network','ネットワーク','네트워크');
+tr('收款地址','Receiving address','受取アドレス','입금 주소');
+tr('复制地址','Copy address','アドレスをコピー','주소 복사');
+tr('请确保转账网络与所选网络一致，否则资产可能无法到账。','Make sure the transfer network matches the one selected, or the funds may not arrive.','送金ネットワークは選択したものと一致させてください。一致しない場合、着金しない可能性があります。','송금 네트워크가 선택한 네트워크와 일치해야 하며, 그렇지 않으면 입금되지 않을 수 있습니다.');
+tr('我已支付，继续','I have paid, continue','支払いました。続行','결제했습니다. 계속');
+tr('地址已复制','Address copied','アドレスをコピーしました','주소가 복사되었습니다');
+tr('金额已复制','Amount copied','金額をコピーしました','금액이 복사되었습니다');
+tr('人工支付','Manual payment','手動支払い','수동 결제');
+tr('请先完成转账并上传支付凭证，客服审核通过后自动为你开通。','Complete the transfer and upload your payment receipt. Your order will be activated once support approves it.','先に送金を済ませ、支払い証明をアップロードしてください。サポートの審査通過後に自動で有効化されます。','먼저 송금을 완료하고 결제 증빙을 업로드하세요. 고객센터 심사 승인 후 자동으로 활성화됩니다.');
+tr('支付凭证已就绪','Receipt ready','証明の準備完了','증빙 준비 완료');
+tr('上传支付凭证','Upload payment receipt','支払い証明をアップロード','결제 증빙 업로드');
+tr('更换支付凭证','Change receipt','証明を変更','증빙 변경');
+tr('更换','Change','変更','변경');
+tr('支付凭证','Payment receipt','支払い証明','결제 증빙');
+tr('请先上传支付凭证','Please upload your payment receipt first','先に支払い証明をアップロードしてください','먼저 결제 증빙을 업로드하세요');
+tr('支付凭证上传成功','Payment receipt uploaded','支払い証明をアップロードしました','결제 증빙이 업로드되었습니다');
+tr('请上传图片格式的支付凭证','Please upload an image file as your payment receipt','支払い証明は画像ファイルでアップロードしてください','결제 증빙은 이미지 파일로 업로드하세요');
+tr('图片过大，请选择 8MB 以内的图片','Image is too large. Please choose a file under 8MB.','画像が大きすぎます。8MB 以内の画像を選択してください。','이미지가 너무 큽니다. 8MB 이하의 이미지를 선택하세요.');
+tr('凭证读取失败，请重试','Could not read the receipt. Please try again.','証明を読み込めませんでした。もう一度お試しください。','증빙을 읽지 못했습니다. 다시 시도하세요.');
+tr('未选择文件','No file selected','ファイルが選択されていません','선택된 파일이 없습니다');
+tr('提交审核','Submit for review','審査に提出','심사 제출');
 var I18N={en:{},ja:{},ko:{}};
 for(var k in TR){ I18N.en[k]=TR[k][0]; I18N.ja[k]=TR[k][1]; I18N.ko[k]=TR[k][2]; }
 var LANG_NAMES={ zh:'简体中文', en:'English', ja:'日本語', ko:'한국어' };
@@ -2924,6 +3007,9 @@ const ICONS={
   weibo:'M10 8c-3.5.5-6 3-6 5.8C4 16.7 7 19 10.8 19c4 0 7.2-2.1 7.2-4.8 0-1.4-.9-2.3-2-2.9 M14 5.5a4.5 4.5 0 0 1 4.5 4.5 M13.5 8.5a1.8 1.8 0 0 1 1.8 1.8 M8.5 12.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   x:'M4 4l16 16 M20 4L4 20',
   whatsapp:'M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z M8.8 8.6c.3-.6.7-.5 1-.5.4 0 .6 1 .8 1.5.1.4 0 .6-.3.9l-.4.5c.4 1 1.4 1.9 2.4 2.4l.5-.5c.3-.3.5-.4.9-.3.5.2 1.5.5 1.5.9 0 .3 0 .8-.5 1-.6.3-1.4.4-2.4.1-1.3-.4-2.8-1.2-4-2.5-1-1-1.8-2.4-2-3.5-.1-.9.1-1.5.5-2z',
+  tiktok:'M14.5 4v9.6a3.1 3.1 0 1 1-2.7-3.07 M14.5 4c.6 2.3 2.3 3.9 4.6 4.1',
+  facebook:'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18 M15.5 8.2h-1.4a1.9 1.9 0 0 0-1.9 1.9v2.2H10v2.3h2.2V19.5 M12.2 14.6h3.2',
+  telegram:'M21 4.5L3.5 11.2l5.6 2.1L11 19.5l3.1-5.6L21 4.5z M9.1 13.3L21 4.5',
   more:'M5 12h.01 M12 12h.01 M19 12h.01',
   tv:'M4 6h16v11H4z M9 21h6 M12 17v4',
   film:'M4 5h16v14H4z M8 5v14 M16 5v14 M4 9h4 M16 9h4 M4 15h4 M16 15h4',
@@ -3436,7 +3522,7 @@ function shareLink(d, ep){
 }
 function openShare(d, ep){
   const link=shareLink(d, ep);
-  const items=[['copy',t('复制链接'),'copy'],['wechat','微信','wechat'],['moments',t('朋友圈'),'star'],['qq','QQ','qq'],['weibo',t('微博'),'weibo'],['x','X','x'],['whatsapp','WhatsApp','whatsapp'],['more',t('更多'),'more']];
+  const items=[['copy',t('复制链接'),'copy'],['tiktok','TikTok','tiktok'],['facebook','Facebook','facebook'],['telegram','Telegram','telegram'],['x','X','x'],['whatsapp','WhatsApp','whatsapp'],['more',t('更多'),'more']];
   openSheet(`<div class="n-sheet-h"><b>${t('分享到')}</b><button class="n-ib plain" data-act="sheet-close" aria-label="${t('关闭')}">${ic('close')}</button></div>
     <div class="n-shgrid">${items.map(([k,label,icon])=>`<button data-act="share-target" data-k="${k}" data-link="${esc(link)}"><span class="ic">${ic(icon)}</span>${label}</button>`).join('')}</div>
     <div class="n-shlink"><span>${esc(link)}</span><button class="n-btn xs" data-act="share-copy" data-link="${esc(link)}">${t('复制')}</button></div>
@@ -3529,24 +3615,117 @@ function returnToForCtx(){
   if(ctx.kind==='unlockEp'||ctx.kind==='unlockWhole') return ctxPlayUrl(ctx);
   return '';
 }
+var USDT_PAY={net:'TRC20'};
+var USDT_ADDR={TRC20:'TVSvShortPayDemo8sK3nQ2xYz7bM4pLrWc9d',ERC20:'0x5A3b9C2dE1F04a6B7c8D9e0F1a2B3c4D5e6F7a8B'};
+var USDT_RATE=7.2;
+function usdtCalc(){
+  if(!PAY) return {price:0, usdt:'0.00'};
+  const a=acc(); let price=0;
+  if(PAY.zone==='vip'){ const plan=PLANS.find(p=>p.id===PAY.planId)||PLANS[0]; price=vipQuote(a,plan).final; }
+  else { const pkg=PKGS.find(p=>p.id===PAY.pkgId)||PKGS[2]; price=pkg.price; }
+  return { price:price, usdt:(Math.ceil(price/USDT_RATE*100)/100).toFixed(2) };
+}
+function openUsdtModal(){
+  if(!PAY) return;
+  const c=usdtCalc(), net=USDT_PAY.net, addr=USDT_ADDR[net];
+  openModal(`<div class="n-usdtm">
+    <div class="n-mtitle">${ic('usdt','lg')}</div>
+    <h3 class="n-mh">${t('USDT 付款')}</h3>
+    <p class="n-mp">${t('请向以下钱包地址转账，金额与网络需完全一致。')}</p>
+    <div class="n-usdt-row"><span>${t('支付金额')}</span><div class="v"><b>${c.usdt} USDT</b><small>≈ ${fmtMoney(c.price)}</small></div><button class="n-btn xs ghost" data-act="usdt-copy-amt">${t('复制')}</button></div>
+    <div class="n-usdt-net"><span>${t('网络')}</span>${['TRC20','ERC20'].map(n=>`<button class="n-chip ${n===net?'on':'out'}" data-act="usdt-net" data-net="${n}">${n}</button>`).join('')}</div>
+    <div class="n-usdt-addr"><span>${t('收款地址')} · ${net}</span><code id="ns-usdt-addr">${addr}</code><button class="n-btn xs ghost" data-act="usdt-copy-addr">${ic('copy','sm')} ${t('复制地址')}</button></div>
+    <p class="n-usdt-tip">${ic('info','sm')}<span>${t('请确保转账网络与所选网络一致，否则资产可能无法到账。')}</span></p>
+    <div class="n-mbtns" style="margin-top:14px">
+      <button class="n-btn block" data-act="usdt-done">${t('我已支付，继续')}</button>
+      <button class="n-btn ghost block" data-act="close-modal">${t('取消')}</button>
+    </div>
+  </div>`, {lock:false});
+}
+var MPAY_PROOF=null;
+function renderManualPayModal(){
+  if(!PAY) return;
+  const a=acc(), isVip=PAY.zone==='vip';
+  const plan=PLANS.find(p=>p.id===PAY.planId)||PLANS[0];
+  const pkg=PKGS.find(p=>p.id===PAY.pkgId)||PKGS[2];
+  const price=isVip? vipQuote(a,plan).final : pkg.price;
+  const title=isVip? t('人工开通')+' · '+t(plan.name)+' · '+plan.days+t('天') : t('人工充值')+' · '+(pkg.coins+pkg.bonus)+' '+t('金币');
+  const proofHtml = MPAY_PROOF
+    ? `<div class="n-proofprev"><img src="${MPAY_PROOF.data}" alt=""><div class="pf"><b>${esc(MPAY_PROOF.name)}</b><span>${t('支付凭证已就绪')}</span></div><button class="n-btn xs ghost" type="button" data-act="mpick-proof">${ic('plus','sm')} ${t('更换')}</button></div>`
+    : `<button class="n-btn ghost block" type="button" data-act="mpick-proof">${ic('plus','sm')} ${t('上传支付凭证')}</button>`;
+  openModal(`<div class="n-mtitle">${ic('headset','lg')}</div>
+    <h3 class="n-mh">${t('人工支付')}</h3>
+    <p class="n-mp">${esc(title)} · <b class="n-g">${fmtMoney(price)}</b></p>
+    <p class="n-xs n-dim" style="margin:0 0 12px;line-height:1.65">${t('请先完成转账并上传支付凭证，客服审核通过后自动为你开通。')}</p>
+    <input type="file" id="ns-mpay-file" accept="image/*" hidden>
+    <div id="ns-mpay-proof">${proofHtml}</div>
+    <div class="n-mbtns" style="margin-top:14px">
+      <button class="n-btn block" data-act="msubmit" id="ns-msubmit" ${MPAY_PROOF?'':'disabled'}>${t('提交审核')}</button>
+      <button class="n-btn ghost block" data-act="close-modal">${t('取消')}</button>
+    </div>`, {lock:false});
+  const fi=q('#ns-mpay-file');
+  if(fi) fi.addEventListener('change',()=>{
+    const f=fi.files && fi.files[0];
+    readProofFile(f,(proof,err)=>{
+      if(err){ toast(err); fi.value=''; return; }
+      MPAY_PROOF=proof; renderManualPayModal(); toast(t('支付凭证上传成功'));
+    });
+  });
+}
+function openManualPayModal(){
+  MPAY_PROOF=null;
+  renderManualPayModal();
+}
+function readProofFile(file, cb){
+  if(!file){ cb(null, t('未选择文件')); return; }
+  if(!/^image\//.test(file.type||'')){ cb(null, t('请上传图片格式的支付凭证')); return; }
+  if(file.size > 8*1024*1024){ cb(null, t('图片过大，请选择 8MB 以内的图片')); return; }
+  const fr=new FileReader();
+  fr.onerror=()=>cb(null, t('凭证读取失败，请重试'));
+  fr.onload=()=>{
+    const raw=String(fr.result||'');
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const W=img.naturalWidth||img.width||720, Hh=img.naturalHeight||img.height||720;
+        const max=720, sc=Math.min(1, max/Math.max(W,Hh));
+        const cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(W*sc)); cv.height=Math.max(1,Math.round(Hh*sc));
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        cb({name:file.name, data:cv.toDataURL('image/jpeg',0.72)}, null);
+      }catch(e){ cb({name:file.name, data:raw}, null); }
+    };
+    img.onerror=()=>cb({name:file.name, data:raw}, null);
+    img.src=raw;
+  };
+  fr.readAsDataURL(file);
+}
+function syncManualProofUI(){
+  const box=q('#ns-manual-preview'), btn=q('#ns-manual-upload');
+  if(btn){
+    btn.classList.toggle('line', !!MANUAL.proof);
+    btn.innerHTML=MANUAL.proof? ic('check','sm')+' '+t('更换支付凭证') : ic('plus','sm')+' '+t('上传支付凭证');
+  }
+  if(!box) return;
+  if(MANUAL.proof){
+    box.hidden=false;
+    box.innerHTML=`<img src="${MANUAL.proof.data}" alt=""><div class="pf"><b>${esc(MANUAL.proof.name)}</b><span>${t('支付凭证已就绪')}</span></div><button class="n-btn xs ghost" type="button" data-act="manual-upload">${t('更换')}</button>`;
+  } else { box.hidden=true; box.innerHTML=''; }
+}
 function doPay(){
   if(!PAY) return;
-  const a=acc(), zone=PAY.zone, method=PAY.method, boost=PAY.boost, ctx=PAY.ctx||{};
-  const notice=PAY.notice;
-  if(method==='manual'){
-    const ord = zone==='vip' ? createManualOrder(a,'vip',{planId:PAY.planId}) : createManualOrder(a,'coins',{pkgId:PAY.pkgId, boost:boost});
-    ord.returnTo=returnToForCtx();
-    PAY.paid=true; PAY=null; closeSheet(true);
-    LAST_ORDER=ord;
-    rememberOrigin('ns_pay_prev');
-    go('#/pay-result/'+ord.no);
-    return;
-  }
+  if(PAY.method==='manual'){ openManualPayModal(); return; }
+  if(PAY.method==='usdt'){ openUsdtModal(); return; }
+  completePayFlow('stripe');
+}
+function completePayFlow(method){
+  if(!PAY) return;
+  const a=acc(), zone=PAY.zone, boost=PAY.boost, ctx=PAY.ctx||{};
   const isUsdt = method==='usdt';
   const steps = isUsdt
     ? [t('正在创建 USDT 订单…'), t('等待链上确认 (1/3)…'), t('区块链确认中 (2/3)…'), t('确认完成 (3/3)…')]
     : [t('正在连接 Stripe 安全支付…'), t('验证银行卡信息…'), t('支付确认中…')];
   const amount = zone==='vip' ? vipQuote(a, PLANS.find(p=>p.id===PAY.planId)||PLANS[0]).final : (PKGS.find(p=>p.id===PAY.pkgId)||PKGS[2]).price;
+  const uc = isUsdt ? usdtCalc() : null;
   openModal(`<div class="n-proc"><div class="n-spin"></div><div class="tt">${isUsdt? t('USDT 链上支付') : 'Stripe Secure Pay'}</div>
     <div class="amt">${fmtMoney(amount)}</div><div class="st" id="ns-proc-step">${steps[0]}</div>
     <div class="steps" id="ns-proc-steps">${steps.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div>`, {lock:true});
@@ -3559,6 +3738,7 @@ function doPay(){
     if(i<total){ if(st) st.textContent=steps[i]; qa('#ns-proc-steps i').forEach((el,k)=>el.classList.toggle('on', k<=i)); }
     else{
       clearInterval(iv);
+      if(!PAY) return;
       let ord;
       if(zone==='vip'){
         const plan=PLANS.find(p=>p.id===PAY.planId)||PLANS[0];
@@ -3566,6 +3746,11 @@ function doPay(){
       } else {
         const pkg=PKGS.find(p=>p.id===PAY.pkgId)||PKGS[2];
         ord=applyPkg(a, pkg, method, boost, {returnTo:returnToForCtx()});
+      }
+      if(isUsdt && uc){
+        ord.usdt={net:USDT_PAY.net, address:USDT_ADDR[USDT_PAY.net], amount:uc.usdt};
+        ord.detail=(ord.detail? ord.detail+' · ' : '')+'USDT '+USDT_PAY.net;
+        saveDB();
       }
       if(ctx.kind==='unlockEp' && ctx.dramaId!=null){
         const d=DRAMAS[ctx.dramaId]; const r=buyUnlockEp(a,d,ctx.ep);
@@ -3633,7 +3818,7 @@ function commentsHtml(d){
 function brandHtml(){
   return '<span class="ns-logo"><span class="ns-logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 6.5l6.8 11.2 6.8-11.2" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ns-logo-word">VSV<i>Short</i></span></span>';
 }
-const RANK_TABS=[['recommend','推荐榜'],['hot','热播榜'],['new','最新榜'],['like','点赞榜'],['fav','收藏榜']];
+const RANK_TABS=[['recommend','推荐榜'],['hot','热播榜'],['new','最新榜'],['original','独家原创'],['like','点赞榜'],['fav','收藏榜']];
 function pageHead(title, o){
   o=o||{};
   const left=o.back===false? '<span style="width:38px"></span>' : `<button class="n-ib" data-act="${o.backAct||'back'}" aria-label="${t('返回')}">${ic('back')}</button>`;
@@ -3772,8 +3957,16 @@ function afterDrama(){
 }
 
 /* ---------------- theater / ranks / genres ---------------- */
+function originalDramas(){
+  let names=[];
+  try{ if(typeof catalog!=='undefined' && catalog.groups && catalog.groups[3] && catalog.groups[3].items) names=catalog.groups[3].items.map(x=>x.name); }catch(e){}
+  let arr=DRAMAS.filter(d=>names.indexOf(d._cname)>=0);
+  if(!arr.length) arr=DRAMAS.slice().sort((a,b)=>b.score-a.score).slice(0,12);
+  return arr.sort((a,b)=>b.score-a.score);
+}
 function rankList(key){
-  const arr=DRAMAS.slice();
+  const arr=(key==='original')? originalDramas() : DRAMAS.slice();
+  if(key==='original') return arr;
   if(key==='recommend') arr.sort((a,b)=> b.score-a.score || b.plays-a.plays);
   else if(key==='hot') arr.sort((a,b)=> b.plays-a.plays);
   else if(key==='new') arr.sort((a,b)=> a.newDays-b.newDays);
@@ -3782,6 +3975,7 @@ function rankList(key){
   return arr;
 }
 function metricText(key,d){
+  if(key==='original') return t('独家原创')+' · '+d.score.toFixed(1);
   if(key==='recommend') return t('推荐指数')+' '+d.score.toFixed(1);
   if(key==='hot') return fmtCount(d.plays)+' '+t('播放');
   if(key==='new') return fmtAgo(Date.now()-d.newDays*86400e3)+' '+t('上线');
@@ -3798,7 +3992,7 @@ function rankRow(d,i,key){
 }
 function renderTheater(ctx){
   const mode=ctx.seg[1]==='genre'? 'genre' : 'rank';
-  const key=['recommend','hot','new','like','fav'].indexOf(ctx.seg[2])>=0? ctx.seg[2] : 'recommend';
+  const key=['recommend','hot','new','original','like','fav'].indexOf(ctx.seg[2])>=0? ctx.seg[2] : 'recommend';
   const tagRaw=ctx.seg[1]==='genre' && ctx.seg[2]? ctx.seg.slice(2).join('/') : '';
   const tag=tagRaw? canonTag(tagRaw) : '';
   let inner='';
@@ -3825,6 +4019,13 @@ function renderTheater(ctx){
     </div>
     ${inner}
   </div>`;
+}
+
+function afterTheater(){
+  qa('.n-view .n-rtabs').forEach(row=>{
+    const c=row.querySelector('.n-chip.on[data-to^="#/theater/rank/"]');
+    if(c){ try{ row.scrollLeft=Math.max(0, c.offsetLeft - row.clientWidth/2 + c.offsetWidth/2); }catch(e){} }
+  });
 }
 
 /* ---------------- search ---------------- */
@@ -4016,7 +4217,9 @@ function renderRecharge(){
           ${[30,68,128,328].map(v=>`<button class="n-chip ${v===68?'on':''}" data-act="manual-amt" data-v="${v}">¥${v}</button>`).join('')}
         </div>
         <input class="n-inp" id="ns-manual-custom" type="number" min="10" step="1" inputmode="numeric" placeholder="${t('自定义金额（≥ ¥10）')}" style="margin-top:10px">
-        <button class="n-btn ghost block sm" data-act="manual-upload" id="ns-manual-upload" style="height:40px;margin-bottom:10px">${ic('plus','sm')} ${t('上传支付凭证（演示）')}</button>
+        <input type="file" id="ns-manual-file" accept="image/*" hidden>
+        <button class="n-btn ghost block sm" type="button" data-act="manual-upload" id="ns-manual-upload" style="height:40px;margin-bottom:10px">${ic('plus','sm')} ${t('上传支付凭证')}</button>
+        <div class="n-proofprev" id="ns-manual-preview" hidden></div>
         <input class="n-inp" id="ns-manual-note" maxlength="40" placeholder="${t('备注（选填，如转账姓名/单号）')}">
         <button class="n-btn block" data-act="manual-submit">${t('提交人工充值申请')}</button>
         <p class="n-xs n-dim" style="margin:10px 0 0;line-height:1.6">${t('提交后生成待审核订单，审核通过后金币自动到账；可在「订单记录」查看进度。')}</p>
@@ -4042,6 +4245,12 @@ function afterRecharge(){
     const v=parseFloat(inp.value);
     qa('#ns-manual-amts .n-chip').forEach(c=>c.classList.toggle('on', +c.dataset.v===v));
   });
+  const pf=q('#ns-manual-file');
+  if(pf) pf.addEventListener('change',()=>{
+    const f=pf.files && pf.files[0]; if(!f) return;
+    readProofFile(f,(proof,err)=>{ if(err){ toast(err); pf.value=''; return; } MANUAL.proof=proof; MANUAL.uploaded=true; syncManualProofUI(); toast(t('支付凭证上传成功')); });
+  });
+  syncManualProofUI();
 }
 
 /* ---------------- orders ---------------- */
@@ -4051,7 +4260,7 @@ function orderRow(o){
   const mname = o.method==='coins'? t('金币支付') : (o.method==='ad'? t('广告奖励') : t(METHODS[o.method]? METHODS[o.method].name : o.method));
   return `<div class="n-ord">
     <div class="t"><b>${esc(t(o.title))}</b><span class="amt">${amt}</span></div>
-    <div class="meta">${t('订单号')}：${o.no} · ${fmtDateTime(o.at)}<br>${mname}${o.detail? ' · '+esc(t(o.detail)):''}</div>
+    <div class="meta">${t('订单号')}：${o.no} · ${fmtDateTime(o.at)}<br>${mname}${o.detail? ' · '+esc(t(o.detail)):''}${o.proof? ' · '+t('已上传凭证') : ''}</div>
     <div class="n-between" style="margin-top:8px"><span class="n-st ${st[0]}">${st[1]}</span>
       ${o.status==='pending' && o.method==='manual'? `<button class="n-btn xs ghost" data-act="approve-manual" data-no="${o.no}">${t('演示：模拟后台审核通过')}</button>` : ''}
     </div>
@@ -4334,9 +4543,11 @@ function renderPayResult(ctx){
         <div><span>${t('订单号')}</span><b>${ord.no}</b></div>
         <div><span>${t('商品')}</span><b>${esc(ord.title)}${ord.detail? ' · '+esc(ord.detail):''}</b></div>
         <div><span>${t('支付方式')}</span><b>${mname}</b></div>
+        ${ord.usdt? `<div><span>${t('网络')}</span><b>USDT ${esc(ord.usdt.net)}</b></div><div><span>${t('收款地址')}</span><b style="word-break:break-all;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:11px;letter-spacing:.1px">${esc(ord.usdt.address)}</b></div>`:''}
         <div><span>${t('下单时间')}</span><b>${fmtDateTime(ord.at)}</b></div>
         <div><span>${t('状态')}</span><b>${ok? t('已完成') : t('待审核')}</b></div>
       </div>
+      ${ord.proof? `<div class="n-proofcard"><div class="hd"><span>${t('支付凭证')}</span><b>${esc(ord.proof.name||'')}</b></div><img src="${ord.proof.data}" alt="${t('支付凭证')}" data-act="zoom-proof"></div>`:''}
       ${ord.returnTo && ok? `<div id="ns-result-auto" class="n-xs n-dim" style="margin-bottom:10px"></div>`:''}
       <div class="n-big-actions">
         ${ord.returnTo && ok? `<button class="n-btn block" data-act="result-continue" data-to="${ord.returnTo}">${ord.returnTo.indexOf('#/play')===0? t('继续观看') : t('继续浏览')}</button>`:''}
@@ -5207,7 +5418,7 @@ function pUnlockWhole(){
 
 /* ================= VSVShort H5 · router, actions & boot ================= */
 var cleanups=[];
-var MANUAL={ amt:68, uploaded:false };
+var MANUAL={ amt:68, uploaded:false, proof:null };
 var deferredPrompt=null;
 var mainEl=null, appEl=null, viewsEl=null, tabbarEl=null;
 var LANG_ORIG=new WeakMap();
@@ -5218,7 +5429,7 @@ const ROUTES={
   play:{render:ctx=>renderPlay(ctx), after:ctx=>afterPlay(ctx), tab:false, cls:'n-immersive'},
   drama:{render:ctx=>renderDrama(ctx), after:()=>afterDrama(), tab:false},
   search:{render:()=>renderSearch(), after:()=>afterSearch(), tab:'theater'},
-  theater:{render:ctx=>renderTheater(ctx), tab:'theater'},
+  theater:{render:ctx=>renderTheater(ctx), after:()=>afterTheater(), tab:'theater'},
   vip:{render:()=>renderVip(), tab:'me'},
   recharge:{render:()=>renderRecharge(), after:()=>afterRecharge(), tab:false},
   me:{render:()=>renderMe(), tab:'me'},
@@ -5380,6 +5591,14 @@ function localizeLegacyHome(){
 function renderHomeExtras(){
   if(!mainEl) return;
   qa('#ns-continue, #ns-home-genre, #ns-home-ad, #ns-home-foot, #ns-langbtn', mainEl).forEach(el=>el.remove());
+  const heroEl=mainEl.querySelector('.hero'), hdEl=mainEl.querySelector('header'), nvEl=mainEl.querySelector('nav');
+  if(heroEl && hdEl && nvEl && hdEl.parentNode===heroEl){
+    let top=document.getElementById('ns-hometop');
+    if(!top){ top=document.createElement('div'); top.id='ns-hometop'; mainEl.insertBefore(top, mainEl.firstChild); }
+    top.appendChild(hdEl); top.appendChild(nvEl);
+    const CATS=['#/home','#/theater/rank/hot','#/theater/rank/new','#/theater/rank/original'];
+    [...nvEl.children].forEach((a,i)=>{ if(a.tagName!=='A') return; a.setAttribute('data-act','home-cat'); a.setAttribute('data-to', CATS[i]||'#/home'); });
+  }
   const hb=mainEl.querySelector('header b');
   if(hb && !hb.classList.contains('ns-brandhome')){ hb.classList.add('ns-brandhome'); hb.innerHTML=brandHtml(); }
   const hline=mainEl.querySelector('header .line');
@@ -5809,28 +6028,44 @@ const ACTIONS={
     qa('#ns-manual-amts .n-chip').forEach(c=>c.classList.toggle('on', +c.dataset.v===MANUAL.amt));
     const c=q('#ns-manual-custom'); if(c) c.value='';
   },
-  'manual-upload':(el)=>{
-    MANUAL.uploaded=true;
-    el.innerHTML=ic('check','sm')+' '+t('已上传凭证')+'：demo_receipt.jpg';
-    el.classList.add('line');
-    toast(t('支付凭证上传成功（演示）'));
-  },
+  'manual-upload':()=>{ const f=q('#ns-manual-file'); if(f){ f.value=''; f.click(); } },
   'manual-submit':()=>{
     if(!requireLogin('充值金币')) return;
     const custom=q('#ns-manual-custom'); const cv=custom? parseFloat(custom.value):NaN;
     const amt=(!isNaN(cv)&&cv>0)? Math.round(cv) : MANUAL.amt;
     if(!(amt>=10)){ toast(t('请输入不小于 ¥10 的充值金额')); return; }
-    if(!MANUAL.uploaded){ toast(t('请先上传支付凭证（点击上方按钮即可）')); return; }
+    if(!MANUAL.proof){ toast(t('请先上传支付凭证')); return; }
     const note=((q('#ns-manual-note')||{}).value||'').trim();
     const a=acc();
     const ord=addOrder(a, {type:'manual', title:t('人工充值')+' ¥'+amt, amount:amt, unit:'cny', method:'manual', status:'pending',
       detail:t('预计到账')+' '+Math.round(amt*10)+' '+t('金币')+' · '+t('等待人工审核')+(note? ' · '+note:''),
-      grant:{kind:'coins', coins:Math.round(amt*10)}});
-    MANUAL.uploaded=false; MANUAL.amt=68;
+      grant:{kind:'coins', coins:Math.round(amt*10)}, proof:MANUAL.proof});
+    MANUAL={ amt:68, uploaded:false, proof:null };
     LAST_ORDER=ord;
     rememberOrigin('ns_pay_prev');
     go('#/pay-result/'+ord.no);
   },
+  'home-cat':(el)=>{
+    const to=el.dataset.to||'#/home';
+    if(to==='#/home'){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } return; }
+    go(to);
+  },
+  'usdt-net':(el)=>{ const n=el.dataset.net; if(n!=='TRC20' && n!=='ERC20') return; USDT_PAY.net=n; openUsdtModal(); },
+  'usdt-copy-addr':()=>copyText(USDT_ADDR[USDT_PAY.net]||'', t('地址已复制')),
+  'usdt-copy-amt':()=>copyText(usdtCalc().usdt, t('金额已复制')),
+  'usdt-done':()=>{ closeModal(); completePayFlow('usdt'); },
+  'mpick-proof':()=>{ const f=q('#ns-mpay-file'); if(f){ f.value=''; f.click(); } },
+  'msubmit':()=>{
+    if(!PAY) return;
+    if(!MPAY_PROOF){ toast(t('请先上传支付凭证')); return; }
+    const a=acc(), zone=PAY.zone, boost=PAY.boost;
+    const ord = zone==='vip' ? createManualOrder(a,'vip',{planId:PAY.planId}) : createManualOrder(a,'coins',{pkgId:PAY.pkgId, boost:boost});
+    ord.returnTo=returnToForCtx(); ord.proof=MPAY_PROOF; saveDB();
+    PAY.paid=true; PAY=null; MPAY_PROOF=null;
+    closeModal(); closeSheet(true);
+    LAST_ORDER=ord; rememberOrigin('ns_pay_prev'); go('#/pay-result/'+ord.no);
+  },
+  'zoom-proof':()=>{ const img=q('.n-proofcard img') || q('.n-proofcard'); if(!img) return; openModal(`<div class="n-proofzoom"><img src="${img.src||''}" alt=""><button class="n-btn block" data-act="close-modal">${t('关闭')}</button></div>`); },
   'approve-manual':(el)=>{
     const a=acc(); const ord=a.orders.find(o=>o.no===el.dataset.no);
     if(ord && approveManual(ord)){ toast(t('已模拟审核通过，权益已发放')); rerender(); }
