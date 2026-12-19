@@ -2197,6 +2197,14 @@ main{overflow:clip}
   .n-usdt-addr{padding:10px;margin-bottom:8px}
   .n-usdt-addr code{padding:7px 9px;margin-bottom:7px}
 }
+.n-usdt-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0 10px}
+.n-usdt-qr .qrimg{width:134px;height:134px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 12px 28px -16px rgba(0,0,0,.85)}
+.n-usdt-qr img{display:block;width:100%;height:100%;border-radius:8px;image-rendering:pixelated}
+.n-usdt-qr span{font-size:10.5px;color:#9fb2c1;letter-spacing:.2px}
+@media (max-height:640px){
+  .n-usdt-qr{margin:0 0 8px;gap:4px}
+  .n-usdt-qr .qrimg{width:104px;height:104px;padding:6px}
+}
 
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
 <nav><a href="#">首页</a><a href="#trend">热门榜单</a><a href="#new">最新上线</a><a href="#original">独家原创</a></nav>
@@ -2286,7 +2294,7 @@ groups.forEach(({items},i)=>{
 /* ================= VSVShort H5 · i18n ================= */
 var TR={};
 function tr(k,en,ja,ko){ TR[k]=[en,ja,ko]; }
-tr('1 元 = 10 金币 · 金币可解锁付费剧集','¥1 = 10 coins · Coins unlock paid episodes','1元 = 10コイン · コインで有料話を解除','1위안 = 10코인 · 코인으로 유료 회차 해금');
+tr('金币可解锁付费剧集 · 充值即时到账','Coins unlock paid episodes · Instant credit on top-up','コインで有料話を解除 · チャージ後すぐ反映','코인으로 유료 회차 해금 · 충전 즉시 반영');
 tr('1080P 高清','1080P HD','1080P 高画質','1080P 고화질');
 tr('4-20 位字母、数字或下划线','4-20 letters, digits or underscores','4〜20文字の英数字・アンダースコア','4-20자 영문, 숫자 또는 밑줄');
 tr('6-20 位密码','6-20 characters','6〜20文字のパスワード','6-20자 비밀번호');
@@ -2526,7 +2534,7 @@ tr('清空','Clear','クリア','지우기');
 tr('清空观看历史','Clear history','履歴をすべて削除','시청 기록 모두 삭제');
 tr('清晰度已切换为','Quality switched to','画質を切り替えました：','화질이 다음으로 변경됨:');
 tr('请按上方步骤手动添加到桌面','Please follow the steps above to add to home screen','上記の手順でホーム画面に追加してください','위 단계에 따라 홈 화면에 추가하세요');
-tr('请输入不小于 ¥10 的充值金额','Enter an amount of at least ¥10','¥10以上の金額を入力してください','¥10 이상의 금액을 입력하세요');
+tr('请输入不小于 {c} 的充值金额','Enter an amount of at least {c}','{c}以上の金額を入力してください','{c} 이상의 금액을 입력하세요');
 tr('请输入密码','Enter password','パスワードを入力','비밀번호를 입력하세요');
 tr('请输入身份卡卡码','Enter card code','カードコードを入力','카드 코드를 입력하세요');
 tr('请输入账号','Enter account','アカウントを入力','계정을 입력하세요');
@@ -2547,7 +2555,7 @@ tr('全部剧集可看','All episodes available','全話視聴可能','모든 �
 tr('全部历史','All history','すべての履歴','전체 기록');
 tr('全部题材','All genres','すべてのジャンル','전체 장르');
 tr('全剧可看','All episodes unlocked','全話視聴可能','전체 시청 가능');
-tr('全站短剧免费看 · 新用户首购立减 ¥15','All dramas free · ¥15 off first VIP purchase','全作品見放題 · 初回会員購入¥15オフ','전체 드라마 무료 · 신규 첫 구매 ¥15 할인');
+tr('全站短剧免费看 · 新用户首购立减 {c}','All dramas free · {c} off first VIP purchase','全作品見放題 · 初回会員購入{c}オフ','전체 드라마 무료 · 신규 첫 구매 {c} 할인');
 tr('全站短剧免费看 · 有效期至','All dramas free · valid until','全作品見放題 · 有効期限','전체 드라마 무료 · 유효기간');
 tr('全站免费看','All dramas free','全作品見放題','전체 무료 시청');
 tr('权益已到账，感谢你的支持','Your benefits are active. Thank you!','特典が反映されました。ありがとうございます','혜택이 적용되었습니다. 감사합니다');
@@ -2623,7 +2631,7 @@ tr('完成','Done','完了','완료');
 tr('挽留加赠','Retention bonus','引き止めボーナス','리텐션 보너스');
 tr('挽留专享券','Retention coupon','引き止め専用クーポン','리텐션 전용 쿠폰');
 tr('微博','Weibo','Weibo','Weibo');
-tr('为你保留一张 ¥10 会员立减券，本次开通可直接抵扣。','We saved a ¥10 VIP coupon for you — use it on this order.','¥10会員割引クーポンを確保しました。今回の有効化に使えます。','¥10 멤버십 할인 쿠폰을 준비했습니다. 이번 결제에 바로 사용하세요.');
+tr('为你保留一张 {c} 会员立减券，本次开通可直接抵扣。','We saved a {c} VIP coupon for you — use it on this order.','{c}会員割引クーポンを確保しました。今回の有効化に使えます。','{c} 멤버십 할인 쿠폰을 준비했습니다. 이번 결제에 바로 사용하세요.');
 tr('为你找到','Found','見つかった作品：','찾은 결과');
 tr('我','Me','自分','나');
 tr('我的点赞','My Likes','いいね','좋아요');
@@ -2648,7 +2656,7 @@ tr('消耗金币','Coins spent','コイン消費','코인 소모');
 tr('小时前',' h ago','時間前','시간 전');
 tr('新剧抢先看','Early access','新作先行視聴','신작 선공개');
 tr('新用户首购券','New-user coupon','新規初回クーポン','신규 첫 구매 쿠폰');
-tr('新用户首购优惠：首购券立减 ¥15，已为你自动抵扣','New-user offer: ¥15 first-purchase coupon applied automatically','新規特典：初回クーポン¥15オフを自動適用済み','신규 혜택: 첫 구매 쿠폰 ¥15 자동 적용됨');
+tr('新用户首购优惠：首购券立减 {c}，已为你自动抵扣','New-user offer: {c} first-purchase coupon applied automatically','新規特典：初回クーポン{c}オフを自動適用済み','신규 혜택: 첫 구매 쿠폰 {c} 자동 적용됨');
 tr('信息流广告位','In-feed ad slot','フィード広告枠','피드 광고 슬롯');
 tr('虚拟商品，开通后不支持退款','Virtual item, non-refundable once activated','デジタル商品のため、有効化後の返金は不可','가상 상품으로 활성화 후 환불 불가');
 tr('需解锁','Locked','要解除','해금 필요');
@@ -2766,15 +2774,15 @@ tr('重看本剧','Watch again','もう一度見る','다시 보기');
 tr('注册','Sign up','登録','가입');
 tr('注册并登录','Sign up & log in','登録してログイン','가입하고 로그인');
 tr('注册成功，已登录并生成专属身份卡','Signed up! You are logged in and your ID card is ready.','登録完了！ログイン済みで専用IDカードが発行されました','가입 완료! 로그인되었고 전용 신분 카드가 생성되었습니다');
-tr('注册即送 100 金币 + ¥15 首购券，并生成专属身份卡','Sign up for 100 coins + ¥15 first-purchase coupon and your ID card','登録で100コイン＋¥15初回クーポン、専用IDカードを発行','가입 시 100코인 + ¥15 첫 구매 쿠폰과 전용 신분 카드 지급');
-tr('注册即送 100 金币与 ¥15 首购券，多端同步观看记录、收藏与会员权益。','Sign up for 100 coins and a ¥15 coupon; sync history, favorites and VIP across devices.','登録で100コインと¥15クーポンをプレゼント。履歴・保存・会員特典も端末間同期。','가입하면 100코인과 ¥15 쿠폰을 드리며 기록, 즐겨찾기, 멤버십이 기기 간 동기화됩니다.');
-tr('注册礼包：100 金币 + ¥15 新用户首购券，注册后自动生成专属身份卡。','Sign-up gift: 100 coins + ¥15 new-user coupon, plus your own ID card.','登録特典：100コイン＋¥15新規クーポン、専用IDカードも自動発行。','가입 혜택: 100코인 + ¥15 신규 쿠폰, 전용 신분 카드 자동 생성.');
+tr('注册即送 100 金币 + {c} 首购券，并生成专属身份卡','Sign up for 100 coins + {c} first-purchase coupon and your ID card','登録で100コイン＋{c}初回クーポン、専用IDカードを発行','가입 시 100코인 + {c} 첫 구매 쿠폰과 전용 신분 카드 지급');
+tr('注册即送 100 金币与 {c} 首购券，多端同步观看记录、收藏与会员权益。','Sign up for 100 coins and a {c} coupon; sync history, favorites and VIP across devices.','登録で100コインと{c}クーポンをプレゼント。履歴・保存・会員特典も端末間同期。','가입하면 100코인과 {c} 쿠폰을 드리며 기록, 즐겨찾기, 멤버십이 기기 간 동기화됩니다.');
+tr('注册礼包：100 金币 + {c} 新用户首购券，注册后自动生成专属身份卡。','Sign-up gift: 100 coins + {c} new-user coupon, plus your own ID card.','登録特典：100コイン＋{c}新規クーポン、専用IDカードも自動発行。','가입 혜택: 100코인 + {c} 신규 쿠폰, 전용 신분 카드 자동 생성.');
 tr('注册时间','Joined','登録日','가입일');
 tr('专属会员标识','VIP badge','会員バッジ','전용 멤버십 배지');
 tr('转账后提交凭证，客服审核到账','Transfer then upload the receipt; support reviews and credits','振込後に証明を提出すると、サポート審査後に反映','이체 후 증빙을 제출하면 고객센터 심사 후 지급');
 tr('状态','Status','ステータス','상태');
 tr('桌面端浏览器','Desktop browser','デスクトップブラウザ','데스크톱 브라우저');
-tr('自定义金额（≥ ¥10）','Custom amount (≥ ¥10)','金額を入力（¥10以上）','직접 입력 (¥10 이상)');
+tr('自定义金额（≥ {c}）','Custom amount (≥ {c})','金額を入力（{c}以上）','직접 입력 ({c} 이상)');
 tr('自动','Auto','自動','자동');
 tr('自动解锁下一集','Auto-unlock next episode','次の話を自動解除','다음 화 자동 해금');
 tr('自动解锁下一集（余额充足时自动扣金币续播，不足时弹出付费面板）','Auto-unlock next episode (deduct coins and continue when balance is enough; otherwise open the pay panel)','次の話を自動解除（残高十分ならコイン消費で継続、不足時は購入画面を表示）','다음 화 자동 해금 (잔액이 충분하면 코인 차감 후 이어 재생, 부족하면 결제 창 표시)');
@@ -2852,8 +2860,8 @@ tr('已开启声音','Sound on','サウンドをオンにしました','소리 �
 tr('点赞','Like','いいね','좋아요');
 tr('扫码下载 VSVShort APP，享竖屏沉浸刷剧、离线缓存与专属会员权益。','Scan to download the VSVShort app for immersive vertical drama, offline caching and exclusive VIP perks.','スキャンして VSVShort アプリをダウンロード。縦型イマーシブ視聴、オフライン保存、会員特典が利用できます。','스캔하여 VSVShort 앱을 다운로드하고 몰입형 세로형 시청, 오프라인 캐시, VIP 혜택을 누리세요.');
 
-tr('注册礼包：100 金币 + ¥15 新用户首购券。','Sign-up bonus: 100 coins + ¥15 first-purchase coupon.','登録特典：100コイン＋¥15初回購入クーポン。','가입 보너스: 100코인 + ¥15 첫 구매 쿠폰.');
-tr('注册即送 100 金币 + ¥15 首购券','Sign up for 100 coins + a ¥15 first-purchase coupon','登録で100コイン＋¥15初回クーポンをプレゼント','가입 시 100코인 + ¥15 첫 구매 쿠폰 지급');
+tr('注册礼包：100 金币 + {c} 新用户首购券。','Sign-up bonus: 100 coins + {c} first-purchase coupon.','登録特典：100コイン＋{c}初回購入クーポン。','가입 보너스: 100코인 + {c} 첫 구매 쿠폰.');
+tr('注册即送 100 金币 + {c} 首购券','Sign up for 100 coins + a {c} first-purchase coupon','登録で100コイン＋{c}初回クーポンをプレゼント','가입 시 100코인 + {c} 첫 구매 쿠폰 지급');
 tr('同一设备重复注册的账号不计入邀请奖励。','Accounts repeatedly registered on the same device do not count toward referral rewards.','同一端末での重複登録アカウントは招待報酬の対象外です。','같은 기기에서 중복 가입한 계정은 초대 보상에서 제외됩니다.');
 tr('注册成功，已登录','Signed up and logged in','登録完了、ログインしました','가입 완료, 로그인되었습니다');
 tr('尊贵会员','Premium Member','プレミアム会員','프리미엄 회원');
@@ -2867,7 +2875,7 @@ tr('会员编号','Member No.','会員番号','회원 번호');
 tr('专属权益','Exclusive privileges','専用特典','전용 혜택');
 tr('已全部尊享','All unlocked','すべて利用可能','전체 이용 중');
 tr('开通即享','Unlock now','登録ですぐ利用','가입 즉시 이용');
-tr('付费剧集 0 元看','Paid episodes at ¥0','有料話も0円で視聴','유료 회차 0원 시청');
+tr('付费剧集免费看','Paid episodes are free','有料話も無料で視聴','유료 회차 무료 시청');
 tr('热门新剧优先看','Hot new releases first','人気新作を最優先で','인기 신작 우선 시청');
 tr('全程无广告打扰','No ads, ever','広告ゼロで快適','광고 없는 쾌적한 시청');
 tr('蓝光画质更细腻','Sharper full-HD visuals','高画質でより繊細に','더 선명한 고화질 화질');
@@ -2911,6 +2919,9 @@ tr('图片过大，请选择 8MB 以内的图片','Image is too large. Please ch
 tr('凭证读取失败，请重试','Could not read the receipt. Please try again.','証明を読み込めませんでした。もう一度お試しください。','증빙을 읽지 못했습니다. 다시 시도하세요.');
 tr('未选择文件','No file selected','ファイルが選択されていません','선택된 파일이 없습니다');
 tr('提交审核','Submit for review','審査に提出','심사 제출');
+tr('支持 Stripe · USDT · 人工充值','Stripe · USDT · Manual top-up accepted','Stripe・USDT・手動チャージ対応','Stripe · USDT · 수동 충전 지원');
+tr('收款地址二维码','Address QR code','受取アドレスQRコード','입금 주소 QR코드');
+tr('扫码转账','Scan to pay','スキャンして送金','스캔하여 송금');
 var I18N={en:{},ja:{},ko:{}};
 for(var k in TR){ I18N.en[k]=TR[k][0]; I18N.ja[k]=TR[k][1]; I18N.ko[k]=TR[k][2]; }
 var LANG_NAMES={ zh:'简体中文', en:'English', ja:'日本語', ko:'한국어' };
@@ -2931,7 +2942,13 @@ function fmtCount(n){
   if(n>=1e6) return (n/1e6).toFixed(1)+'M'; if(n>=1e3) return (n/1e3).toFixed(1)+'K'; return String(Math.round(n));
 }
 function fmtTime(sec){ sec=Math.max(0,Math.floor(sec||0)); return pad2(Math.floor(sec/60))+':'+pad2(sec%60); }
-function fmtMoney(n){ return '¥'+(Math.round(n*100)/100); }
+const USD_RATE=7.2;
+function cnyToUsd(n){ return Math.round((Number(n)||0)/USD_RATE*100)/100; }
+function fmtMoney(n){
+  const v=Math.round(cnyToUsd(n)*100)/100;
+  const s=v.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+  return '$'+s;
+}
 function fmtDay(ts){ const d=new Date(ts); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function fmtDateTime(ts){ const d=new Date(ts); return fmtDay(ts)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); }
 function fmtAgo(ts){
@@ -3507,7 +3524,7 @@ function requireLogin(feature){
   if(!isGuest()) return true;
   const r=location.hash && location.hash.startsWith('#/') ? location.hash : '#/home';
   openModal(`<div class="n-mtitle">${ic('lock','lg')}</div><h3 class="n-mh">${t('登录后即可')}${t(feature||'继续操作')}</h3>
-    <p class="n-mp">${t('注册即送 100 金币与 ¥15 首购券，多端同步观看记录、收藏与会员权益。')}</p>
+    <p class="n-mp">${t('注册即送 100 金币与 {c} 首购券，多端同步观看记录、收藏与会员权益。').replace('{c}', fmtMoney(15))}</p>
     <div class="n-mbtns">
       <button class="n-btn block" data-act="login-go" data-r="${esc(r)}">${t('登录 / 注册')}</button>
       <button class="n-btn ghost block" data-act="guest-continue">${t('先以游客身份逛逛')}</button>
@@ -3591,8 +3608,8 @@ function openRetention(zone){
   if(zone==='vip'){
     openModal(`<div class="n-ret"><div class="n-ret-ic">${ic('gift','lg')}</div>
       <h3>${t('等等，别急着走！')}</h3>
-      <p>${t('为你保留一张 ¥10 会员立减券，本次开通可直接抵扣。')}</p>
-      <div class="n-ret-coupon"><em>¥10</em><span>${t('会员立减券')}<small>${t('限本单使用 · 领取后 5 分钟内有效')}</small></span></div>
+      <p>${t('为你保留一张 {c} 会员立减券，本次开通可直接抵扣。').replace('{c}', fmtMoney(10))}</p>
+      <div class="n-ret-coupon"><em>${fmtMoney(10)}</em><span>${t('会员立减券')}<small>${t('限本单使用 · 领取后 5 分钟内有效')}</small></span></div>
       <button class="n-btn gold" data-act="retention-accept" data-z="vip">${t('领取并继续支付')}</button>
       <button class="n-btn ghost" data-act="retention-decline">${t('暂不需要，谢谢')}</button></div>`, {lock:false});
   } else {
@@ -3617,13 +3634,14 @@ function returnToForCtx(){
 }
 var USDT_PAY={net:'TRC20'};
 var USDT_ADDR={TRC20:'TVSvShortPayDemo8sK3nQ2xYz7bM4pLrWc9d',ERC20:'0x5A3b9C2dE1F04a6B7c8D9e0F1a2B3c4D5e6F7a8B'};
+var USDT_QR={"TRC20": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAESklEQVR42u3dsa7TQBCG0T+IkpaK93+0W9HSm5oiEpF2NDP2OTWEG5NPG3nuel/XdQX41zeXAIQBwgBhgDBAGCAMEAYIA4QBwgBhgDBAGIAw4L3vn/6FHz9/rXhjf35/lb6vd6//7nU+/Xk+/TlPvd/q67bl82DFAGGAMEAYIAwQBggDsnKOkUP3iU+pvo9e/b5O/fzT5jDbPw9WDBAGCAOEAcIAYYAwILeaY6T4vnL1foY07Yuoniecmm/c9fNgxQBhgDBAGCAMEAYIA/LoOcYWp+YJXfON6udrde2vsGKAMEAYIAwQBggDhAExx6D8+VTT5htYMUAYIAwQBggDhAHCgJhjrPk9/u3nOZzaH1J9HbZ8HqwYIAwQBggDhAHCAGFAbjXHuOt+gGnnYGzZN7L982DFAGGAMEAYIAwQBggDRnhd1xXPj6o/R6Lr3Ikt52pbMUAYIAwQBggDhAEIA3JgjjFt/0CK77tXzx+qz+2+676L6rmKFQOEAcIAYYAwQBggDIjnSsXv/VfPDbpev+vzcGo+Y8UAYYAwQBggDBAGCAOyco4xbd9F9b/b9Zyo6nnCtOdfTTun3IoBwgBhgDBAGCAMEAbkVvsx0jQPmXauRdefnzbf6NpHYT8G+CoFwgBhgDBAGCAMiDlG5jxfaPu+hVPv69ScYdo8oev1rRggDBAGCAOEAcIAYUAecc53luyLeNp52NPOa592LooVA4QBwgBhgDBAGCAMyK3mGFm+f+Ouc4m7Xp/quYcVA4QBwgBhgDBAGCAMyCOeK9X1+l1zhq7r9ulcovq5TF3zllPX2YoBwgBhgDBAGCAMEAZk5Rxj2vN/pu1DuOu8JcPmUfZjgK9SIAwQBggDhAHCgJhjZM45FRl2X/zU+91yfnaW7EuxYoAwQBggDBAGCAOEAfFcqdTdL+86Z7r6XI67zouq/x+75htWDBAGCAOEAcIAYYAwII+eY3Q9r2n7c7Gqz+Gu/n/ZMrexYoAwQBggDBAGCAOEASO8ruuK5xpl/XOTqucbXdfH+RjgqxQIA4QBwgBhgDAg5hgP0nUuePV8oPrfnTanMscAX6VAGCAMEAYIA4QB8Vyp7N0v8em52tXzjS3ziq59IFYMEAYIA4QBwgBhAMKAFJ6P0XXf+tT5EtP2FWyfq2z/XFkxQBggDBAGCAOEAcKAPOKc7y3PEUrTfffqc75P/TxP2+9hxQBhgDBAGCAMEAYIA/KIOUZuep7GqflA15zh1Nyj+hySrte3YoAwQBggDBAGCAOEATHHyPx9FNX7EKrvx28//6Tr+lgxQBggDBAGCAOEAcKAPGKOMe15UKfmFV37Dar3dZy6bp/++VOvY8UAYYAwQBggDBAGCANijpH5v8d/6vlO1ffXu84d37Kvw/kY4KsUCAOEAcIAYYAw4NFe13W5CmDFAGGAMEAYIAwQBggDhAHCAGGAMEAYIAxAGCAM+H9/ASbmNm0yi/1GAAAAAElFTkSuQmCC", "ERC20": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAESUlEQVR42u3dsW5UMRCG0X9RSloq3v/RUtGmv9QUSKzkYcb2OXVQNpv95OgOtl/P8wT40zdvAQgDhAHCAGGAMEAYIAwQBggDhAHCAGGAMABhwN99vPsPvv/4ucUP9vXrs+X1v/t9u77+3d9v1/tZ/XuxYoAwQBggDBAGCAOEATlqjpFFz4lXefc5evXcYNU8ofp1ZtjcoOvzYMUAYYAwQBggDBAGCANyxRwjxc+Vq5+LV+9zWPW+rZpXdM09dvk8WDFAGCAMEAYIA4QBwoBcMceYZtXz/q7X0zXfsGIAwgBhgDBAGCAMEAbEHCPmJ72vxxzDigHCAGGAMEAYIAwQBuSiOcYuz8Wr78Ne9T5Unx9VPd/Y5fNgxQBhgDBAGCAMEAYIA3LUHGPafoNp91R03b/RdS/47p8HKwYIA4QBwgBhgDBAGDDC63meON8p2+/3cA+GFQOEAcIAYYAwQBggDIj9GMfuH+g696nr5zX/sWKAP6VAGCAMEAYIA4QBuWg/RvW9DdX7B6adH7XL+9A196h+H6wYIAwQBggDhAHCAGFArrjnO8X7FrLoOXfX/odp78O0uYf9GOBPKRAGCAOEAcIAYUDMMTJn30KGzU9Wvc7qey26zrNa9fXT7uuwYoAwQBggDBAGCAOEAdnyXKlT9wPs8n13medMu0fFigHCAGGAMEAYIAwQBsT9GPn/+xa69oFU38897X3o2jeSpvs0rBggDBAGCAOEAcIAYUCuOFeqeu7RdZ7S7vdkZ9j93F0/rxUDhAHCAGGAMEAYIAzIUXOM3f+ffZr2k3Ttc9hlbjDt82bFAGGAMEAYIAwQBggDcsW5Ul3PoXeZt+zyvuWyezmsGCAMEAYIA4QBwgBhQK4+VyrDnvd3nfvUdb/HtPOspr0eKwYIA4QBwgBhgDBAGJCjzpXKsPsrqvczVM8T0jRf6joXa9o+HysGCAOEAcIAYYAwQBiQo86VStP+jQzbD7D7fomu/S3Tfi9WDBAGCAOEAcIAYYAwIFvOMarvpc6w5+ur5jDV85zd7/meNteyYoAwQBggDBAGCAOEAbliP0Y22V9RfU/F7veaV89bps2vrBggDBAGCAOEAcIAYUCOuud7mmn3jqfpXvNp95lYMUAYIAwQBggDEAYIA1I4x8iwc4G6/n9/133bq+YMp54Hter1WDFAGCAMEAYIA4QBwoAcNcdI8XP0rnsk0nQfxbT5QNc+nK59KVYMEAYIA4QBwgBhgDAgV8wxssl5U9Vzhne/7y73gnfdm2HFAGGAMEAYIAwQBggDYo4R841p90Wceh/FtLmHFQOEAcIAYYAwQBggDMgVc4xdnq9Xzyuq7/GYds939efEHAP8KQXCAGGAMEAYIAyIOUb2PReoa/6Qy+ZC0+YP7vkGf0qBMEAYIAwQBggDjvJ6nse7AFYMEAYIA4QBwgBhgDBAGCAMEAYIA4QBwgCEAcKAf/cb21kbeR3hvQEAAAAASUVORK5CYII="};
 var USDT_RATE=7.2;
 function usdtCalc(){
   if(!PAY) return {price:0, usdt:'0.00'};
   const a=acc(); let price=0;
   if(PAY.zone==='vip'){ const plan=PLANS.find(p=>p.id===PAY.planId)||PLANS[0]; price=vipQuote(a,plan).final; }
   else { const pkg=PKGS.find(p=>p.id===PAY.pkgId)||PKGS[2]; price=pkg.price; }
-  return { price:price, usdt:(Math.ceil(price/USDT_RATE*100)/100).toFixed(2) };
+  return { price:price, usdt:(Math.round(price/USDT_RATE*100)/100).toFixed(2) };
 }
 function openUsdtModal(){
   if(!PAY) return;
@@ -3634,6 +3652,7 @@ function openUsdtModal(){
     <p class="n-mp">${t('请向以下钱包地址转账，金额与网络需完全一致。')}</p>
     <div class="n-usdt-row"><span>${t('支付金额')}</span><div class="v"><b>${c.usdt} USDT</b><small>≈ ${fmtMoney(c.price)}</small></div><button class="n-btn xs ghost" data-act="usdt-copy-amt">${t('复制')}</button></div>
     <div class="n-usdt-net"><span>${t('网络')}</span>${['TRC20','ERC20'].map(n=>`<button class="n-chip ${n===net?'on':'out'}" data-act="usdt-net" data-net="${n}">${n}</button>`).join('')}</div>
+    <div class="n-usdt-qr"><div class="qrimg"><img src="${USDT_QR[net]||''}" alt="${t('收款地址二维码')}"></div><span>${t('扫码转账')} · ${net}</span></div>
     <div class="n-usdt-addr"><span>${t('收款地址')} · ${net}</span><code id="ns-usdt-addr">${addr}</code><button class="n-btn xs ghost" data-act="usdt-copy-addr">${ic('copy','sm')} ${t('复制地址')}</button></div>
     <p class="n-usdt-tip">${ic('info','sm')}<span>${t('请确保转账网络与所选网络一致，否则资产可能无法到账。')}</span></p>
     <div class="n-mbtns" style="margin-top:14px">
@@ -3856,7 +3875,7 @@ function loginTabHtml(tab, r){
       <div class="n-err" id="ns-rg-err"></div>
       <label class="n-checkrow"><input type="checkbox" id="ns-rg-agree" checked><span>${t('我已阅读并同意')}<a class="n-link" data-act="go" data-to="#/doc/terms">《${t('服务条款')}》</a>${t('与')}<a class="n-link" data-act="go" data-to="#/doc/privacy">《${t('隐私政策')}》</a></span></label>
       <button class="n-btn block" data-act="do-register" data-r="${esc(r)}">${t('注册并登录')}</button>
-      <div class="n-hint" style="margin-top:14px">${t('注册礼包：100 金币 + ¥15 新用户首购券。')}</div>`;
+      <div class="n-hint" style="margin-top:14px">${t('注册礼包：100 金币 + {c} 新用户首购券。').replace('{c}', fmtMoney(15))}</div>`;
   }
   return `<label class="n-field">${t('账号')}</label>
     <input class="n-inp" id="ns-li-user" placeholder="${t('请输入账号')}" autocomplete="username" autocapitalize="off">
@@ -4114,7 +4133,7 @@ function renderVip(){
   let hv=0; const us=String(a.uid||'NS'); for(let i=0;i<us.length;i++) hv=(hv*33+us.charCodeAt(i))>>>0;
   const mid=String(8000+hv%1999)+' '+String(100+hv%900);
   const benes=[
-    ['play', t('全站免费看'), t('付费剧集 0 元看')],
+    ['play', t('全站免费看'), t('付费剧集免费看')],
     ['flash', t('新剧抢先看'), t('热门新剧优先看')],
     ['shield', t('免广告特权'), t('全程无广告打扰')],
     ['film', t('1080P 高清'), t('蓝光画质更细腻')],
@@ -4146,7 +4165,7 @@ function renderVip(){
     </div>
     <div class="n-sec"><div class="n-sechead"><h4>${t('专属权益')}</h4><span class="n-xs n-dim">${active? t('已全部尊享') : t('开通即享')} · 6</span></div></div>
     <div class="n-bene">${benes.map(([k,tt,ds])=>`<div><span class="ic">${ic(k)}</span><span class="tx"><b>${tt}${active?`<span class="ok">${ic('check','xs')}</span>`:''}</b><i>${ds}</i></span></div>`).join('')}</div>
-    ${eligible? `<div class="n-first">${ic('gift','sm')}<span>${t('新用户首购优惠：首购券立减 ¥15，已为你自动抵扣')}</span></div>`:''}
+    ${eligible? `<div class="n-first">${ic('gift','sm')}<span>${t('新用户首购优惠：首购券立减 {c}，已为你自动抵扣').replace('{c}', fmtMoney(15))}</span></div>`:''}
     <div class="n-sec"><div class="n-sechead"><h4>${t('尊享套餐')}</h4><span class="n-xs n-dim">${active? t('续费将顺延有效期') : t('单次购买 · 到期不自动扣费')}</span></div></div>
     <div class="n-plans">${PLANS.map(p=>{
       const q=vipQuote(a,p);
@@ -4193,9 +4212,9 @@ function renderRecharge(){
     <div class="n-bal">
       <div class="lb">${ic('coin','sm')} ${t('金币余额')}</div>
       <div class="num">${a.coins}<small>${t('金币')}</small></div>
-      <div class="ft"><span>${t('1 元 = 10 金币 · 金币可解锁付费剧集')}</span><button class="n-link n-xs" data-act="go" data-to="#/orders?tab=coins">${t('消费明细')} ›</button></div>
+      <div class="ft"><span>${t('金币可解锁付费剧集 · 充值即时到账')}</span><button class="n-link n-xs" data-act="go" data-to="#/orders?tab=coins">${t('消费明细')} ›</button></div>
     </div>
-    <div class="n-sec" style="margin-top:16px"><div class="n-sechead"><h4>${t('金币套餐')}</h4><span class="n-xs n-dim">${t('在线支付即时到账')}</span></div></div>
+    <div class="n-sec" style="margin-top:16px"><div class="n-sechead"><h4>${t('金币套餐')}</h4><span class="n-xs n-dim">${t('支持 Stripe · USDT · 人工充值')}</span></div></div>
     <div class="n-pkgs">${PKGS.map(p=>`<button class="n-pkg ${p.id===RECHARGE_SEL?'on':''}" data-act="pkg-select" data-p="${p.id}">
       ${p.rec? `<i class="n-badge">${t('推荐')}</i>`:''}
       <b>${p.coins+p.bonus}<small> ${t('金币')}</small></b>
@@ -4214,9 +4233,9 @@ function renderRecharge(){
       <div class="n-sechead"><h4>${t('人工充值')}</h4><span class="n-xs n-dim">${t('转账后提交凭证，客服审核到账')}</span></div>
       <div class="n-card">
         <div class="n-row" style="flex-wrap:wrap;gap:8px" id="ns-manual-amts">
-          ${[30,68,128,328].map(v=>`<button class="n-chip ${v===68?'on':''}" data-act="manual-amt" data-v="${v}">¥${v}</button>`).join('')}
+          ${[30,68,128,328].map(v=>`<button class="n-chip ${v===68?'on':''}" data-act="manual-amt" data-v="${v}">${fmtMoney(v)}</button>`).join('')}
         </div>
-        <input class="n-inp" id="ns-manual-custom" type="number" min="10" step="1" inputmode="numeric" placeholder="${t('自定义金额（≥ ¥10）')}" style="margin-top:10px">
+        <input class="n-inp" id="ns-manual-custom" type="number" min="1.39" step="0.01" inputmode="decimal" placeholder="${t('自定义金额（≥ {c}）').replace('{c}', fmtMoney(10))}" style="margin-top:10px">
         <input type="file" id="ns-manual-file" accept="image/*" hidden>
         <button class="n-btn ghost block sm" type="button" data-act="manual-upload" id="ns-manual-upload" style="height:40px;margin-bottom:10px">${ic('plus','sm')} ${t('上传支付凭证')}</button>
         <div class="n-proofprev" id="ns-manual-preview" hidden></div>
@@ -4243,7 +4262,7 @@ function afterRecharge(){
   const inp=q('#ns-manual-custom');
   if(inp) inp.addEventListener('input',()=>{
     const v=parseFloat(inp.value);
-    qa('#ns-manual-amts .n-chip').forEach(c=>c.classList.toggle('on', +c.dataset.v===v));
+    qa('#ns-manual-amts .n-chip').forEach(c=>c.classList.toggle('on', !isNaN(v) && Math.abs(cnyToUsd(+c.dataset.v)-v)<0.006));
   });
   const pf=q('#ns-manual-file');
   if(pf) pf.addEventListener('change',()=>{
@@ -4298,7 +4317,7 @@ function renderMe(){
     </div>
     <div class="n-vipbanner" data-act="go" data-to="#/vip" style="cursor:pointer">
       <div class="cr">${ic('crown')}</div>
-      <div class="n-grow"><b>${active? t('VIP 会员生效中') : t('开通 VIP 会员')}</b><span>${active? t('有效期至')+' '+fmtDay(a.vip.expiresAt)+' · '+t('点击续费') : t('全站短剧免费看 · 新用户首购立减 ¥15')}</span></div>
+      <div class="n-grow"><b>${active? t('VIP 会员生效中') : t('开通 VIP 会员')}</b><span>${active? t('有效期至')+' '+fmtDay(a.vip.expiresAt)+' · '+t('点击续费') : t('全站短剧免费看 · 新用户首购立减 {c}').replace('{c}', fmtMoney(15))}</span></div>
       <span class="n-btn xs gold">${active? t('续费') : t('去开通')}</span>
     </div>
     <div class="n-assets">
@@ -5731,7 +5750,7 @@ function openCoupons(){
   const html=`<div class="n-sheet-h"><b>${t('我的优惠券')}</b><button class="n-ib plain" data-act="sheet-close" aria-label="${t('关闭')}">${ic('close')}</button></div>
     ${list.length? list.map(c=>{
       const exp=c.exp<=Date.now(), used=c.used, dim=exp||used;
-      return `<div class="n-ret-coupon" style="margin-bottom:10px;${dim?'opacity:.45':''}"><em>¥${c.amount}</em>
+      return `<div class="n-ret-coupon" style="margin-bottom:10px;${dim?'opacity:.45':''}"><em>${fmtMoney(c.amount)}</em>
         <span>${esc(c.title)}<small>${c.scope==='vip'? t('限 VIP 会员套餐使用') : ''} · ${t('有效期至')} ${fmtDateTime(c.exp)}${used? ' · '+t('已使用'):(exp? ' · '+t('已过期'):'')}</small></span></div>`;
     }).join('') : `<div class="n-empty">${t('暂无优惠券')}</div>`}
     <button class="n-btn ghost block" data-act="sheet-close">${t('关闭')}</button>`;
@@ -6032,12 +6051,12 @@ const ACTIONS={
   'manual-submit':()=>{
     if(!requireLogin('充值金币')) return;
     const custom=q('#ns-manual-custom'); const cv=custom? parseFloat(custom.value):NaN;
-    const amt=(!isNaN(cv)&&cv>0)? Math.round(cv) : MANUAL.amt;
-    if(!(amt>=10)){ toast(t('请输入不小于 ¥10 的充值金额')); return; }
+    const amt=(!isNaN(cv)&&cv>0)? Math.round(cv*USD_RATE*100)/100 : MANUAL.amt;
+    if(!(amt>=10)){ toast(t('请输入不小于 {c} 的充值金额').replace('{c}', fmtMoney(10))); return; }
     if(!MANUAL.proof){ toast(t('请先上传支付凭证')); return; }
     const note=((q('#ns-manual-note')||{}).value||'').trim();
     const a=acc();
-    const ord=addOrder(a, {type:'manual', title:t('人工充值')+' ¥'+amt, amount:amt, unit:'cny', method:'manual', status:'pending',
+    const ord=addOrder(a, {type:'manual', title:t('人工充值')+' '+fmtMoney(amt), amount:amt, unit:'cny', method:'manual', status:'pending',
       detail:t('预计到账')+' '+Math.round(amt*10)+' '+t('金币')+' · '+t('等待人工审核')+(note? ' · '+note:''),
       grant:{kind:'coins', coins:Math.round(amt*10)}, proof:MANUAL.proof});
     MANUAL={ amt:68, uploaded:false, proof:null };
