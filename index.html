@@ -2239,10 +2239,10 @@ main{overflow:clip}
 }
 
 /* ---------- 45. New wordmark logo (VSV + play) · high-res PNG for smooth edges ---------- */
-.ns-logo .ns-logo-full{display:block;height:22px;width:auto;max-width:100%;flex-shrink:0;image-rendering:auto;-webkit-user-drag:none;user-select:none;border-radius:0!important;object-fit:contain;overflow:visible}
-header b.ns-brandhome .ns-logo-full{height:22px}
-.n-login-top .ns-logo-full{height:28px}
-.n-about .logo .ns-logo-full{height:32px}
+.ns-logo .ns-logo-full{display:block;height:19px;width:auto;max-width:100%;flex-shrink:0;image-rendering:auto;-webkit-user-drag:none;user-select:none;border-radius:0!important;object-fit:contain;overflow:visible}
+header b.ns-brandhome .ns-logo-full{height:19px}
+.n-login-top .ns-logo-full{height:24px}
+.n-about .logo .ns-logo-full{height:28px}
 
 /* ---------- 46. Home hero "Play now" button · subtle breathing glow, sheen sweep, icon nudge ---------- */
 @keyframes hPlayGlow{
@@ -2284,6 +2284,14 @@ header b.ns-brandhome .ns-logo-full{height:22px}
   .hero .buttons .play:after,
   .hero .buttons .play>svg{animation:none!important}
   .hero .buttons .play{box-shadow:0 8px 22px -12px rgba(125,255,69,.6)}
+}
+
+/* ---------- 47. Feed right rail = player right rail height (player is the source of truth) ---------- */
+#app .n-feed .n-reel-side,
+#app.has-tabbar .n-feed .n-reel-side{right:8px;bottom:calc(158px + env(safe-area-inset-bottom))}
+@media (max-height:680px){
+  #app .n-feed .n-reel-side,
+  #app.has-tabbar .n-feed .n-reel-side{right:8px;bottom:calc(150px + env(safe-area-inset-bottom))}
 }
 
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
@@ -4740,9 +4748,7 @@ function renderFeedHtml(ctx){
           <button class="ep" data-act="feed-eps" data-d="${id}">${t('第{n}集').replace('{n}',resume)}</button>
           ${d.tags.slice(0,2).map(g=>`<span>${esc(g)}</span>`).join('')}
         </div>
-        <div class="n-reel-line n-kv-title">${t('标题')}${FEED_KV_COLON}${esc(d.name)}</div>
         <div class="n-reel-desc">${t('简介')}${FEED_KV_COLON}${esc(d.summary)}</div>
-        <div class="n-reel-line">${t('集数：{n}集').replace('{n}',d.epCount)}</div>
       </div>
       <button class="n-reel-cta" data-act="f-go" data-d="${id}">
         <span class="ic">${ic('play','fill sm')}</span>
