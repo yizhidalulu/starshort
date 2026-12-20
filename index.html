@@ -2314,8 +2314,8 @@ const icon=k=>`<svg viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
 $('#search').innerHTML=icon('search');$('#list').innerHTML=icon('save');$('#close').innerHTML=icon('close')
 let saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.mobileTitles||'[]'))}catch{}
-const save=x=>`<button class="icon ${saved.has(id(x))?'saved':''}" aria-label="加入收藏" aria-pressed="${saved.has(id(x))}" data-save="${id(x)}">${icon('save')}</button>`
-const play=x=>`<a class="play" href="#/watch/${id(x)}">${icon('play')}立即播放</a>`
+const save=x=>`<button class="icon ${saved.has(id(x))?'saved':''}" aria-label="${window.$locBtn?$locBtn('加入收藏'):'加入收藏'}" aria-pressed="${saved.has(id(x))}" data-save="${id(x)}">${icon('save')}</button>`
+const play=x=>`<a class="play" href="#/watch/${id(x)}">${icon('play')}${window.$locBtn?$locBtn('立即播放'):'立即播放'}</a>`
 const art=x=>`<img alt="" src="${x.img}" draggable="false">`
 const card=x=>`<button class="item" data-id="${id(x)}">${art(x)}<div><b>${x.name}</b><p>${desc(x)}</p></div>${icon('next')}</button>`
 let current=0
@@ -2331,7 +2331,7 @@ function show(n){
  })
  $('h1').textContent=(window.$locName?$locName(x.name):x.name)
  $('.tags').innerHTML=(window.$locTags?$locTags(all.find(t=>t.name===x.name)?.tags):all.find(t=>t.name===x.name)?.tags.filter(Boolean).map(u=>cnTags[decodeURIComponent(u.split('/').pop().replace(/-\d+$/,''))]).join('<i></i>'))||''
- $('.hero .buttons').innerHTML=play(x)+save(x)+`<button class="icon" aria-label="剧情简介" data-id="${id(x)}">${icon('info')}</button>`
+ $('.hero .buttons').innerHTML=play(x)+save(x)+`<button class="icon" aria-label="${window.$locBtn?$locBtn('剧情简介'):'剧情简介'}" data-id="${id(x)}">${icon('info')}</button>`
  $('.dots').innerHTML=hero.map((_,i)=>`<button aria-label="第 ${i+1}" class="${current===i?'on':''}" data-dot="${i}"></button>`).join('')
 }
 show(0)
@@ -5775,6 +5775,9 @@ function renderRoute(){
 
 /* ---------- legacy homepage localisation (hero title/tags, cards) ---------- */
 window.$locName=function(cn){ const d=DR_BY_CNAME[cn]; return d? d.name : cn; };
+/* legacy templates (hero play / save / synopsis buttons) call this at render time, so the labels
+   follow the current UI language on every carousel swipe or dot tap instead of re-appearing in Chinese */
+window.$locBtn=function(s){ try{ return t(s); }catch(e){ return s; } };
 window.$locTags=function(tags){
   if(!tags) return '';
   return tags.filter(Boolean).map(u=>{ const k=decodeURIComponent(u.split('/').pop().replace(/-\d+$/,'')); return esc(locTag(cnTags[k]||k)); }).join('<i></i>');
@@ -5798,6 +5801,9 @@ function localizeLegacyHome(){
     const b=el.querySelector('b'); if(b) b.textContent=d.name;
     const p=el.querySelector('p'); if(p) p.textContent=d.summary;
   });
+  /* ask the legacy script to redraw the current hero slide so its buttons are rebuilt in the active language */
+  const curDot=mainEl.querySelector('.dots button.on');
+  if(curDot && typeof curDot.click==='function'){ try{ curDot.click(); }catch(e){} }
 }
 /* ---------- homepage extras (继续观看 / 题材浏览 / 广告位 / 页脚) ---------- */
 function renderHomeExtras(){
