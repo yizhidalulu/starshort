@@ -2649,15 +2649,15 @@ main .hero .tags i{display:none}
 .n-tabbar,#ns-tabbar{display:none!important}
 
 /* 2) feed page: drop the old 64px tabbar offsets so chrome hugs the bottom */
-#app .n-feed .n-reel-info{bottom:calc(env(safe-area-inset-bottom) + 76px)}
+#app .n-feed .n-reel-info{bottom:calc(env(safe-area-inset-bottom) + 88px)}
 #app .n-feed .n-trial{bottom:calc(env(safe-area-inset-bottom) + 5px)}
-#app .n-feed .n-reel-cta{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+#app .n-feed .n-reel-cta{bottom:calc(env(safe-area-inset-bottom) + 26px)}
 #app .n-feed .n-reel .n-veil{height:50%}
 #app .n-feed .n-trial-over{padding-bottom:calc(env(safe-area-inset-bottom) + 22px)}
 @media (max-height:680px){
-  #app .n-feed .n-reel-info{bottom:calc(env(safe-area-inset-bottom) + 66px)}
+  #app .n-feed .n-reel-info{bottom:calc(env(safe-area-inset-bottom) + 74px)}
   #app .n-feed .n-trial{bottom:calc(env(safe-area-inset-bottom) + 3px)}
-  #app .n-feed .n-reel-cta{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+  #app .n-feed .n-reel-cta{bottom:calc(env(safe-area-inset-bottom) + 22px)}
 }
 /* pages that used to reserve room for the fixed bar keep their own padding; fixed bars sit on the bottom edge */
 #app .n-view.has-bar{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
@@ -3470,6 +3470,471 @@ main .hero .dots .n-hdot-pill{
 #ns-views .n-drail::-webkit-scrollbar{ display:none; }
 #ns-views .n-drail .n-tile{ flex:0 0 30%; scroll-snap-align:start; min-width:0; }
 
+/* ============================================================
+   33) [pilot: drama detail] fixed status bar + collapsible path row
+   status bar (menu · VSV logo · share) stays pinned; path row hides on scroll-down and returns on scroll-up / at top
+   ============================================================ */
+#ns-views .n-view.n-dramapage .n-dtop.n-v3top{
+  position:fixed!important; left:50%!important; right:auto!important; top:0!important;
+  transform:translateX(-50%)!important; width:min(100%,520px)!important;
+  display:flex!important; flex-direction:column; align-items:stretch; justify-content:flex-start!important;
+  gap:0!important; padding:0!important; z-index:45; pointer-events:none;
+  background:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+#ns-views .n-dtop.n-v3top > *{pointer-events:auto}
+/* soft top scrim at rest so logo + path stay readable over bright hero art; fades out once the bar turns solid */
+#ns-views .n-dtop.n-v3top:before{
+  content:""; position:absolute; left:0; right:0; top:0; height:116px; z-index:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,12,18,.62) 0%,rgba(4,12,18,.34) 52%,rgba(4,12,18,0) 100%);
+  opacity:1; transition:opacity .25s ease;
+}
+#ns-views .n-dtop.n-v3top.n-stuck:before{opacity:0}
+
+/* status bar */
+#ns-views .n-dtop.n-v3top .n-v3tbar{
+  position:relative; z-index:2; flex:none;
+  height:54px; display:flex; align-items:center; gap:2px;
+  padding:0 8px 0 10px; background:transparent; pointer-events:auto;
+  transition:box-shadow .25s ease;
+}
+#ns-views .n-dtop.n-v3top .n-v3tbar:before{
+  content:""; position:absolute; inset:0; z-index:-1; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,14,21,.985) 0%,rgba(5,17,25,.94) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15);
+  transition:opacity .25s ease;
+}
+#ns-views .n-dtop.n-v3top.n-stuck .n-v3tbar:before{ opacity:1; }
+#ns-views .n-dtop.n-v3top.n-stuck .n-v3tbar{ box-shadow:0 1px 0 rgba(255,255,255,.06); }
+
+#ns-views .n-dtop.n-v3top .n-dtop-l{display:flex; align-items:center; gap:2px; min-width:0}
+#ns-views .n-dtop.n-v3top .n-dtop-l .n-ib{display:none!important}
+#ns-views .n-dtop.n-v3top .n-pmenubtn,
+#ns-views .n-dtop.n-v3top .n-ib[data-act="share"]{
+  width:40px; height:40px; border:0!important; border-radius:10px!important;
+  background:transparent!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  color:#fff!important; box-shadow:none!important;
+}
+#ns-views .n-dtop.n-v3top .n-pmenubtn svg{width:22px; height:22px; stroke-width:1.8}
+#ns-views .n-dtop.n-v3top .n-ib[data-act="share"] .n-ic{width:21px; height:21px}
+#ns-views .n-dtop.n-v3top .n-v3sp{flex:1}
+#ns-views .n-dtop.n-v3top .n-v3-logo{
+  display:flex; align-items:center; height:42px; min-width:0; margin-left:0;
+  filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));
+}
+#ns-views .n-dtop.n-v3top .n-v3-logo .ns-logo{display:inline-flex; align-items:center; line-height:1}
+#ns-views .n-dtop.n-v3top .n-v3-logo .ns-logo-full{display:block; height:19px; width:auto}
+#ns-views .n-dtop.n-v3top .n-pmenubtn,
+#ns-views .n-dtop.n-v3top .n-ib[data-act="share"],
+#ns-views .n-dtop.n-v3top .n-v3ib{filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+/* language · search · Me — same transparent 40px icons as the home status bar */
+#ns-views .n-dtop.n-v3top .n-v3ib{
+  width:40px; height:40px; padding:0; margin:0; flex:none;
+  display:grid; place-items:center; border:0!important; border-radius:10px!important;
+  background:transparent!important; color:#fff!important; box-shadow:none!important;
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  transition:transform .12s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#ns-views .n-dtop.n-v3top .n-v3ib .n-ic{width:22px; height:22px; stroke-width:1.8}
+#ns-views .n-dtop.n-v3top .n-v3ib:active{transform:scale(.92); background:rgba(255,255,255,.08)!important}
+#ns-views .n-dtop.n-v3top .n-v3tbar{padding-right:6px}
+
+/* path row under the status bar */
+#ns-views .n-dtop.n-v3top .n-v3crumb{
+  position:relative; z-index:1; flex:none; height:38px; padding:0 16px;
+  display:flex; align-items:center; pointer-events:auto;
+  transition:transform .3s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
+  will-change:transform,opacity;
+}
+#ns-views .n-dtop.n-v3top .n-v3crumb:before{
+  content:""; position:absolute; inset:0; z-index:-1; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,17,25,.94) 0%,rgba(4,14,21,.985) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15);
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 14px 30px -24px rgba(0,0,0,.95);
+  transition:opacity .25s ease;
+}
+#ns-views .n-dtop.n-v3top.n-stuck .n-v3crumb:before{ opacity:1; }
+#ns-views .n-dtop.n-v3top.n-up .n-v3crumb{
+  transform:translateY(-100%); opacity:0; pointer-events:none;
+}
+#ns-views .n-v3crumb .n-crumb{
+  display:flex; align-items:center; justify-content:flex-start; min-width:0; width:100%;
+  height:20px; white-space:nowrap; overflow:hidden; margin:0; padding:0;
+}
+#ns-views .n-v3crumb .n-crumb-a{font-size:14px; line-height:20px; font-weight:500; color:#C3D3DF; flex:none; text-shadow:0 1px 4px rgba(0,0,0,.65)}
+#ns-views .n-v3crumb .n-crumb-sep{width:10px; height:10px; margin:0 6px; flex:none; color:#93A6B5; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#ns-views .n-v3crumb .n-crumb-cur{font-size:14px; line-height:20px; font-weight:700; color:#fff; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 4px rgba(0,0,0,.65)}
+
+/* leave room for the fixed two-row header above the hero poster */
+#ns-views .n-view.n-dramapage .n-dhero{padding-top:104px}
+
+@media (max-width:350px){
+  #ns-views .n-dtop.n-v3top .n-v3crumb{padding:0 14px}
+  #ns-views .n-v3crumb .n-crumb-a,#ns-views .n-v3crumb .n-crumb-cur{font-size:13px}
+  #ns-views .n-view.n-dramapage .n-dhero{padding-top:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  #ns-views .n-dtop.n-v3top .n-v3crumb{transition:none}
+}
+
+/* ============================================================
+   34) shared sub-page top bar (all non-immersive pages): fixed status bar + collapsible path row
+   ============================================================ */
+#ns-views .n-v3top{
+  position:fixed!important; left:50%!important; right:auto!important; top:0!important;
+  transform:translateX(-50%)!important; width:min(100%,520px)!important;
+  display:flex!important; flex-direction:column; align-items:stretch; justify-content:flex-start!important;
+  gap:0!important; padding:0!important; margin:0!important; z-index:45; pointer-events:none;
+  background:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  box-shadow:none!important; border:0!important;
+}
+#ns-views .n-v3top > *{pointer-events:auto}
+/* plain pages have no hero art behind the bar: no scrim at rest */
+#ns-views .n-v3top.n-v3plain:before{display:none!important}
+
+/* status bar */
+#ns-views .n-v3top .n-v3tbar{
+  position:relative; z-index:2; flex:none;
+  height:54px; display:flex; align-items:center; gap:2px;
+  padding:0 6px 0 10px; background:transparent; pointer-events:auto;
+  transition:box-shadow .25s ease;
+}
+#ns-views .n-v3top .n-v3tbar:before{
+  content:""; position:absolute; inset:0; z-index:-1; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,14,21,.985) 0%,rgba(5,17,25,.94) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15);
+  transition:opacity .25s ease;
+}
+#ns-views .n-v3top.n-stuck .n-v3tbar:before{opacity:1}
+#ns-views .n-v3top.n-stuck .n-v3tbar{box-shadow:0 1px 0 rgba(255,255,255,.06)}
+#ns-views .n-v3top .n-v3sp{flex:1}
+#ns-views .n-v3top .n-pmenubtn,
+#ns-views .n-v3top .n-v3ib{
+  width:40px; height:40px; padding:0; margin:0!important; flex:none;
+  display:grid!important; place-items:center; border:0!important; border-radius:10px!important;
+  background:transparent!important; color:#fff!important; box-shadow:none!important;
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+  transition:transform .12s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#ns-views .n-v3top .n-pmenubtn svg{width:22px; height:22px; stroke-width:1.8; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round}
+#ns-views .n-v3top .n-v3ib .n-ic,
+#ns-views .n-v3top .n-v3side .n-ic{width:22px; height:22px; stroke-width:1.8}
+#ns-views .n-v3top .n-v3ib:active,
+#ns-views .n-v3top .n-pmenubtn:active{transform:scale(.92); background:rgba(255,255,255,.08)!important}
+#ns-views .n-v3top .n-v3-logo{
+  display:flex; align-items:center; height:42px; min-width:0; margin-left:0;
+}
+#ns-views .n-v3top .n-v3-logo .ns-logo{display:inline-flex; align-items:center; line-height:1}
+#ns-views .n-v3top .n-v3-logo .ns-logo-full{display:block; height:19px; width:auto}
+
+/* path row */
+#ns-views .n-v3top .n-v3crumb{
+  position:relative; z-index:1; flex:none; height:38px; padding:0 16px;
+  display:flex; align-items:center; pointer-events:auto;
+  transition:transform .3s cubic-bezier(.22,.8,.25,1), opacity .22s ease;
+  will-change:transform,opacity;
+}
+#ns-views .n-v3top .n-v3crumb:before{
+  content:""; position:absolute; inset:0; z-index:-1; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,17,25,.94) 0%,rgba(4,14,21,.985) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15);
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 14px 30px -24px rgba(0,0,0,.95);
+  transition:opacity .25s ease;
+}
+#ns-views .n-v3top.n-stuck .n-v3crumb:before{opacity:1}
+#ns-views .n-v3top.n-up .n-v3crumb{transform:translateY(-100%); opacity:0; pointer-events:none}
+#ns-views .n-v3crumb .n-crumb{
+  display:flex; align-items:center; justify-content:flex-start; min-width:0; width:100%;
+  height:20px; white-space:nowrap; overflow:hidden; margin:0; padding:0;
+}
+#ns-views .n-v3crumb .n-crumb-a{font-size:14px; line-height:20px; font-weight:500; color:#C3D3DF; flex:none; text-shadow:none}
+#ns-views .n-v3crumb .n-crumb-sep{width:10px; height:10px; margin:0 6px; flex:none; color:#93A6B5}
+#ns-views .n-v3crumb .n-crumb-cur{font-size:14px; line-height:20px; font-weight:700; color:#fff; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:none}
+
+/* page body leaves room for the fixed two-row header */
+#ns-views .n-view.n-v3page{padding-top:92px!important}
+#ns-views .n-view.n-v3page .n-me-top{display:none!important}
+#ns-views .n-view.n-mepage.n-v3page{background-position:0 92px}
+#ns-views .n-view.n-login.n-v3page{padding-top:84px!important}
+
+/* search page: search field stays in-flow under the shared header */
+#ns-views .n-v3searchrow{display:flex; align-items:center; gap:8px; padding:12px 14px 4px}
+#ns-views .n-v3searchrow .box{
+  flex:1; min-width:0; display:flex; align-items:center; gap:8px; height:44px; padding:0 14px;
+  border-radius:14px; background:rgba(255,255,255,.055); border:1px solid var(--line);
+  transition:border-color .15s, box-shadow .15s;
+}
+#ns-views .n-v3searchrow .box:focus-within{border-color:rgba(125,255,69,.6); box-shadow:0 0 0 3px rgba(125,255,69,.12)}
+#ns-views .n-v3searchrow .box input{flex:1; min-width:0; height:100%; border:0; background:none; padding:0; margin:0; font-size:14px; color:#fff; outline:none}
+#ns-views .n-v3searchrow .box .n-ic{color:#8396a6; width:18px; height:18px; flex:none}
+#ns-views .n-v3searchrow > button{flex:none; font-size:14px; padding:0 4px}
+
+@media (max-width:350px){
+  #ns-views .n-v3top .n-v3tbar{padding:0 4px 0 8px}
+  #ns-views .n-v3top .n-v3crumb{padding:0 14px}
+  #ns-views .n-v3crumb .n-crumb-a, #ns-views .n-v3crumb .n-crumb-cur{font-size:13px}
+  #ns-views .n-v3top .n-pmenubtn, #ns-views .n-v3top .n-v3ib{width:36px; height:36px}
+  #ns-views .n-v3top .n-pmenubtn svg{width:21px; height:21px}
+  #ns-views .n-v3top .n-v3ib .n-ic{width:20px; height:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  #ns-views .n-v3top .n-v3crumb{transition:none}
+}
+
+/* 34b) drama top bar: match the shared bar's compact icon size on very small screens */
+@media (max-width:350px){
+  #ns-views .n-dtop.n-v3top .n-pmenubtn,
+  #ns-views .n-dtop.n-v3top .n-v3ib{width:36px; height:36px}
+  #ns-views .n-dtop.n-v3top .n-pmenubtn svg{width:21px; height:21px}
+  #ns-views .n-dtop.n-v3top .n-v3ib .n-ic{width:20px; height:20px}
+}
+
+/* 35) Me page: match every other sub-page's top glow (drop the flat black cap under the status bar) */
+#ns-views .n-view.n-mepage.n-v3page{
+  background:
+    radial-gradient(120% 36% at 50% -6%,rgba(20,52,66,.55) 0%,rgba(5,11,16,0) 62%),
+    var(--bg)!important;
+  background-repeat:no-repeat!important;
+}
+
+/* 35) Me page: match every other sub-page's top glow (drop the flat black cap under the status bar) */
+#ns-views .n-view.n-mepage.n-v3page{
+  background:
+    radial-gradient(120% 36% at 50% -6%,rgba(20,52,66,.55) 0%,rgba(5,11,16,0) 62%),
+    var(--bg)!important;
+  background-repeat:no-repeat!important;
+}
+
+/* ============================================================
+   36) top-bar geometry aligned with the home status bar + player back button
+   ============================================================ */
+#ns-views .n-v3top .n-v3tbar{height:54px!important; padding:8px 13px 4px 12px!important; gap:2px!important}
+#ns-views .n-v3top .n-pmenubtn{
+  width:42px!important; height:42px!important; border-radius:12px!important;
+  background:transparent!important; border:0!important; box-shadow:none!important;
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+}
+#ns-views .n-v3top .n-pmenubtn svg{width:25px!important; height:25px!important; stroke-width:1.8!important}
+#ns-views .n-v3top .n-pmenubtn:active{background:rgba(255,255,255,.09)!important}
+#ns-views .n-v3top .n-v3-logo{height:42px!important; margin-left:1px!important}
+#ns-views .n-v3top .n-v3-logo .ns-logo-full{height:19px!important}
+#ns-views .n-v3top .n-v3ib{width:42px!important; height:42px!important; border-radius:10px!important; margin:0!important}
+#ns-views .n-v3top .n-v3ib .n-ic{width:22px!important; height:22px!important; stroke-width:1.8!important}
+#ns-views .n-v3top .n-v3ib:active{background:transparent!important}
+@media (max-width:350px){
+  #ns-views .n-v3top .n-v3tbar{padding:8px 10px 4px 8px!important}
+  #ns-views .n-v3top .n-pmenubtn{width:38px!important; height:38px!important}
+  #ns-views .n-v3top .n-pmenubtn svg{width:23px!important; height:23px!important}
+  #ns-views .n-v3top .n-v3-logo .ns-logo-full{height:18px!important}
+}
+
+/* player page: top-left is a back button in the same frosted rounded-square style */
+#ns-views .n-ptop .n-pmenubtn{display:none!important}
+#ns-views .n-ptop .n-ib[data-act="p-back"]{
+  display:grid!important; width:40px!important; height:40px!important; border-radius:13px!important; padding:0!important;
+  background:rgba(10,18,24,.42)!important; border:1px solid rgba(255,255,255,.12)!important;
+  -webkit-backdrop-filter:blur(12px)!important; backdrop-filter:blur(12px)!important; color:#E9F1F6!important;
+  box-shadow:none!important;
+}
+#ns-views .n-ptop .n-ib[data-act="p-back"] .n-ic{width:21px!important; height:21px!important}
+@media (max-width:350px){
+  #ns-views .n-ptop .n-ib[data-act="p-back"]{width:36px!important; height:36px!important; border-radius:11px!important}
+  #ns-views .n-ptop .n-ib[data-act="p-back"] .n-ic{width:19px!important; height:19px!important}
+}
+
+/* 37) player / feed rail: APP download button wears the green-gradient circular download badge (same as the floating pill) */
+#app .n-rail-app .ic{
+  border-radius:50%!important;
+  background:var(--g-grad)!important;
+  box-shadow:0 6px 16px -6px rgba(125,255,69,.7),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -5px 10px rgba(0,0,0,.14)!important;
+  display:grid;place-items:center;
+}
+#app .n-rail-app .ic .n-ic{
+  width:19px!important;height:19px!important;
+  color:#07130a!important;fill:none!important;stroke:#07130a!important;stroke-width:2.2!important;
+  stroke-linecap:round;stroke-linejoin:round;filter:none!important;
+}
+#app .n-rail-app .ic i{display:none!important}
+@media (max-width:380px){
+  #app .n-rail-app .ic .n-ic{width:16px!important;height:16px!important;stroke-width:2.1!important}
+}
+
+/* 37) player / feed rail: APP download button wears the green-gradient circular download badge (same as the floating pill) */
+#app .n-rail-app .ic{
+  border-radius:50%!important;
+  background:var(--g-grad)!important;
+  box-shadow:0 6px 16px -6px rgba(125,255,69,.7),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -5px 10px rgba(0,0,0,.14)!important;
+  display:grid;place-items:center;
+}
+#app .n-rail-app .ic .n-ic{
+  width:19px!important;height:19px!important;
+  color:#07130a!important;fill:none!important;stroke:#07130a!important;stroke-width:2.2!important;
+  stroke-linecap:round;stroke-linejoin:round;filter:none!important;
+}
+#app .n-rail-app .ic i{display:none!important}
+@media (max-width:380px){
+  #app .n-rail-app .ic .n-ic{width:16px!important;height:16px!important;stroke-width:2.1!important}
+}
+
+/* 37b) keep the floating pill's download bob animation on the rail APP button */
+#app .n-rail-app .ic .n-ic{animation:nsDlBob 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  #app .n-rail-app .ic .n-ic{animation:none}
+}
+
+/* 37b) keep the floating pill's download bob animation on the rail APP button */
+#app .n-rail-app .ic .n-ic{animation:nsDlBob 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  #app .n-rail-app .ic .n-ic{animation:none}
+}
+
+/* 38) app download sheet: use the VSVShort platform logo in place of the generic play-triangle icon */
+#ns-sheetwrap .n-applogo{
+  position:relative; z-index:1; display:flex; align-items:center; justify-content:center;
+  height:60px; max-width:250px; margin:4px 0 10px;
+  filter:drop-shadow(0 8px 22px rgba(125,255,69,.42)) drop-shadow(0 2px 4px rgba(0,0,0,.55));
+}
+#ns-sheetwrap .n-applogo .ns-logo{display:inline-flex; align-items:center; line-height:1; max-width:100%}
+#ns-sheetwrap .n-applogo .ns-logo-full{display:block; height:46px; width:auto; max-width:100%}
+@media (max-width:350px){
+  #ns-sheetwrap .n-applogo{height:52px; margin:2px 0 8px}
+  #ns-sheetwrap .n-applogo .ns-logo-full{height:40px}
+}
+
+/* 38b) slim the download-sheet logo so it reads as a refined mark rather than a banner */
+#ns-sheetwrap .n-applogo{height:44px; margin:3px 0 10px; filter:drop-shadow(0 5px 12px rgba(125,255,69,.28)) drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+#ns-sheetwrap .n-applogo .ns-logo-full{height:32px}
+@media (max-width:350px){
+  #ns-sheetwrap .n-applogo{height:38px; margin:2px 0 6px}
+  #ns-sheetwrap .n-applogo .ns-logo-full{height:28px}
+}
+
+/* 38b) slim the download-sheet logo so it reads as a refined mark rather than a banner */
+#ns-sheetwrap .n-applogo{height:44px; margin:3px 0 10px; filter:drop-shadow(0 5px 12px rgba(125,255,69,.28)) drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+#ns-sheetwrap .n-applogo .ns-logo-full{height:32px}
+@media (max-width:350px){
+  #ns-sheetwrap .n-applogo{height:38px; margin:2px 0 6px}
+  #ns-sheetwrap .n-applogo .ns-logo-full{height:28px}
+}
+
+/* 39) account avatar: status-bar Me button · Me page editor · avatar picker sheet */
+/* status-bar Me button (home #ns-mebtn + sub-page .n-v3me) shows the signed-in avatar */
+#ns-hometop header .line #ns-mebtn.has-av,
+#ns-views .n-v3top .n-v3me.has-av{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+.n-hav{
+  width:28px;height:28px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,#2c8f5a,#a6ff6b);color:#06200f;
+  font:800 12px/1 Poppins,"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 4px 10px -4px rgba(0,0,0,.6);
+  text-shadow:none;
+}
+.n-hav img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+
+/* Me page: avatar becomes the edit entry with a small camera badge */
+#ns-views .n-mehead .av.n-avbtn{position:relative!important;overflow:visible!important;padding:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+#ns-views .n-mehead .av.n-avbtn:active{transform:scale(.96)}
+#ns-views .n-mehead .av.n-avbtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#ns-views .n-mehead .av .n-avedit{
+  position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;z-index:2;
+  display:grid;place-items:center;background:#0e1f29;border:2px solid #0b1a22;
+  color:#DCEAF3;box-shadow:0 4px 10px -4px rgba(0,0,0,.85);pointer-events:none;
+}
+#ns-views .n-mehead .av .n-avedit svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* side drawer user card avatar */
+.n-snav-av{overflow:hidden}
+.n-snav-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+
+/* avatar picker sheet */
+#ns-sheetwrap .n-avsheet{padding:2px 0 4px}
+#ns-sheetwrap .n-avcur{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+#ns-sheetwrap .n-avprev{
+  width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(135deg,#2c8f5a,#a6ff6b);color:#06200f;
+  font:800 20px/1 Poppins,"Microsoft YaHei","PingFang SC",sans-serif;
+  box-shadow:0 0 0 2px rgba(255,255,255,.12);
+}
+#ns-sheetwrap .n-avprev img{width:100%;height:100%;object-fit:cover;display:block}
+#ns-sheetwrap .n-avcur .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+#ns-sheetwrap .n-avcur .tx b{font-size:15px;font-weight:700;color:#F3F9FC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ns-sheetwrap .n-avcur .tx span{font-size:11.5px;color:#8fa4b4;line-height:1.4}
+#ns-sheetwrap .n-avgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#ns-sheetwrap .n-avopt{
+  position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;border:0;padding:0;cursor:pointer;
+  display:grid;place-items:center;color:#06200f;
+  font:800 20px/1 Poppins,"Microsoft YaHei","PingFang SC",sans-serif;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px -8px rgba(0,0,0,.7);
+  transition:transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#ns-sheetwrap .n-avopt:active{transform:scale(.94)}
+#ns-sheetwrap .n-avopt.on{box-shadow:0 0 0 2px #0b1720,0 0 0 4px #7dff45,inset 0 1px 0 rgba(255,255,255,.45)}
+#ns-sheetwrap .n-avsheet .n-btn.block{height:46px;display:flex;align-items:center;justify-content:center;gap:7px}
+#ns-sheetwrap .n-avsheet .n-btn.block .n-ic{width:16px;height:16px}
+
+/* 40) drama detail bottom: Download App store badges (side-by-side white badges) */
+#ns-views .n-dlapp{margin:26px 16px 10px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+#ns-views .n-dlapp-h{font-size:15px;font-weight:700;color:#F3F9FC;letter-spacing:.1px;margin:0 0 12px;line-height:1.3}
+#ns-views .n-dlapp-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ns-views .n-store-badge{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;
+  height:56px;padding:0 8px;border:0;border-radius:11px;background:#fff;color:#000;
+  font-family:Poppins,"Microsoft YaHei","PingFang SC",sans-serif;cursor:pointer;text-align:left;
+  transition:transform .12s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#ns-views .n-store-badge:active{transform:scale(.97);filter:brightness(.94)}
+#ns-views .n-store-badge .bic{flex:none;width:26px;height:26px;display:grid;place-items:center}
+#ns-views .n-store-badge .bic svg{display:block;width:100%;height:100%}
+#ns-views .n-store-badge.gp .bic{width:25px;height:25px}
+#ns-views .n-store-badge .btx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1;min-width:0}
+#ns-views .n-store-badge .btx small{font-size:9.5px;font-weight:500;color:#111;letter-spacing:.1px;white-space:nowrap;line-height:1}
+#ns-views .n-store-badge .btx b{font-size:18px;font-weight:700;color:#000;letter-spacing:-.2px;white-space:nowrap;line-height:1.05}
+#ns-views .n-store-badge.ap .btx small{font-size:10.5px}
+@media (max-width:350px){
+  #ns-views .n-dlapp{margin:22px 14px 8px}
+  #ns-views .n-store-badge{height:50px;gap:7px;padding:0 5px;border-radius:10px}
+  #ns-views .n-store-badge .bic,#ns-views .n-store-badge.gp .bic{width:22px;height:22px}
+  #ns-views .n-store-badge .btx small{font-size:8.5px}
+  #ns-views .n-store-badge.ap .btx small{font-size:9px}
+  #ns-views .n-store-badge .btx b{font-size:15.5px}
+}
+
+/* 41) feed page top-left menu button: same size / icon / style as the home & sub-page menu buttons */
+#ns-views .n-feed-top{
+  grid-template-columns:42px 1fr 42px!important;
+  padding:8px 13px 30px 12px!important;
+}
+#ns-views .n-feed-top .n-feed-menu{
+  width:42px!important;height:42px!important;padding:0!important;
+  display:grid!important;place-items:center;
+  border-radius:12px!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  color:#fff!important;
+  filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));
+  transition:transform .12s ease,background .15s ease;
+}
+#ns-views .n-feed-top .n-feed-menu svg{
+  width:25px!important;height:25px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round;stroke-linejoin:round;display:block;
+}
+#ns-views .n-feed-top .n-feed-menu:active{transform:scale(.92);background:rgba(255,255,255,.09)!important}
+/* right-side search icon aligned like the home status-bar icons */
+#ns-views .n-feed-top .n-feed-search{width:42px!important;height:42px!important}
+#ns-views .n-feed-top .n-feed-search .n-ic{width:22px!important;height:22px!important}
+@media (max-width:350px){
+  #ns-views .n-feed-top{
+    grid-template-columns:38px 1fr 42px!important;
+    padding:8px 10px 26px 8px!important;
+  }
+  #ns-views .n-feed-top .n-feed-menu{width:38px!important;height:38px!important}
+  #ns-views .n-feed-top .n-feed-menu svg{width:23px!important;height:23px!important}
+}
+
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
 <nav><a href="#">首页</a><a href="#trend">热门榜单</a><a href="#new">最新上线</a><a href="#original">独家原创</a></nav>
 <div class="deck"></div><h1></h1><div class="tags"></div><div class="buttons"></div><div class="dots"></div></div></main>
@@ -4262,6 +4727,13 @@ tr('离线缓存','Offline viewing','オフライン視聴','오프라인 시청
 tr('官方正版 · 免费下载','Official app · Free download','公式アプリ・無料ダウンロード','공식 앱 · 무료 다운로드');
 tr('正在前往 {s}…','Opening {s}…','{s} を開いています…','{s}(으)로 이동 중…');
 tr('王者归来','King\'s Return','王者の帰還','왕의 귀환');
+tr('更换头像','Change avatar','アバターを変更','아바타 변경');
+tr('选择一个头像，或上传本地照片','Pick an avatar below or upload a photo','下のアバターを選ぶか、写真をアップロードしてください','아래 아바타를 선택하거나 사진을 업로드하세요');
+tr('上传本地图片','Upload photo','写真をアップロード','사진 업로드');
+tr('头像已更新','Avatar updated','アバターを更新しました','아바타가 업데이트되었습니다');
+tr('正在处理头像…','Processing photo…','画像を処理中…','사진 처리 중…');
+tr('图片处理失败，请换一张','Could not process that image. Try another one.','画像を処理できませんでした。別の画像をお試しください。','이미지를 처리할 수 없습니다. 다른 사진을 선택하세요.');
+tr('请选择图片文件','Please choose an image file','画像ファイルを選択してください','이미지 파일을 선택하세요');
 var I18N={en:{},ja:{},ko:{}};
 for(var k in TR){ I18N.en[k]=TR[k][0]; I18N.ja[k]=TR[k][1]; I18N.ko[k]=TR[k][2]; }
 var LANG_NAMES={ zh:'简体中文', en:'English', ja:'日本語', ko:'한국어' };
@@ -4813,6 +5285,30 @@ function pushSearchHistory(k){
   saveDB();
 }
 
+/* ---------- avatars ---------- */
+var AVATAR_PRESETS=[
+  'linear-gradient(135deg,#2c8f5a,#a6ff6b)',
+  'linear-gradient(135deg,#ff7a59,#ffb86b)',
+  'linear-gradient(135deg,#3d8bff,#7fd8ff)',
+  'linear-gradient(135deg,#a86bff,#ff8ad8)',
+  'linear-gradient(135deg,#ffb648,#ff6a5e)',
+  'linear-gradient(135deg,#18c8a0,#7bf0d2)',
+  'linear-gradient(135deg,#ff5f8f,#ffa3c0)',
+  'linear-gradient(135deg,#5b6cff,#a5b4fc)'
+];
+function avatarImg(a){ a=a||acc(); return (a && typeof a.avatar==='string' && a.avatar.indexOf('data:')===0)? a.avatar : ''; }
+function avatarBg(a){
+  a=a||acc();
+  const av=(a && a.avatar)||'';
+  if(av.indexOf('p:')===0){
+    const i=parseInt(av.slice(2),10);
+    if(!isNaN(i)) return AVATAR_PRESETS[Math.max(0, Math.min(AVATAR_PRESETS.length-1, i))];
+  }
+  return '';
+}
+function avatarInitial(a){ a=a||acc(); const n=(typeof locNick==='function'? locNick(a.nickname) : (a&&a.nickname))||'U'; return String(n).trim().charAt(0).toUpperCase()||'U'; }
+function setAvatar(v){ const a=acc(); if(!a) return; a.avatar=v||''; saveDB(); }
+
 /* ================= VSVShort H5 · UI primitives ================= */
 var toastTimer=null, sheetOnClose=null, MODAL_CLEANUP=null;
 
@@ -5363,6 +5859,9 @@ const RANK_TABS=[['recommend','推荐榜'],['hot','热播榜'],['new','最新榜
 function homeBtnHtml(){
   return `<button class="n-ib" data-act="go" data-to="#/home" aria-label="${t('首页')}">${ic('home')}</button>`;
 }
+/* store badge artwork (drama page download block + app sheet) */
+const STORE_SVG_APPLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M16.37 12.6c0-2.02 1.65-2.99 1.72-3.04-.94-1.37-2.4-1.56-2.92-1.58-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.64-.69-1.36.02-2.61.79-3.31 2.01-1.41 2.45-.36 6.08 1.01 8.07.67.97 1.47 2.06 2.52 2.02 1.01-.04 1.39-.65 2.61-.65 1.22 0 1.56.65 2.63.63 1.09-.02 1.78-.99 2.44-1.96.77-1.12 1.09-2.21 1.11-2.27-.02-.01-2.13-.82-2.15-3.25zM14.3 6.58c.56-.68.94-1.62.83-2.58-.83.03-1.83.55-2.41 1.23-.52.6-.98 1.56-.86 2.48.92.07 1.87-.47 2.44-1.13z"/></svg>';
+const STORE_SVG_GP='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1 0z"/><path fill="#FFCE00" d="M15.8 15.9l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.7 0 2.3l-3.6 2-.1-.2z"/><path fill="#FF3A44" d="M15.9 15.8l-3.1-3.1-9.2 9.2c.5.5 1.2.5 2 .1l10.3-6.2z"/><path fill="#00F076" d="M15.9 8.2L5.6 2c-.8-.4-1.5-.4-2 .1l9.2 9.2 3.1-3.1z"/></svg>';
 function pageHead(title, o){
   o=o||{};
   const left=o.back===false? '<span style="width:38px"></span>' : `<div class="n-phl"><button class="n-ib" data-act="${o.backAct||'back'}" aria-label="${t('返回')}">${ic('back')}</button>${homeBtnHtml()}</div>`;
@@ -5529,6 +6028,13 @@ function renderDrama(ctx){
       <div class="n-rgrid">${recoFor(d,16).map(tileHtml).join('')}</div>
     </div>
     ${dramaRailSecs(d.id)}
+    <div class="n-dlapp">
+      <div class="n-dlapp-h">${t('下载APP')}</div>
+      <div class="n-dlapp-btns">
+        <button type="button" class="n-store-badge ap" data-act="app-store" data-store="apple" aria-label="Download on the App Store"><span class="bic">${STORE_SVG_APPLE}</span><span class="btx"><small>Download on the</small><b>App Store</b></span></button>
+        <button type="button" class="n-store-badge gp" data-act="app-store" data-store="google" aria-label="GET IT ON Google Play"><span class="bic">${STORE_SVG_GP}</span><span class="btx"><small>GET IT ON</small><b>Google Play</b></span></button>
+      </div>
+    </div>
   </div>`;
 }
 function afterDrama(){
@@ -5867,11 +6373,12 @@ function renderOrders(ctx){
 /* ---------------- me ---------------- */
 function renderMe(){
   const a=acc(), guest=a.isGuest, active=vipActive(a);
+  const avIm=avatarImg(a), avBg=avatarBg(a);
   const coupons=a.coupons.filter(c=>!c.used && c.exp>Date.now());
   const favN=a.favorites.length, hisN=a.history.length, likeN=a.likes.length, purN=Object.keys(a.purchased).length;
   return `<div class="n-view n-mepage">
     <div class="n-mehead">
-      <div class="av">${esc(String(locNick(a.nickname)||'U').slice(0,1))}</div>
+      <div class="av n-avbtn" data-act="avatar-open" role="button" tabindex="0" aria-label="${t('更换头像')}"${avBg? ' style="background:'+avBg+'"':''}>${avIm? '<img src="'+avIm+'" alt="">' : esc(String(locNick(a.nickname)||'U').slice(0,1))}<span class="n-avedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.4-2h6.8l1.4 2H20v11H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg></span></div>
       <div class="n-grow">
         <div class="nm">${esc(locNick(a.nickname))} ${guest? `<span class="n-tag gray">${t('游客模式')}</span>` : (active? `<span class="n-tag gold">${t('VIP 会员')}</span>`:'')}</div>
         <div class="sub">${guest? t('游客账号仅保存在本设备') : t('用户 ID')+'：'+a.uid}</div>
@@ -6177,7 +6684,7 @@ function renderFeedHtml(ctx){
       <div class="n-stage"><video class="n-stage-img paused" muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture data-feed-video="${id}"></video><div class="n-stage-shade"></div></div>
       <div class="n-fpause" aria-hidden="true">${ic('play','lg fill')}</div>
       <div class="n-reel-side">
-        <button class="n-rail-app" data-act="f-app" aria-label="${t('下载APP')}"><span class="ic">${ic('play','fill sm')}<i></i></span><b>${t('下载APP')}</b></button>
+        <button class="n-rail-app" data-act="f-app" aria-label="${t('下载APP')}"><span class="ic">${ic('download','sm')}</span><b>${t('下载APP')}</b></button>
         <button class="n-rail-act ${liked?'on':''}" data-act="f-like" data-d="${id}" aria-label="${t('点赞')}">${ic('heart',liked?'fill':'')}<b data-likes>${fmtCount(d.likes+(liked?1:0))}</b></button>
         <button class="n-rail-act ${fav?'on':''}" data-act="f-fav" data-d="${id}" aria-label="${t('收藏')}">${ic('star',fav?'fill':'')}<b data-favs>${fmtCount(d.favs+(fav?1:0))}</b></button>
         <button class="n-rail-act" data-act="f-comment" data-d="${id}" aria-label="${t('评论')}">${ic('comment')}<b>${ccount}</b></button>
@@ -6210,7 +6717,7 @@ function renderFeedHtml(ctx){
   }).join('');
   return `<div class="n-view n-immersive">
     <div class="n-feed-top">
-      <button class="n-ib n-feed-menu" data-act="feed-menu" aria-label="${t('菜单')}">${ic('menu')}</button>
+      <button class="n-ib n-feed-menu" data-act="feed-menu" aria-label="${t('菜单')}"><svg class="n-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h11"/></svg></button>
       <div class="n-feed-cats" role="tablist">
         ${[['new',t('新剧')],['top',t('高分')],['rec',t('推荐')]].map(([k,label])=>'<button role="tab" aria-selected="'+(FEED.cat===k)+'" data-act="feed-cat" data-cat="'+k+'" class="'+(FEED.cat===k?'on':'')+'">'+label+'</button>').join('')}
       </div>
@@ -6437,7 +6944,7 @@ function renderPlayerHtml(ctx){
           <span class="n-pcoin" id="ns-punlockinfo"></span>
         </div>
         <div class="n-pside">
-          <button class="n-rail-app" data-act="p-app" aria-label="${t('下载APP')}"><span class="ic">${ic('play','fill sm')}<i></i></span><b>${t('下载APP')}</b></button>
+          <button class="n-rail-app" data-act="p-app" aria-label="${t('下载APP')}"><span class="ic">${ic('download','sm')}</span><b>${t('下载APP')}</b></button>
           <button class="n-rail-act ${liked?'on':''}" data-act="p-like" id="ns-plike" aria-label="${t('点赞')}">${ic('heart',liked?'fill':'')}<b data-likes>${fmtCount(d.likes+(liked?1:0))}</b></button>
           <button class="n-rail-act ${fav?'on':''}" data-act="p-fav" id="ns-pfav" aria-label="${t('收藏')}">${ic('star',fav?'fill':'')}<b data-favs>${fmtCount(d.favs+(fav?1:0))}</b></button>
           <button class="n-rail-act" data-act="p-comment" id="ns-pcmt" aria-label="${t('评论')}">${ic('comment')}<b>${ccount}</b></button>
@@ -7508,6 +8015,12 @@ function installHomeInterceptor(){
     if(!tgt || !tgt.closest) return;
     const inMain=tgt.closest('main'), inDlg=tgt.closest('dialog');
     if(!inMain && !inDlg) return;
+    /* injected home tiles: tapping a poster on the home page opens the player directly */
+    const homeTileAct=tgt.closest('[data-act="open-drama"]');
+    if(homeTileAct && inMain){
+      const hd=DRAMAS[+homeTileAct.dataset.d];
+      if(hd){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation(); go('#/play/'+hd.id+'/'+(resumeEp(acc(),hd)||1)); return; }
+    }
     if(tgt.closest('[data-act]')) return; /* injected home widgets are handled by the app itself */
     if(window.__nsDragEnd && Date.now()-window.__nsDragEnd<340){ return; }
     if(tgt.closest('[data-act]')) return; /* injected home widgets are handled by the app itself */
@@ -7526,7 +8039,12 @@ function installHomeInterceptor(){
     const headBtn=tgt.closest('section .head button');
     if(headBtn){ stop(); go('#/theater'); return; }
     const card=tgt.closest('.tile,.item,.special');
-    if(card && card.dataset.id!=null){ stop(); go('#/drama/'+card.dataset.id); return; }
+    if(card && card.dataset.id!=null){
+      stop();
+      const cd=DRAMAS[+card.dataset.id];
+      go(cd? '#/play/'+cd.id+'/'+(resumeEp(acc(),cd)||1) : '#/drama/'+card.dataset.id);
+      return;
+    }
     const poster=tgt.closest('.poster');
     if(poster && poster.dataset.slide!=null){
       const dots=qa('.dots button');
@@ -7536,7 +8054,7 @@ function installHomeInterceptor(){
         const heroArr=(typeof catalog!=='undefined' && catalog.hero) || [];
         const hx=heroArr[+poster.dataset.slide];
         const d=(hx && DR_BY_CNAME[hx.name]) || DRAMAS[+poster.dataset.slide];
-        if(d) go('#/drama/'+d.id);
+        if(d) go('#/play/'+d.id+'/'+(resumeEp(acc(),d)||1));
       }
       return;
     }
@@ -7672,13 +8190,72 @@ function openHistorySheet(){
     <div class="n-hslist">${rows}</div>
     ${hist.length? `<button class="n-btn ghost block" data-act="hist-all" style="margin-top:12px">${t('查看全部历史')}</button>`:''}`);
 }
+function afterAvatarChange(){
+  try{ if(typeof window.__nsSyncUserBtns==='function') window.__nsSyncUserBtns(); }catch(e){}
+  try{ if(location.hash.indexOf('#/me')===0 && typeof rerender==='function') rerender(); }catch(e){}
+}
+function processAvatarFile(file, cb){
+  try{
+    const fr=new FileReader();
+    fr.onload=function(){
+      const img=new Image();
+      img.onload=function(){
+        try{
+          const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+          const S=192, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+          const ctx=cv.getContext('2d');
+          const m=Math.min(w,h)||1;
+          ctx.fillStyle='#0f1d26'; ctx.fillRect(0,0,S,S);
+          ctx.drawImage(img, (w-m)/2, (h-m)/2, m, m, 0, 0, S, S);
+          cb(cv.toDataURL('image/jpeg',0.86));
+        }catch(e){ cb(''); }
+      };
+      img.onerror=function(){ cb(''); };
+      img.src=fr.result;
+    };
+    fr.onerror=function(){ cb(''); };
+    fr.readAsDataURL(file);
+  }catch(e){ cb(''); }
+}
+function openAvatarSheet(){
+  const a=acc();
+  const im=avatarImg(a), bg=avatarBg(a);
+  const ini=esc(String(locNick(a.nickname)||'U').slice(0,1));
+  const curAv= im? '<span class="n-avprev"><img src="'+im+'" alt=""></span>' : '<span class="n-avprev"'+(bg? ' style="background:'+bg+'"':'')+'>'+ini+'</span>';
+  const opts=AVATAR_PRESETS.map(function(g,i){
+    const on=(a.avatar==='p:'+i)?' on':'';
+    return '<button type="button" class="n-avopt'+on+'" style="background:'+g+'" data-act="avatar-pick" data-i="'+i+'" aria-label="'+esc(t('更换头像'))+' '+(i+1)+'">'+ini+'</button>';
+  }).join('');
+  const html='<div class="n-sheet-h"><b>'+t('更换头像')+'</b><button class="n-ib plain" data-act="sheet-close" aria-label="'+t('关闭')+'">'+ic('close')+'</button></div>'+
+    '<div class="n-avsheet">'+
+      '<div class="n-avcur">'+curAv+'<div class="tx"><b>'+esc(locNick(a.nickname))+'</b><span>'+t('选择一个头像，或上传本地照片')+'</span></div></div>'+
+      '<div class="n-avgrid">'+opts+'</div>'+
+      '<button type="button" class="n-btn ghost block" data-act="avatar-upload">'+ic('download')+' '+t('上传本地图片')+'</button>'+
+      '<input type="file" id="ns-av-file" accept="image/*" hidden>'+
+    '</div>';
+  openSheet(html);
+  const inp=document.getElementById('ns-av-file');
+  if(inp) inp.addEventListener('change', function(){
+    const f=inp.files && inp.files[0]; if(!f) return;
+    if(f.type && !/^image\//.test(f.type)){ toast(t('请选择图片文件')); return; }
+    toast(t('正在处理头像…'));
+    processAvatarFile(f, function(url){
+      if(!url){ toast(t('图片处理失败，请换一张')); return; }
+      setAvatar(url);
+      closeSheet(true);
+      toast(t('头像已更新'));
+      afterAvatarChange();
+    });
+  });
+}
+
 function openAppSheet(){
   const GP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1 0z"/><path fill="#FFCE00" d="M15.8 15.9l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.7 0 2.3l-3.6 2-.1-.2z"/><path fill="#FF3A44" d="M15.9 15.8l-3.1-3.1-9.2 9.2c.5.5 1.2.5 2 .1l10.3-6.2z"/><path fill="#00F076" d="M15.9 8.2L5.6 2c-.8-.4-1.5-.4-2 .1l9.2 9.2 3.1-3.1z"/></svg>`;
   const AP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B1117" d="M16.37 12.6c0-2.02 1.65-2.99 1.72-3.04-.94-1.37-2.4-1.56-2.92-1.58-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.64-.69-1.36.02-2.61.79-3.31 2.01-1.41 2.45-.36 6.08 1.01 8.07.67.97 1.47 2.06 2.52 2.02 1.01-.04 1.39-.65 2.61-.65 1.22 0 1.56.65 2.63.63 1.09-.02 1.78-.99 2.44-1.96.77-1.12 1.09-2.21 1.11-2.27-.02-.01-2.13-.82-2.15-3.25zM14.3 6.58c.56-.68.94-1.62.83-2.58-.83.03-1.83.55-2.41 1.23-.52.6-.98 1.56-.86 2.48.92.07 1.87-.47 2.44-1.13z"/></svg>`;
   const html=`<div class="n-sheet-h"><b>${t('下载APP')}</b><button class="n-ib plain" data-act="sheet-close" aria-label="${t('关闭')}">${ic('close')}</button></div>
     <div class="n-appsheet">
       <div class="n-apphero">
-        <div class="n-appicon">${ic('play','fill')}</div>
+        <div class="n-applogo">${(typeof brandHtml==='function')? brandHtml() : 'VSVShort'}</div>
         <div class="n-appname">VSV<i>Short</i></div>
         <div class="n-apptag">${t('海量短剧 · 免费畅看')}</div>
         <div class="n-appfeats">
@@ -7722,6 +8299,15 @@ const ACTIONS={
   'hist-all':()=>{ closeSheet(true); go('#/me/list/history'); },
   'sheet-close':()=>closeSheet(true),
   'sheet-backdrop':()=>closeSheet(false),
+  'avatar-open':()=>{ openAvatarSheet(); },
+  'avatar-pick':(el)=>{
+    const i=parseInt(el.dataset.i,10)||0;
+    setAvatar('p:'+i);
+    closeSheet(true);
+    toast(t('头像已更新'));
+    afterAvatarChange();
+  },
+  'avatar-upload':()=>{ const inp=document.getElementById('ns-av-file'); if(inp) inp.click(); },
   'app-store':(el)=>{
     const store=el.dataset.store==='apple'? 'App Store' : 'Google Play';
     closeSheet(true);
@@ -8091,7 +8677,9 @@ const ACTIONS={
     const mw=q('#ns-modalwrap'), sw=q('#ns-sheetwrap');
     if(mw && mw.classList.contains('open')) closeModal();
     if(sw && sw.classList.contains('open')) closeSheet(true);
-    saveProgress(true); goBack('#/home');
+    saveProgress(true);
+    const pd=DRAMAS[PL.id];
+    go(pd? '#/drama/'+pd.id : '#/home');
   },
   'feed-cat':(el)=>{
     const c=el.dataset.cat; if(!c || FEED.cat===c) return;
@@ -8312,6 +8900,9 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       const nick=guest? t('游客') : (typeof locNick==='function'? locNick(a.nickname): a.nickname) || t('用户');
       const vipOn=!guest && a.vip && (a.vip.until||0)>Date.now();
       const initial=(String(nick||'U').trim()[0]||'U').toUpperCase();
+      const avIm=(!guest && typeof avatarImg==='function')? avatarImg(a) : '';
+      const avBg=(!guest && typeof avatarBg==='function')? avatarBg(a) : '';
+      const avHtml= avIm? '<div class="n-snav-av"><img src="'+avIm+'" alt=""></div>' : '<div class="n-snav-av"'+(avBg? ' style="background:'+avBg+'"':'')+'>'+esc(initial)+'</div>';
       const u=nav.querySelector('#ns-snav-user');
       if(u){
         u.setAttribute('data-snav-to','#/me');
@@ -8319,7 +8910,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
         u.setAttribute('tabindex','0');
         u.setAttribute('aria-label', t('个人中心'));
         u.innerHTML=`
-          <div class="n-snav-av">${esc(initial)}</div>
+          ${avHtml}
           <div class="n-snav-uinfo">
             <b>${esc(nick)}</b>
             ${vipOn? `<span class="vip">${esc(t('VIP 会员'))}</span>` : `<span>${guest? esc(t('登录后同步观看记录与权益')) : esc(t('已登录'))}</span>`}
@@ -8502,11 +9093,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       const back=bar.querySelector('[data-act="search-cancel"]') || bar.firstElementChild;
       bar.insertBefore(mkBtn(), back || null);
     });
-    root.querySelectorAll('.n-ptop').forEach(function(bar){
-      if(bar.querySelector('.n-pmenubtn')) return;
-      const back=bar.querySelector('[data-act="p-back"]') || bar.firstElementChild;
-      bar.insertBefore(mkBtn(), back || null);
-    });
+    /* player page keeps its own back button (top-left) instead of the menu button */
     root.querySelectorAll('.n-login-top').forEach(function(top){
       if(top.querySelector('.n-pmenubtn')) return;
       top.insertBefore(mkBtn(), top.firstElementChild || null);
@@ -8640,7 +9227,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   }
   function isHome(){
     const h=location.hash||'';
-    return h==='' || h==='#/' || h==='#/home';
+    /* home page + drama detail page (long page) show the back-to-top button */
+    return h==='' || h==='#/' || h==='#/home' || h.indexOf('#/drama/')===0;
   }
   function syncTop(){
     const b=makeTopBtn();
@@ -8675,7 +9263,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   function syncHeaderBg(){
     const y=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
     const on=y>6;
-    const list=document.querySelectorAll('#ns-views .n-ph,#ns-views .n-login-top,#ns-views .n-me-top,#ns-views .n-dtop');
+    const list=document.querySelectorAll('#ns-views .n-v3top,#ns-views .n-ph,#ns-views .n-login-top,#ns-views .n-me-top');
     for(let i=0;i<list.length;i++){
       if(list[i].classList.contains('n-stuck')!==on) list[i].classList.toggle('n-stuck', on);
     }
@@ -8800,14 +9388,142 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       }
       if(row.dataset.nsCrumb!==H){ row.dataset.nsCrumb=H; row.innerHTML=H; }
     });
-    /* drama detail: glass path capsule between the fixed menu and share buttons */
+    /* drama detail (pilot): fixed status bar (menu + VSV logo + share) with a collapsible path row beneath */
     root.querySelectorAll('.n-dtop').forEach(function(top){
-      let nav=top.querySelector('.n-crumb-top');
-      if(!nav){
-        nav=makeRow('n-crumb n-crumb-top');
-        top.insertBefore(nav, top.children[1] || null);
+      top.classList.add('n-v3top');
+      let bar=top.querySelector('.n-v3tbar');
+      if(!bar){
+        bar=document.createElement('div'); bar.className='n-v3tbar';
+        const left=top.querySelector('.n-dtop-l');
+        const share=top.querySelector('button[data-act="share"]');
+        const sp=document.createElement('span'); sp.className='n-v3sp';
+        top.insertBefore(bar, top.firstChild);
+        if(left){
+          bar.appendChild(left);
+          if(!left.querySelector('.n-v3-logo')){
+            const logo=document.createElement('b');
+            logo.className='n-v3-logo'; logo.setAttribute('aria-hidden','true');
+            try{ logo.innerHTML=(typeof brandHtml==='function')? brandHtml() : 'VSVShort'; }catch(e){ logo.textContent='VSVShort'; }
+            left.appendChild(logo);
+          }
+          bindLogoHome(left.querySelector('.n-v3-logo'));
+        }
+        bar.appendChild(sp);
+        /* share action lives in the action row below — drop the duplicate from the status bar */
+        if(share) share.remove();
+        /* keep the home status-bar icons: language (globe) · search · Me */
+        const mk=function(act,to,label,svg,cls){
+          const btn=document.createElement('button');
+          btn.type='button'; btn.className='n-v3ib '+(cls||'');
+          if(act) btn.setAttribute('data-act',act);
+          if(to) btn.setAttribute('data-to',to);
+          btn.setAttribute('aria-label',label);
+          btn.innerHTML=svg;
+          return btn;
+        };
+        bar.appendChild(mk('lang-open','', t('界面语言'), ic('globe'), 'n-v3lang'));
+        bar.appendChild(mk('go','#/search', t('搜索'), ic('search'), 'n-v3search'));
+        bar.appendChild(mk('go','#/me', t('我的'), '<svg class="n-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>', 'n-v3me'));
       }
-      if(nav.dataset.nsCrumb!==H){ nav.dataset.nsCrumb=H; nav.innerHTML=H; }
+      let row=top.querySelector('.n-v3crumb');
+      if(!row){
+        row=document.createElement('div'); row.className='n-v3crumb';
+        const inner=makeRow('n-crumb n-crumb-line');
+        row.appendChild(inner);
+        top.appendChild(row);
+      }
+      const inner=row.querySelector('.n-crumb');
+      if(inner && inner.dataset.nsCrumb!==H){ inner.dataset.nsCrumb=H; inner.innerHTML=H; }
+      const oldCap=top.querySelector('.n-crumb-top'); if(oldCap) oldCap.remove();
+    });
+    injectPlain(H);
+  }
+  /* ---- shared top bar for every other in-app sub-page (plan / settings / vip / orders / me / search / login ...) ---- */
+  function bindLogoHome(el){
+    if(!el || el.dataset.nsHomeBound==='1') return;
+    el.dataset.nsHomeBound='1';
+    el.style.cursor='pointer';
+    el.setAttribute('role','link');
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      try{ if(typeof go==='function') go('#/home'); else location.hash='#/home'; }catch(err){ location.hash='#/home'; }
+    });
+  }
+  function mkTopIcon(act, to, label, svg, cls){
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='n-v3ib '+(cls||'');
+    if(act) btn.setAttribute('data-act',act);
+    if(to) btn.setAttribute('data-to',to);
+    btn.setAttribute('aria-label',label);
+    btn.innerHTML=svg;
+    return btn;
+  }
+  function buildPlainTop(view, H){
+    const top=document.createElement('div'); top.className='n-v3top n-v3plain';
+    const bar=document.createElement('div'); bar.className='n-v3tbar';
+    const menu=document.createElement('button');
+    menu.type='button'; menu.className='n-mbtn n-pmenubtn'; menu.setAttribute('aria-label', t('菜单'));
+    menu.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h11"/></svg>';
+    menu.addEventListener('click', function(e){ e.preventDefault(); if(window.__nsOpenNav) window.__nsOpenNav(); });
+    bar.appendChild(menu);
+    const logo=document.createElement('b'); logo.className='n-v3-logo'; logo.setAttribute('aria-hidden','true');
+    try{ logo.innerHTML=(typeof brandHtml==='function')? brandHtml() : 'VSVShort'; }catch(e){ logo.textContent='VSVShort'; }
+    bar.appendChild(logo);
+    bindLogoHome(logo);
+    const sp=document.createElement('span'); sp.className='n-v3sp'; bar.appendChild(sp);
+    /* keep useful actions from the legacy page head (e.g. Orders shortcut); the search shortcut is dropped (status bar has one) */
+    Array.prototype.slice.call(view.querySelectorAll('.n-ph .n-side button, .n-ph .n-side a')).forEach(function(b){
+      const to=b.getAttribute('data-to')||'';
+      if(to==='#/search') return;
+      b.classList.add('n-v3ib','n-v3side');
+      bar.appendChild(b);
+    });
+    bar.appendChild(mkTopIcon('lang-open','', t('界面语言'), ic('globe'), 'n-v3lang'));
+    bar.appendChild(mkTopIcon('go','#/search', t('搜索'), ic('search'), 'n-v3search'));
+    const meBtn=mkTopIcon('go','#/me', t('我的'), '<svg class="n-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>', 'n-v3me');
+    bar.appendChild(meBtn);
+    try{ if(window.__nsPaintMeBtn) window.__nsPaintMeBtn(meBtn); }catch(e){}
+    top.appendChild(bar);
+    const row=document.createElement('div'); row.className='n-v3crumb';
+    const inner=makeRow('n-crumb n-crumb-line');
+    inner.dataset.nsCrumb=H; inner.innerHTML=H;
+    row.appendChild(inner); top.appendChild(row);
+    return top;
+  }
+  function prepPlainPage(view){
+    /* search: keep the search field in-flow and drop the legacy sticky bar */
+    const sb=view.querySelector('.n-searchbar');
+    if(sb){
+      const box=sb.querySelector('.box');
+      const submit=sb.querySelector('[data-act="search-submit"]');
+      const body=view.querySelector('#ns-search-body');
+      const row=document.createElement('div'); row.className='n-v3searchrow';
+      if(box) row.appendChild(box);
+      if(submit) row.appendChild(submit);
+      if(body && body.parentNode) body.parentNode.insertBefore(row, body);
+      else view.appendChild(row);
+      sb.remove();
+    }
+    /* login: the brand row is now the shared status bar */
+    view.querySelectorAll('.n-login-top').forEach(function(el){ el.remove(); });
+    /* legacy page heads + old crumb rows */
+    view.querySelectorAll('.n-ph').forEach(function(el){ el.remove(); });
+    view.querySelectorAll('.n-crumbrow').forEach(function(el){ el.remove(); });
+  }
+  function injectPlain(H){
+    const root=document.getElementById('ns-views');
+    if(!root) return;
+    root.querySelectorAll('.n-view').forEach(function(view){
+      if(view.classList.contains('n-immersive') || view.classList.contains('n-dramapage')) return;
+      let top=view.querySelector(':scope > .n-v3top');
+      if(!top){
+        top=buildPlainTop(view, H);   /* must run before legacy heads are removed (it moves side actions into the bar) */
+        prepPlainPage(view);
+        view.insertBefore(top, view.firstChild);
+      }
+      view.classList.add('n-v3page');
+      const inner=top.querySelector('.n-crumb');
+      if(inner && inner.dataset.nsCrumb!==H){ inner.dataset.nsCrumb=H; inner.innerHTML=H; }
     });
   }
   function init(){
@@ -8899,6 +9615,93 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   setTimeout(function(){ hook(); try{ syncStatic(); }catch(e){} }, 350);
   let _rz=null;
   window.addEventListener('resize', function(){ clearTimeout(_rz); _rz=setTimeout(function(){ try{ syncStatic(); }catch(e){} }, 80); });
+})();
+
+/* ================= V3: drama top bar — path row auto-hides on scroll down, returns on scroll up / at top ================= */
+(function(){
+  let lastY=0, hidden=false, raf=0;
+  function yNow(){ return window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0; }
+  function apply(){
+    raf=0;
+    const y=yNow(), dy=y-lastY;
+    if(y<=10) hidden=false;
+    else if(dy<-1) hidden=false;              /* scrolling back up -> reveal */
+    else if(dy>1 && y>60) hidden=true;        /* scrolling down into content -> hide */
+    lastY=y;
+    const tops=document.querySelectorAll('#ns-views .n-v3top');
+    for(let i=0;i<tops.length;i++){
+      if(tops[i].classList.contains('n-up')!==hidden) tops[i].classList.toggle('n-up', hidden);
+    }
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(apply); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('hashchange', function(){ lastY=yNow(); hidden=false; setTimeout(apply, 60); });
+  window.addEventListener('resize', onScroll);
+})();
+
+/* ================= V3: home status-bar logo also returns home ================= */
+(function(){
+  function bindHomeLogo(){
+    const lg=document.querySelector('#ns-hometop header b.ns-brandhome');
+    if(!lg || lg.dataset.nsHomeBound==='1') return;
+    lg.dataset.nsHomeBound='1'; lg.style.cursor='pointer';
+    lg.addEventListener('click', function(e){
+      e.preventDefault();
+      try{ if(typeof go==='function') go('#/home'); }catch(err){}
+    });
+  }
+  try{
+    if(typeof renderHomeExtras==='function'){
+      const _o=renderHomeExtras;
+      renderHomeExtras=function(){ const r=_o.apply(this,arguments); setTimeout(bindHomeLogo,0); return r; };
+    }
+  }catch(e){}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(bindHomeLogo,40); });
+  else setTimeout(bindHomeLogo,40);
+  setTimeout(bindHomeLogo,600);
+})();
+
+/* ================= V3: status-bar "Me" button shows the signed-in user's avatar ================= */
+(function(){
+  const DEF_SVG='<svg class="n-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>';
+  function paint(btn){
+    if(!btn) return;
+    let a=null; try{ a=(typeof acc==='function')? acc() : null; }catch(e){}
+    if(a && !a.isGuest){
+      const im=(typeof avatarImg==='function')? avatarImg(a) : '';
+      const bg=(typeof avatarBg==='function')? avatarBg(a) : '';
+      const ini=(typeof avatarInitial==='function')? avatarInitial(a) : String(a.nickname||'U').trim().charAt(0).toUpperCase();
+      btn.classList.add('has-av');
+      btn.innerHTML = im
+        ? '<span class="n-hav"><img src="'+im+'" alt=""></span>'
+        : '<span class="n-hav"'+(bg? ' style="background:'+bg+'"':'')+'>'+((typeof esc==='function')? esc(ini) : ini)+'</span>';
+    } else {
+      btn.classList.remove('has-av');
+      btn.innerHTML=DEF_SVG;
+    }
+  }
+  function syncAll(){
+    const list=document.querySelectorAll('#ns-mebtn, #ns-views .n-v3me');
+    for(let i=0;i<list.length;i++) paint(list[i]);
+  }
+  window.__nsPaintMeBtn=paint;
+  window.__nsSyncUserBtns=syncAll;
+  try{
+    if(typeof renderRoute==='function'){
+      const _r=renderRoute;
+      renderRoute=function(){ const r=_r.apply(this,arguments); setTimeout(syncAll,0); setTimeout(syncAll,90); return r; };
+    }
+  }catch(e){}
+  try{
+    if(typeof renderHomeExtras==='function'){
+      const _h=renderHomeExtras;
+      renderHomeExtras=function(){ const r=_h.apply(this,arguments); setTimeout(syncAll,0); return r; };
+    }
+  }catch(e){}
+  window.addEventListener('hashchange', function(){ setTimeout(syncAll,60); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(syncAll,80); });
+  else setTimeout(syncAll,80);
+  setTimeout(syncAll, 400); setTimeout(syncAll, 1000);
 })();
 
 })();
