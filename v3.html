@@ -2380,7 +2380,7 @@ main .hero .buttons{
 }
 main .hero .buttons .play{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  height:34px;min-width:232px;padding:0 46px;border-radius:999px;
+  height:30px;min-width:232px;padding:0 46px;border-radius:999px;
   background:var(--g);color:#091505;font:600 14px/1 Poppins,"Microsoft YaHei","PingFang SC",sans-serif;
   animation:hPlayGlow 2.8s ease-in-out -1.4s infinite!important;
 }
@@ -2813,22 +2813,6 @@ main .hero .tags b{
   text-shadow:0 1px 5px rgba(0,0,0,.35);
 }
 
-/* 7) hero genre tags: borderless frosted-glass pills */
-main .hero .tags b{
-  border:0!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.09) 100%)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(1.55);backdrop-filter:blur(18px) saturate(1.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.05);
-  text-shadow:0 1px 5px rgba(0,0,0,.35);
-}
-
-/* 8) hero genre tags: even more transparent glass */
-main .hero .tags b{
-  background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 100%)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(255,255,255,.03)!important;
-  text-shadow:0 1px 6px rgba(0,0,0,.55);
-}
-
 /* 8) hero genre tags: even more transparent glass */
 main .hero .tags b{
   background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 100%)!important;
@@ -2873,13 +2857,6 @@ main .hero .dots:after{
   transform:translateX(calc(var(--i,0) * 18px));
 }
 
-/* 10) pagination: more breathing room so the active pill never crowds its neighbours */
-main .hero .dots{gap:6px;padding:0 4px}
-main .hero .dots:after{
-  width:20px;
-  transform:translateX(calc(var(--i,0) * 18px));
-}
-
 /* 11) pagination indicator: liquid pill (slides + stretches mid-flight via JS keyframes) */
 main .hero .dots:after{display:none!important}
 main .hero .dots .n-dpill{
@@ -2899,13 +2876,6 @@ main .hero .dots:after{
 }
 @media (prefers-reduced-motion:reduce){
   main .hero .dots:after{transition:none}
-}
-
-/* 13) hero genre tags: lighter still — mostly just frosted blur */
-main .hero .tags b{
-  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 100%)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.02)!important;
-  text-shadow:0 1px 6px rgba(0,0,0,.65);
 }
 
 /* 13) hero genre tags: lighter still — mostly just frosted blur */
@@ -3254,6 +3224,252 @@ body.n-snav-open .n-totop{opacity:0!important;pointer-events:none!important}
   .n-totop{transition:opacity .15s linear}
 }
 
+/* 25) fix sub-page headers while scrolling; background appears only once the page has scrolled */
+/* overflow-x:hidden on .n-view creates a scroll container that kills position:sticky; clip does not */
+#ns-views .n-view{overflow-x:clip}
+@supports not (overflow-x:clip){ #ns-views .n-view{overflow-x:visible} }
+#ns-views .n-searchbar{z-index:32}
+/* sticky page heads (lists / settings / recharge / vip / docs ...): keep the original look at rest */
+#ns-views .n-view .n-ph.n-stuck{
+  background:linear-gradient(to bottom,rgba(5,11,16,.985) 0%,rgba(5,11,16,.95) 76%,rgba(5,11,16,.88) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+}
+/* login page: pin the top bar (brand + menu button) while the form scrolls */
+#ns-views .n-login-top{
+  position:sticky;top:0;z-index:30;margin:0 -24px;padding:10px 24px;
+}
+#ns-views .n-login-top.n-stuck{
+  background:linear-gradient(to bottom,rgba(5,11,16,.99) 0%,rgba(5,11,16,.98) 82%,rgba(5,11,16,.96) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+}
+/* drama detail: pin the floating top buttons (menu / share) to the viewport */
+#ns-views .n-dtop{
+  position:fixed;left:50%;right:auto;top:0;transform:translateX(-50%);
+  width:min(100%,520px);z-index:45;pointer-events:none;
+  padding:12px 12px 28px;
+}
+#ns-views .n-dtop>*{pointer-events:auto}
+#ns-views .n-dtop.n-stuck{
+  background:linear-gradient(to bottom,rgba(5,11,16,.82) 0%,rgba(5,11,16,.52) 52%,rgba(5,11,16,0) 100%);
+}
+/* me page: sticky title bar sits above the profile header; halo spans bar + profile like the old header */
+#ns-views .n-view.n-mepage{
+  background-image:radial-gradient(120% 150px at 12% 0%,#14382c 0%,#0a1820 56%,rgba(5,11,16,0) 100%);
+  background-repeat:no-repeat;background-size:100% 150px;background-color:var(--bg);
+}
+#ns-views .n-mehead{padding:6px 0 16px!important;background:none!important}
+#ns-views .n-me-top{
+  position:sticky;top:0;z-index:30;padding:9px 12px;min-height:56px;
+}
+#ns-views .n-me-top.n-stuck{
+  background:linear-gradient(to bottom,rgba(5,11,16,.985) 0%,rgba(5,11,16,.95) 76%,rgba(5,11,16,.88) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+}
+@media (max-width:350px){
+  #ns-views .n-me-top{padding:8px 12px}
+}
+
+/* 26) drama page recommendations: aligned title / genre rows, 5 rows of 3 */
+#ns-views .n-rgrid{gap:18px 11px}
+#ns-views .n-tile{gap:7px}
+#ns-views .n-tile b{height:2.8em;line-height:1.4}
+#ns-views .n-tile span{
+  display:-webkit-box;max-width:100%;height:2.9em;line-height:1.45;
+  -webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+
+/* 27) breadcrumb path navigation on sub-pages (Home › Section › Current) — uniform type, aligned baselines */
+#ns-views .n-ph h3.n-crumb,
+#ns-views .n-me-title.n-crumb{
+  display:flex;align-items:center;justify-content:flex-start;gap:0;
+  text-align:left;font-size:14px;font-weight:500;letter-spacing:0;line-height:20px;
+  white-space:nowrap;overflow:hidden;min-width:0;padding-left:2px;margin:0;
+}
+#ns-views .n-crumb-a{color:#8fa4b4;text-decoration:none;font-weight:500;font-size:14px;line-height:20px;flex:none;transition:color .15s;white-space:nowrap}
+#ns-views .n-crumb-a:hover,#ns-views .n-crumb-a:active{color:#E2EEF5}
+#ns-views .n-crumb-sep{
+  display:block;width:10px;height:10px;flex:none;margin:0 6px;color:#5b7080;
+  fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+}
+#ns-views .n-crumb-cur{
+  color:#F3F9FC;font-weight:700;font-size:14px;line-height:20px;letter-spacing:.05px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;
+}
+/* search page / login page path row */
+#ns-views .n-crumbrow{
+  display:flex;align-items:center;min-width:0;padding:9px 16px 0;
+  white-space:nowrap;overflow:hidden;
+}
+#ns-views .n-crumbrow .n-crumb-a{font-size:13px;line-height:18px}
+#ns-views .n-crumbrow .n-crumb-sep{width:9px;height:9px;margin:0 5px}
+#ns-views .n-crumbrow .n-crumb-cur{font-size:13px;line-height:18px}
+#ns-views .n-login .n-crumbrow{padding:10px 0 0}
+/* drama detail: glass capsule matching the menu / share buttons */
+#ns-views .n-dtop .n-crumb-top{
+  flex:1;min-width:0;height:40px;margin:0 8px;padding:0 12px;
+  display:flex;align-items:center;white-space:nowrap;overflow:hidden;
+  border-radius:12px;background:rgba(10,18,24,.42);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  pointer-events:auto;
+}
+#ns-views .n-dtop .n-crumb-top .n-crumb-a{font-size:13px;line-height:18px}
+#ns-views .n-dtop .n-crumb-top .n-crumb-sep{width:9px;height:9px;margin:0 4px}
+#ns-views .n-dtop .n-crumb-top .n-crumb-cur{font-size:13px;line-height:18px}
+@media (max-width:350px){
+  #ns-views .n-ph h3.n-crumb,#ns-views .n-me-title.n-crumb{font-size:13px}
+  #ns-views .n-crumb-a{font-size:13px}
+  #ns-views .n-crumb-cur{font-size:13px}
+  #ns-views .n-crumb-sep{width:9px;height:9px;margin:0 5px}
+  #ns-views .n-dtop .n-crumb-top{padding:0 9px;margin:0 6px}
+}
+
+/* 28) app download sheet (redesigned): hero + perks + Google Play / App Store */
+#ns-sheetwrap .n-appsheet{position:relative}
+#ns-sheetwrap .n-apphero{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:14px 10px 15px;margin:0 0 12px;border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(72% 82% at 50% 0%,rgba(125,255,69,.17) 0%,rgba(125,255,69,.05) 46%,rgba(125,255,69,0) 74%),
+    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.075);
+}
+#ns-sheetwrap .n-apphero:before{
+  content:"";position:absolute;left:50%;top:-52px;width:210px;height:128px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(125,255,69,.4),rgba(125,255,69,0));
+  filter:blur(6px);pointer-events:none;
+}
+#ns-sheetwrap .n-appicon{
+  position:relative;z-index:1;width:66px;height:66px;border-radius:19px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#c9ffa3 0%,#7ff247 42%,#2fbe1c 100%);
+  box-shadow:0 16px 34px -12px rgba(125,255,69,.6),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 14px rgba(0,0,0,.22);
+  margin-bottom:10px;
+}
+#ns-sheetwrap .n-appicon .n-ic{width:30px;height:30px;color:#06160b;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+#ns-sheetwrap .n-appname{position:relative;font-size:21px;font-weight:800;letter-spacing:-.2px;color:#F5FBF8;line-height:1.2}
+#ns-sheetwrap .n-appname i{font-style:normal;color:#9BFF5C}
+#ns-sheetwrap .n-apptag{position:relative;margin-top:4px;font-size:12.5px;color:#9FB3C2;font-weight:500}
+#ns-sheetwrap .n-appfeats{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;max-width:312px;margin-top:13px}
+#ns-sheetwrap .n-appfeats span{
+  display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:11px;min-width:0;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);
+  font-size:11.5px;font-weight:500;color:#D6E4EC;white-space:nowrap;overflow:hidden;text-align:left;
+}
+#ns-sheetwrap .n-appfeats .n-ic{width:15px;height:15px;color:#9BFF5C;flex:none}
+#ns-sheetwrap .n-appfeats b{font-weight:500;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#ns-sheetwrap .n-store-list{display:flex;flex-direction:column;gap:9px}
+#ns-sheetwrap .n-store-btn{
+  display:flex;align-items:center;gap:12px;width:100%;padding:10px 13px;border-radius:16px;text-align:left;
+  border:1px solid rgba(255,255,255,.11);color:#F3FBF5;
+  background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .12s,background .15s,border-color .15s;
+}
+#ns-sheetwrap .n-store-btn:active{transform:scale(.985);background:rgba(255,255,255,.12);border-color:rgba(125,255,69,.35)}
+#ns-sheetwrap .n-store-ic{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:#fff;border:0;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);
+}
+#ns-sheetwrap .n-store-ic svg{width:25px;height:25px;display:block}
+#ns-sheetwrap .n-store-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#ns-sheetwrap .n-store-tx b{font-size:15px;font-weight:700;color:#F5FBF8;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ns-sheetwrap .n-store-tx span{font-size:11.5px;color:#8fa4b4;font-weight:500}
+#ns-sheetwrap .n-store-btn > .n-ic{width:18px;height:18px;color:#6f8291;flex:none}
+#ns-sheetwrap .n-apptrust{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;font-size:11px;color:#7f95a5;font-weight:500}
+#ns-sheetwrap .n-apptrust .n-ic{width:13px;height:13px;color:#8fdc6a;flex:none}
+@media (max-width:350px){
+  #ns-sheetwrap .n-apphero{padding:12px 8px 13px}
+  #ns-sheetwrap .n-appicon{width:60px;height:60px;border-radius:17px}
+  #ns-sheetwrap .n-appicon .n-ic{width:27px;height:27px}
+  #ns-sheetwrap .n-appname{font-size:19px}
+  #ns-sheetwrap .n-appfeats{gap:6px}
+  #ns-sheetwrap .n-appfeats span{height:32px;padding:0 9px;font-size:11px;gap:6px}
+  #ns-sheetwrap .n-store-btn{gap:10px;padding:9px 11px}
+  #ns-sheetwrap .n-store-ic{width:38px;height:38px;border-radius:11px}
+  #ns-sheetwrap .n-store-ic svg{width:23px;height:23px}
+  #ns-sheetwrap .n-store-tx b{font-size:13px}
+}
+
+/* 29) hero genre tags: plain white frosted-glass pills — 30% white fill, blurred backdrop, no border / gradient */
+main .hero .tags b{
+  height:28px!important;padding:0 15px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.08)!important;
+  border:0!important;
+  -webkit-backdrop-filter:blur(4px) saturate(1.7) brightness(1.25);backdrop-filter:blur(4px) saturate(1.7) brightness(1.25);
+  box-shadow:none!important;
+  color:#fff!important;font-weight:500!important;font-size:12px!important;letter-spacing:.15px;
+  text-shadow:none!important;
+}
+@media (max-height:680px){
+  main .hero .tags b{height:24px!important;padding:0 12px!important;font-size:11px!important}
+}
+
+/* 30) hero pagination indicator v6: 10 equal segments + white slider (even 4px gaps, GPU-only transform) */
+main .hero .dots{
+  position:relative; z-index:3; display:flex!important; align-items:center; justify-content:flex-start!important;
+  gap:4px!important; width:126px!important; height:16px!important; margin:9px auto 0!important; padding:0!important; --i:0;
+}
+main .hero .dots:after, main .hero .dots .n-dpill{ display:none!important; content:none!important; }
+main .hero .dots button, main .hero .dots button.on{
+  position:relative; flex:0 0 9px!important; width:9px!important; height:16px!important;
+  min-width:0!important; margin:0!important; padding:0!important; border:0!important; border-radius:0!important;
+  background:transparent!important; box-shadow:none!important; cursor:pointer; display:block;
+  transition:none!important; -webkit-tap-highlight-color:transparent;
+}
+main .hero .dots button:before{
+  content:""!important; display:block!important; position:absolute!important; left:0!important; right:0!important; top:50%!important;
+  width:auto!important; height:3px!important; margin:-1.5px 0 0 0!important; border-radius:2px!important;
+  background:rgba(255,255,255,.3)!important; opacity:1!important; transition:opacity .2s ease!important;
+}
+main .hero .dots button.on:before{ opacity:0!important; }
+main .hero .dots button:after{ content:""; position:absolute; left:-3px; right:-3px; top:0; bottom:0; }
+main .hero .dots .n-hdot-pill{
+  position:absolute; left:0; top:50%; width:9px; height:3px; margin-top:-1.5px; border-radius:2px;
+  background:#fff; box-shadow:none;
+  transform-origin:50% 50%; transform:translate3d(0,0,0); pointer-events:none; z-index:2;
+  will-change:transform;
+}
+@media (max-height:680px){
+  main .hero .dots{width:107px!important; gap:3px!important; height:14px!important; margin-top:7px!important}
+  main .hero .dots button, main .hero .dots button.on{flex-basis:8px!important; width:8px!important; height:14px!important}
+  main .hero .dots button:before{height:2.5px!important; margin-top:-1.25px!important; border-radius:2px!important}
+  main .hero .dots .n-hdot-pill{width:8px; height:2.5px; margin-top:-1.25px}
+}
+
+/* 31) home top-right: [language] [search] [Me] — history entry replaced by Me, equal icon size / stroke */
+#ns-hometop header .line #ns-mebtn{background:transparent!important;border:0!important;border-radius:0!important}
+#ns-hometop header .line #ns-mebtn .n-ic{width:22px;height:22px;stroke-width:1.8}
+#ns-hometop header .line #ns-mebtn:active{transform:scale(.92);background:transparent!important}
+
+/* 31) home top-right: [language] [search] [Me] — history entry replaced by Me, equal icon size / stroke */
+#ns-hometop header .line #ns-mebtn{background:transparent!important;border:0!important;border-radius:0!important}
+#ns-hometop header .line #ns-mebtn .n-ic{width:22px;height:22px;stroke-width:1.8}
+#ns-hometop header .line #ns-mebtn:active{transform:scale(.92);background:transparent!important}
+
+/* 32) drama page: 2-row horizontal recommendations + three single-row rails below */
+#ns-views .n-rgrid{
+  display:grid!important;
+  grid-template-columns:none!important;
+  grid-template-rows:repeat(2, auto)!important;
+  grid-auto-flow:column!important;
+  grid-auto-columns:30%!important;
+  column-gap:11px!important; row-gap:16px!important;
+  align-content:start;
+  overflow-x:auto!important; overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; scroll-padding-left:16px;
+  margin:0 -16px!important; padding:0 16px 4px!important;
+  scrollbar-width:none;
+}
+#ns-views .n-rgrid::-webkit-scrollbar{ display:none; }
+#ns-views .n-rgrid .n-tile{ scroll-snap-align:start; }
+#ns-views .n-drailsec{ padding-bottom:6px; }
+#ns-views .n-drail{
+  display:flex; gap:11px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity; scroll-padding-left:16px;
+  margin:0 -16px; padding:0 16px 4px; scrollbar-width:none;
+}
+#ns-views .n-drail::-webkit-scrollbar{ display:none; }
+#ns-views .n-drail .n-tile{ flex:0 0 30%; scroll-snap-align:start; min-width:0; }
+
 </style><main><div class="hero"><header><b>品牌标识</b><div class="line"><button class="icon" id="search" aria-label="搜索"></button><button class="icon" id="list" aria-label="我的收藏"></button></div></header>
 <nav><a href="#">首页</a><a href="#trend">热门榜单</a><a href="#new">最新上线</a><a href="#original">独家原创</a></nav>
 <div class="deck"></div><h1></h1><div class="tags"></div><div class="buttons"></div><div class="dots"></div></div></main>
@@ -3329,7 +3545,7 @@ groups.forEach(({items},i)=>{
  el.id=['trend','new','picks','original','shorts'][i]
  const tile=(x,j)=>`<button class="tile" data-id="${id(x)}">${art(x)}<div class="cap">${i===0?'<em>'+(j+1)+'</em>':''}<b>${x.name}</b></div></button>`
  const feature=x=>`<button class="special" data-id="${id(x)}">${art(x)}<div><b>${x.name}</b><p>${desc(x)}</p><strong>查看详情 ›</strong></div></button>`
- el.innerHTML=`<div class="head"><h2>${title}</h2><button>查看全部</button></div><div class="${['rail','grid','','rail','grid'][i]}">${items.slice(0,[12,6,3,12,6][i]).map(i===2?card:i===3?feature:tile).join('')}</div>`
+ el.innerHTML=`<div class="head"><h2>${title}</h2><button>查看全部</button></div><div class="${['rail','grid','','rail','grid'][i]}">${items.slice(0,[12,6,6,12,6][i]).map(i===2?card:i===3?feature:tile).join('')}</div>`
  el.querySelector('button').onclick=()=>openPanel(title,list(items))
  $('main').append(el)
 })
@@ -4037,6 +4253,14 @@ tr('主导航','Main Menu','メインメニュー','메인 메뉴');
 tr('登录后同步观看记录与权益','Log in to sync history & perks','ログインして履歴と特典を同期','로그인하면 시청 기록과 혜택 동기화');
 tr('女性成长','Female Empowerment','女性の成長','여성 성장');
 tr('穿越','Time Travel','タイムスリップ','타임슬립');
+tr('选择应用商店下载','Choose a store to download','ストアを選んでダウンロード','스토어를 선택해 다운로드');
+tr('前往谷歌商店下载','Get it on Google Play','Google Play でダウンロード','Google Play에서 다운로드');
+tr('前往苹果应用商店下载','Download on the App Store','App Store でダウンロード','App Store에서 다운로드');
+tr('或扫码下载','Or scan to download','またはスキャンしてダウンロード','또는 스캔하여 다운로드');
+tr('海量短剧 · 免费畅看','Endless short dramas, free to watch','人気短劇を無料で見放題','무한 숏드라마 무료 시청');
+tr('离线缓存','Offline viewing','オフライン視聴','오프라인 시청');
+tr('官方正版 · 免费下载','Official app · Free download','公式アプリ・無料ダウンロード','공식 앱 · 무료 다운로드');
+tr('正在前往 {s}…','Opening {s}…','{s} を開いています…','{s}(으)로 이동 중…');
 tr('王者归来','King\'s Return','王者の帰還','왕의 귀환');
 var I18N={en:{},ja:{},ko:{}};
 for(var k in TR){ I18N.en[k]=TR[k][0]; I18N.ja[k]=TR[k][1]; I18N.ko[k]=TR[k][2]; }
@@ -5227,6 +5451,32 @@ function afterLogin(){
 }
 
 /* ---------------- drama detail ---------------- */
+function homeBlockIds(gi, n){
+  try{
+    const items=(catalog.groups[gi] && catalog.groups[gi].items) || [];
+    const out=[];
+    items.slice(0, n).forEach(function(x){ const d=DR_BY_CNAME[x.name]; if(d && out.indexOf(d.id)<0) out.push(d.id); });
+    return out;
+  }catch(e){ return []; }
+}
+function dramaRailSecs(curId){
+  /* never repeat what the home page already shows in its Trending / New / Originals rails */
+  const used=homeBlockIds(0,12).concat(homeBlockIds(1,6), homeBlockIds(3,12), [curId]);
+  const pool=DRAMAS.filter(function(d){ return used.indexOf(d.id)<0; });
+  const hot=pool.slice().sort(function(a,b){ return b.plays-a.plays || b.score-a.score; }).slice(0,10);
+  let rest=pool.filter(function(d){ return hot.indexOf(d)<0; });
+  const nw=rest.slice().sort(function(a,b){ return a.newDays-b.newDays || b.plays-a.plays; }).slice(0,10);
+  rest=rest.filter(function(d){ return nw.indexOf(d)<0; });
+  const og=rest.slice().sort(function(a,b){ return b.score-a.score || b.plays-a.plays; }).slice(0,10);
+  const secs=[
+    {title:'热门榜单', to:'#/theater/rank/hot', items:hot},
+    {title:'最新上线', to:'#/theater/rank/new', items:nw},
+    {title:'独家原创', to:'#/theater/rank/original', items:og}
+  ];
+  return secs.map(function(s){
+    return `<div class="n-sec n-drailsec"><div class="n-sechead"><h4>${t(s.title)}</h4><button class="more" data-act="go" data-to="${s.to}">${t('更多')} ›</button></div><div class="n-drail">${s.items.map(tileHtml).join('')}</div></div>`;
+  }).join('');
+}
 function renderDrama(ctx){
   const d=DRAMAS[+ctx.seg[1]];
   if(!d) return notFound();
@@ -5274,10 +5524,11 @@ function renderDrama(ctx){
       </div>
       <div id="ns-comments">${commentsHtml(d)}</div>
     </div>
-    <div class="n-sec" style="padding-bottom:20px">
+    <div class="n-sec">
       <div class="n-sechead"><h4>${t('相关推荐')}</h4><button class="more" data-act="go" data-to="#/theater">${t('更多')} ›</button></div>
-      <div class="n-rgrid">${recoFor(d,6).map(tileHtml).join('')}</div>
+      <div class="n-rgrid">${recoFor(d,16).map(tileHtml).join('')}</div>
     </div>
+    ${dramaRailSecs(d.id)}
   </div>`;
 }
 function afterDrama(){
@@ -7144,12 +7395,17 @@ function renderHomeExtras(){
     lb.setAttribute('aria-label', t('界面语言'));
     lb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3.2 3.2 3.2 14.8 0 18 M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><span>${({zh:'中',en:'EN',ja:'日',ko:'한'})[lang()]||'中'}</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 5.5 6-5.5"/></svg>`;
     hline.insertBefore(lb, hline.firstChild);
-    if(!hline.querySelector('#ns-histbtn')){
-      const hh=document.createElement('button');
-      hh.type='button'; hh.id='ns-histbtn'; hh.className='icon';
-      hh.setAttribute('data-act','home-history'); hh.setAttribute('aria-label', t('观看历史'));
-      hh.innerHTML=ic('clock');
-      hline.insertBefore(hh, lb.nextSibling);
+    /* top-right actions: language · search · Me (history entry moved into the Me page / side menu) */
+    const oldHist=hline.querySelector('#ns-histbtn'); if(oldHist) oldHist.remove();
+    if(!hline.querySelector('#ns-mebtn')){
+      const mb=document.createElement('button');
+      mb.type='button'; mb.id='ns-mebtn'; mb.className='icon';
+      mb.setAttribute('data-act','go'); mb.setAttribute('data-to','#/me');
+      mb.setAttribute('aria-label', t('我的'));
+      mb.innerHTML='<svg class="n-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>';
+      hline.appendChild(mb);
+    } else {
+      const mb=hline.querySelector('#ns-mebtn'); if(mb!==hline.lastElementChild) hline.appendChild(mb);
     }
   }
   wrapHeroShow();
@@ -7417,14 +7673,35 @@ function openHistorySheet(){
     ${hist.length? `<button class="n-btn ghost block" data-act="hist-all" style="margin-top:12px">${t('查看全部历史')}</button>`:''}`);
 }
 function openAppSheet(){
+  const GP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1 0z"/><path fill="#FFCE00" d="M15.8 15.9l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.7 0 2.3l-3.6 2-.1-.2z"/><path fill="#FF3A44" d="M15.9 15.8l-3.1-3.1-9.2 9.2c.5.5 1.2.5 2 .1l10.3-6.2z"/><path fill="#00F076" d="M15.9 8.2L5.6 2c-.8-.4-1.5-.4-2 .1l9.2 9.2 3.1-3.1z"/></svg>`;
+  const AP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B1117" d="M16.37 12.6c0-2.02 1.65-2.99 1.72-3.04-.94-1.37-2.4-1.56-2.92-1.58-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.64-.69-1.36.02-2.61.79-3.31 2.01-1.41 2.45-.36 6.08 1.01 8.07.67.97 1.47 2.06 2.52 2.02 1.01-.04 1.39-.65 2.61-.65 1.22 0 1.56.65 2.63.63 1.09-.02 1.78-.99 2.44-1.96.77-1.12 1.09-2.21 1.11-2.27-.02-.01-2.13-.82-2.15-3.25zM14.3 6.58c.56-.68.94-1.62.83-2.58-.83.03-1.83.55-2.41 1.23-.52.6-.98 1.56-.86 2.48.92.07 1.87-.47 2.44-1.13z"/></svg>`;
   const html=`<div class="n-sheet-h"><b>${t('下载APP')}</b><button class="n-ib plain" data-act="sheet-close" aria-label="${t('关闭')}">${ic('close')}</button></div>
-    <div class="n-appcard">
-      <div class="n-qrbox n-appqr">${qrMatrix('VSVSHORT-APP')}</div>
-      <div class="bd"><b>VSVShort APP</b>
-        <p>${t('扫码下载 VSVShort APP，享竖屏沉浸刷剧、离线缓存与专属会员权益。')}</p>
+    <div class="n-appsheet">
+      <div class="n-apphero">
+        <div class="n-appicon">${ic('play','fill')}</div>
+        <div class="n-appname">VSV<i>Short</i></div>
+        <div class="n-apptag">${t('海量短剧 · 免费畅看')}</div>
+        <div class="n-appfeats">
+          <span>${ic('film')}<b>${t('全站免费看')}</b></span>
+          <span>${ic('download')}<b>${t('离线缓存')}</b></span>
+          <span>${ic('flash')}<b>${t('新剧抢先看')}</b></span>
+          <span>${ic('tv')}<b>${t('1080P 高清')}</b></span>
+        </div>
       </div>
-    </div>
-    <button class="n-btn block" data-act="sheet-close">${t('知道了')}</button>`;
+      <div class="n-store-list">
+        <button type="button" class="n-store-btn" data-act="app-store" data-store="google">
+          <span class="n-store-ic gp">${GP}</span>
+          <span class="n-store-tx"><b>${t('前往谷歌商店下载')}</b><span>Google Play</span></span>
+          ${ic('chevron','')}
+        </button>
+        <button type="button" class="n-store-btn" data-act="app-store" data-store="apple">
+          <span class="n-store-ic ap">${AP}</span>
+          <span class="n-store-tx"><b>${t('前往苹果应用商店下载')}</b><span>App Store</span></span>
+          ${ic('chevron','')}
+        </button>
+      </div>
+      <div class="n-apptrust">${ic('shield')}<span>${t('官方正版 · 免费下载')}</span></div>
+    </div>`;
   openSheet(html);
 }
 
@@ -7445,6 +7722,11 @@ const ACTIONS={
   'hist-all':()=>{ closeSheet(true); go('#/me/list/history'); },
   'sheet-close':()=>closeSheet(true),
   'sheet-backdrop':()=>closeSheet(false),
+  'app-store':(el)=>{
+    const store=el.dataset.store==='apple'? 'App Store' : 'Google Play';
+    closeSheet(true);
+    toast(t('正在前往 {s}…').replace('{s}', store));
+  },
   'modal-backdrop':()=>closeModal(),
   'close-modal':()=>{ closeModal(); if(/^#\/(recharge|me|settings)/.test(location.hash)) rerender(); },
 
@@ -8230,17 +8512,25 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       top.insertBefore(mkBtn(), top.firstElementChild || null);
     });
     root.querySelectorAll('.n-mehead').forEach(function(mh){
-      if(mh.querySelector('.n-me-top')){ const ti=mh.querySelector('.n-me-title'); if(ti) ti.textContent=t('我的'); return; }
+      let bar=mh.querySelector('.n-me-top');
+      if(!bar && mh.previousElementSibling && mh.previousElementSibling.classList && mh.previousElementSibling.classList.contains('n-me-top')) bar=mh.previousElementSibling;
+      if(bar){
+        /* keep the title bar OUTSIDE the profile header so position:sticky can pin it to the top */
+        const ti=bar.querySelector('.n-me-title'); if(ti && !ti.dataset.nsCrumb) ti.textContent=t('我的');
+        if(bar.parentNode===mh && mh.parentNode) mh.parentNode.insertBefore(bar, mh);
+        return;
+      }
       const oldBtn=mh.querySelector('.n-pmenubtn');
       const btn=mkBtn('n-me-menu');
-      const bar=document.createElement('div'); bar.className='n-me-top';
+      bar=document.createElement('div'); bar.className='n-me-top';
       const h=document.createElement('h3'); h.className='n-me-title'; h.textContent=t('我的');
       const sp=document.createElement('span'); sp.className='n-me-sp';
       bar.appendChild(btn); bar.appendChild(h); bar.appendChild(sp);
       const prof=document.createElement('div'); prof.className='n-me-prof';
       Array.prototype.slice.call(mh.children).forEach(function(k){ if(k!==oldBtn) prof.appendChild(k); });
       if(oldBtn) oldBtn.remove();
-      mh.appendChild(bar); mh.appendChild(prof);
+      if(mh.parentNode) mh.parentNode.insertBefore(bar, mh); else mh.appendChild(bar);
+      mh.appendChild(prof);
     });
     root.querySelectorAll('.n-ph').forEach(function(ph){
       if(ph.querySelector('.n-pmenubtn') || ph.querySelector('.n-phl')) return;
@@ -8378,6 +8668,237 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   try{ if(typeof renderHomeExtras==='function'){ origHomeFn=renderHomeExtras; renderHomeExtras=function(){ const r=origHomeFn.apply(this,arguments); try{ injectHome(); }catch(e){} syncTop(); return r; }; } }catch(e){}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init,15); });
   else setTimeout(init,15);
+})();
+
+/* ================= V3: sub-page header background only after scrolling ================= */
+(function(){
+  function syncHeaderBg(){
+    const y=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
+    const on=y>6;
+    const list=document.querySelectorAll('#ns-views .n-ph,#ns-views .n-login-top,#ns-views .n-me-top,#ns-views .n-dtop');
+    for(let i=0;i<list.length;i++){
+      if(list[i].classList.contains('n-stuck')!==on) list[i].classList.toggle('n-stuck', on);
+    }
+  }
+  window.addEventListener('scroll', syncHeaderBg, {passive:true});
+  window.addEventListener('resize', syncHeaderBg);
+  window.addEventListener('hashchange', function(){ setTimeout(syncHeaderBg,30); });
+  try{
+    if(typeof renderRoute==='function'){
+      const _rr=renderRoute;
+      renderRoute=function(){ const r=_rr.apply(this,arguments); setTimeout(syncHeaderBg,0); setTimeout(syncHeaderBg,120); return r; };
+    }
+  }catch(e){}
+  const _views=document.getElementById('ns-views');
+  if(_views) new MutationObserver(function(){ setTimeout(syncHeaderBg,0); }).observe(_views,{childList:true});
+  syncHeaderBg(); setTimeout(syncHeaderBg,200); setTimeout(syncHeaderBg,700);
+})();
+
+/* ================= V3: breadcrumb path navigation on every sub-page ================= */
+(function(){
+  function decode(x){ try{ return decodeURIComponent(x); }catch(e){ return x; } }
+  function parseHash(){
+    const raw=location.hash||'';
+    const qi=raw.indexOf('?');
+    const clean=qi>=0? raw.slice(0,qi) : raw;
+    const seg=clean.replace(/^#\/?/,'').split('/').filter(Boolean).map(decode);
+    return { seg:seg, q:(qi>=0? raw.slice(qi+1) : '') };
+  }
+  function locTagSafe(raw){
+    try{ return (typeof locTag==='function' && locTag(raw)) || raw; }catch(e){ return raw; }
+  }
+  function forRoute(){
+    const p=parseHash(), s=p.seg, name=s[0]||'';
+    const home={ label:t('首页'), href:'#/home' };
+    if(name==='theater'){
+      if(s[1]==='genre'){
+        if(s[2]) return [home,{label:t('剧场'),href:'#/theater'},{label:t('题材分类'),href:'#/theater/genre'},{label:locTagSafe(s.slice(2).join('/'))}];
+        return [home,{label:t('剧场'),href:'#/theater'},{label:t('题材分类')}];
+      }
+      const key=['recommend','hot','new','original','like','fav'].indexOf(s[2])>=0? s[2] : 'recommend';
+      const map={recommend:'推荐榜',hot:'热播榜',new:'最新榜',original:'独家原创',like:'点赞榜',fav:'收藏榜'};
+      return [home,{label:t('剧场'),href:'#/theater'},{label:t(map[key])}];
+    }
+    if(name==='search') return [home,{label:t('搜索')}];
+    if(name==='me'){
+      if(s[1]==='list'){
+        const ty={history:'观看历史',favorites:'我的收藏',likes:'我的点赞',purchased:'已购剧集'};
+        const k=ty[s[2]]? s[2] : 'history';
+        return [home,{label:t('我的'),href:'#/me'},{label:t(ty[k])}];
+      }
+      return [home,{label:t('我的')}];
+    }
+    if(name==='vip') return [home,{label:t('VIP 会员')}];
+    if(name==='recharge') return [home,{label:t('充值中心')}];
+    if(name==='orders') return [home,{label:t('订单记录')}];
+    if(name==='settings') return [home,{label:t('我的'),href:'#/me'},{label:t('设置')}];
+    if(name==='invite') return [home,{label:t('我的'),href:'#/me'},{label:t('邀请好友')}];
+    if(name==='pwa') return [home,{label:t('我的'),href:'#/me'},{label:t('添加到桌面')}];
+    if(name==='about') return [home,{label:t('我的'),href:'#/me'},{label:t('关于我们')}];
+    if(name==='doc'){
+      const map={terms:'服务条款',privacy:'隐私政策',subscription:'订阅协议'};
+      const k=(s[1] && map[s[1]])? s[1] : 'terms';
+      return [home,{label:t('我的'),href:'#/me'},{label:t(map[k])}];
+    }
+    if(name==='pay-result') return [home,{label:t('订单记录'),href:'#/orders'},{label:t('支付结果')}];
+    if(name==='login'){
+      const reg=/(?:^|&)tab=register(?:&|$)/.test(p.q);
+      return [home,{label: reg? t('注册') : t('登录')}];
+    }
+    if(name==='drama'){
+      const d=(typeof DRAMAS!=='undefined')? DRAMAS[+s[1]] : null;
+      if(d) return [home,{label:t('剧场'),href:'#/theater'},{label:d.name}];
+      return [home,{label:t('剧场'),href:'#/theater'},{label:t('页面不存在')}];
+    }
+    return [home,{label:t('页面不存在')}];
+  }
+  const CRUMB_SEP='<svg class="n-crumb-sep" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.3 2.4 7.9 6 4.3 9.6"/></svg>';
+  function htmlOf(items){
+    return items.map(function(it,i){
+      if(i===items.length-1) return '<span class="n-crumb-cur" aria-current="page">'+esc(it.label)+'</span>';
+      return '<a class="n-crumb-a" href="'+it.href+'">'+esc(it.label)+'</a>'+CRUMB_SEP;
+    }).join('');
+  }
+  function makeRow(cls){
+    /* plain div (not <nav>): the legacy shell styles nav as a flex/split navbar and underlines nav links */
+    const row=document.createElement('div');
+    row.className=cls; row.setAttribute('role','navigation'); row.setAttribute('aria-label','Breadcrumb');
+    return row;
+  }
+  function inject(){
+    const root=document.getElementById('ns-views');
+    if(!root) return;
+    if(!location.hash || location.hash.indexOf('#/')!==0) return;
+    const items=forRoute();
+    if(!items || !items.length) return;
+    const H=htmlOf(items);
+    /* standard .n-ph pages: the centred title becomes Home › Section › Current */
+    root.querySelectorAll('.n-ph h3').forEach(function(h){
+      if(h.dataset.nsCrumb===H) return;
+      h.dataset.nsCrumb=H; h.classList.add('n-crumb'); h.innerHTML=H;
+    });
+    /* me page title */
+    root.querySelectorAll('.n-me-title').forEach(function(h){
+      if(h.dataset.nsCrumb===H) return;
+      h.dataset.nsCrumb=H; h.classList.add('n-crumb'); h.innerHTML=H;
+    });
+    /* search page: light path row right under the search bar */
+    root.querySelectorAll('.n-searchbar').forEach(function(bar){
+      if(!bar.parentNode) return;
+      let row=bar.nextElementSibling;
+      if(!row || !row.classList || !row.classList.contains('n-crumbrow')){
+        row=makeRow('n-crumbrow'); bar.parentNode.insertBefore(row, bar.nextSibling);
+      }
+      if(row.dataset.nsCrumb!==H){ row.dataset.nsCrumb=H; row.innerHTML=H; }
+    });
+    /* login page: path row under the brand bar */
+    root.querySelectorAll('.n-login-top').forEach(function(top){
+      if(!top.parentNode) return;
+      let row=top.nextElementSibling;
+      if(!row || !row.classList || !row.classList.contains('n-crumbrow')){
+        row=makeRow('n-crumbrow'); top.parentNode.insertBefore(row, top.nextSibling);
+      }
+      if(row.dataset.nsCrumb!==H){ row.dataset.nsCrumb=H; row.innerHTML=H; }
+    });
+    /* drama detail: glass path capsule between the fixed menu and share buttons */
+    root.querySelectorAll('.n-dtop').forEach(function(top){
+      let nav=top.querySelector('.n-crumb-top');
+      if(!nav){
+        nav=makeRow('n-crumb n-crumb-top');
+        top.insertBefore(nav, top.children[1] || null);
+      }
+      if(nav.dataset.nsCrumb!==H){ nav.dataset.nsCrumb=H; nav.innerHTML=H; }
+    });
+  }
+  function init(){
+    try{
+      if(typeof renderRoute==='function'){
+        const _orig=renderRoute;
+        renderRoute=function(){ const r=_orig.apply(this,arguments); setTimeout(inject,0); setTimeout(inject,60); return r; };
+      }
+    }catch(e){}
+    const root=document.getElementById('ns-views');
+    if(root) new MutationObserver(function(){ setTimeout(inject,0); }).observe(root,{childList:true});
+    window.addEventListener('hashchange', function(){ setTimeout(inject,25); });
+    inject(); setTimeout(inject,80); setTimeout(inject,300);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init,30); });
+  else setTimeout(init,30);
+})();
+
+/* ================= V3: hero indicator — white slider capsule (transform-only, no glow) ================= */
+(function(){
+  let lastIdx=0, anim=null;
+  function dotsEl(){ return document.querySelector('main .hero .dots'); }
+  function ensurePill(dots){
+    let p=dots.querySelector('.n-hdot-pill');
+    if(!p){ p=document.createElement('i'); p.className='n-hdot-pill'; dots.appendChild(p); }
+    return p;
+  }
+  function currentIdx(dots){
+    const bs=dots? dots.querySelectorAll('button') : [];
+    for(let i=0;i<bs.length;i++){ if(bs[i].classList.contains('on')) return i; }
+    return 0;
+  }
+  function place(idx, animate){
+    const dots=dotsEl(); if(!dots) return;
+    const bs=dots.querySelectorAll('button');
+    const n=bs.length||10;
+    idx=Math.max(0, Math.min(n-1, idx));
+    const pill=ensurePill(dots);
+    const btnW=bs[0]? bs[0].getBoundingClientRect().width : (pill.offsetWidth||9);
+    const gap=parseFloat(getComputedStyle(dots).columnGap)||0;
+    const step=btnW+gap;
+    const xOf=i=>Math.round(i*step*100)/100;
+    const to='translate3d('+xOf(idx)+'px,0,0) scaleX(1)';
+    const from='translate3d('+xOf(lastIdx)+'px,0,0) scaleX(1)';
+    if(animate && idx!==lastIdx && typeof pill.animate==='function'){
+      const mid='translate3d('+xOf((lastIdx+idx)/2)+'px,0,0) scaleX(1.12)';
+      try{
+        if(anim){ try{ anim.cancel(); }catch(_){} }
+        pill.style.transform=to;
+        anim=pill.animate(
+          [{transform:from,opacity:1},{transform:mid,opacity:1,offset:.5},{transform:to,opacity:1}],
+          {duration:440, easing:'cubic-bezier(.3,.8,.3,1)'}
+        );
+      }catch(e){ pill.style.transform=to; }
+    } else {
+      if(anim){ try{ anim.cancel(); }catch(_){} anim=null; }
+      pill.style.transform=to;
+    }
+    lastIdx=idx;
+  }
+  function syncStatic(){
+    const dots=dotsEl(); if(!dots) return;
+    const oi=currentIdx(dots);
+    lastIdx=oi;
+    place(oi, false);
+  }
+  function hook(){
+    if(window.__nsV3Dots || typeof window.show!=='function') return;
+    window.__nsV3Dots=true;
+    const prev=window.show;
+    window.show=function(){
+      const r=prev.apply(this, arguments);
+      try{
+        const dots=dotsEl();
+        if(dots) place(currentIdx(dots), true);
+      }catch(e){}
+      return r;
+    };
+    syncStatic();
+  }
+  try{
+    if(typeof renderHomeExtras==='function'){
+      const _orig=renderHomeExtras;
+      renderHomeExtras=function(){ const r=_orig.apply(this,arguments); setTimeout(function(){ hook(); try{ syncStatic(); }catch(e){} }, 0); return r; };
+    }
+  }catch(e){}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(hook,0); });
+  else setTimeout(hook,0);
+  setTimeout(function(){ hook(); try{ syncStatic(); }catch(e){} }, 350);
+  let _rz=null;
+  window.addEventListener('resize', function(){ clearTimeout(_rz); _rz=setTimeout(function(){ try{ syncStatic(); }catch(e){} }, 80); });
 })();
 
 })();
